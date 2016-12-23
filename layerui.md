@@ -2,7 +2,7 @@
 常用属性：btn/icon/skin/time/content/yes（点击确认、提交）
 常用窗体
 .alert
-``
+```js
 layer.alert("内容");
 layer.alert('墨绿风格，点击确认看深蓝', {
                 skin: 'layui-layer-molv'//样式类名
@@ -14,6 +14,7 @@ layer.alert('墨绿风格，点击确认看深蓝', {
                   , shift: 2 //动画类型
                 });
             });
+```
 .confirm 
 layer.confirm('您是如何看待前端开发？',{
 btn: ['重要', '奇葩'] //按钮
