@@ -46,13 +46,13 @@ shadeClose: true, //开启遮罩关闭
 content: '内容'
 });
 layer.open({
-                type: 2,
-                title: 'layer mobile页',
-                shadeClose: true,
-                shade: 0.8,
-                area: ['700px','90%'],
-                content: 'http://layer.layui.com/mobile/'//iframe的url
-            });
+    type: 2,
+    title: 'layer mobile页',
+    shadeClose: true,
+    shade: 0.8,
+    area: ['700px','90%'],
+    content: 'http://layer.layui.com/mobile/'//iframe的url
+});
 ```
 .html
 ```js
@@ -97,22 +97,22 @@ layerOpen = layer.open({
 保存变量，打开页面赋值，关闭页面
 ```js
 //加载layer
-        var load = null;
-        $.ajax({
-            type: "POST",
-            url: "/Controller/Action",
-            data: {
-                "PKID":PKID,
-                "Path": path
-            },
-            beforeSend: function () {
-                load = layer.load(0, { shade:[0.3, '#000'] });//0代表加载的风格，支持0-2
-            },
-            success: function (result) {
-                if (load != null) {
-                    layer.close(load);
-                }
-                layer.alert(result.Msg, '提示');
-            }
-        });
+var load = null;
+$.ajax({
+    type: "POST",
+    url: "/Controller/Action",
+    data: {
+        "PKID":PKID,
+        "Path": path
+    },
+    beforeSend: function () {
+        load = layer.load(0, { shade:[0.3, '#000'] });//0代表加载的风格，支持0-2
+    },
+    success: function (result) {
+        if (load != null) {
+            layer.close(load);
+        }
+        layer.alert(result.Msg, '提示');
+    }
+});
 ```
