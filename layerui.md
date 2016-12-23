@@ -1,5 +1,7 @@
 引用layer.js，官网：http://layer.layui.com/
+
 常用属性：btn/icon/skin/time/content/yes（点击确认、提交）
+
 常用窗体
 .alert
 ```js
