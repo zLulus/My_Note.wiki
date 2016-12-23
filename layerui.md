@@ -5,17 +5,18 @@
 ```js
 layer.alert("内容");
 layer.alert('墨绿风格，点击确认看深蓝', {
-                skin: 'layui-layer-molv'//样式类名
-                , closeBtn: 0
-            }, function () {
-                layer.alert('偶吧深蓝style', {
-                    skin: 'layui-layer-lan'
-                  , closeBtn: 0
-                  , shift: 2 //动画类型
-                });
-            });
+          skin: 'layui-layer-molv'//样式类名
+          , closeBtn: 0
+          }, function () {
+layer.alert('偶吧深蓝style', {
+          skin: 'layui-layer-lan'
+          , closeBtn: 0
+          , shift: 2 //动画类型
+          });
+});
 ```
 .confirm 
+```js
 layer.confirm('您是如何看待前端开发？',{
 btn: ['重要', '奇葩'] //按钮
 }, function () {
@@ -30,9 +31,11 @@ layer.msg('明白就好', { time: 20000 });
            layer.msg('知道就好', { time: 20000 });
        });
 });
+```
 .msg
  
 .open    自定义窗口
+```js
 layer.open({
 type: 1,
 skin: 'layui-layer-demo',//样式类名
@@ -50,13 +53,19 @@ layer.open({
                 area: ['700px','90%'],
                 content: 'http://layer.layui.com/mobile/'//iframe的url
             });
+```
 .html
+```js
 $("#layerOpen").html('<imgsrc="/images/loading.gif"/>正在努力为您搜索，请稍后...');
+```
 .load  加载
+```js
 $("#layerOpen").load("/Order/ProductList");
+```
 .tips
 关闭layer
 用一个变量存储弹窗，在需要关闭的地方调用close方法
+```js
 <div style="display:none;"id="layerOpen"></div>
 var layerOpen = null; //弹窗变量
 layerOpen=layer.open({
@@ -69,7 +78,9 @@ layerOpen=layer.open({
             }
         });
 layer.close(layerOpen);
+```
 打开自定义页面
+```js
 $("#layerOpen").html('<imgsrc="/images/loading.gif"/>正在努力为您搜索，请稍后...');
 $("#layerOpen").load("/Controller/Action");
 layerOpen = layer.open({
@@ -81,8 +92,10 @@ layerOpen = layer.open({
                 $("#layerOpen").html("");
             }
         });
+```
 加载页面
 保存变量，打开页面赋值，关闭页面
+```js
 //加载layer
         var load = null;
         $.ajax({
@@ -102,3 +115,4 @@ layerOpen = layer.open({
                 layer.alert(result.Msg, '提示');
             }
         });
+```
