@@ -1,4 +1,5 @@
-列相加即可，注意Null不可加
+列相加即可
+注意Null不可加，先用ISNULL方法验证，设置默认值
 ```sql
 SELECT  ID,
         Name,
