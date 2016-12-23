@@ -34,7 +34,9 @@ layer.msg('明白就好', { time: 20000 });
 });
 ```
 .msg
- 
+```js
+layer.msg('hello.');
+```
 .open    自定义窗口
 ```js
 layer.open({
