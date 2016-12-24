@@ -1,7 +1,7 @@
 ## 返回类型
-return View(model);   即返回html
-return Json("String");   返回Json格式的数据
-return File(new byte[] { }, "application/json");     返回文件（下载），也可以不使用这种方法下载文件
+return View(model);   即返回html   
+return Json("String");   返回Json格式的数据    
+return File(new byte[] { }, "application/json");     返回文件（下载），也可以不使用这种方法下载文件   
 
 ## 例子:下载excle  
 ShopDevelopment. ExportImportUtil  
