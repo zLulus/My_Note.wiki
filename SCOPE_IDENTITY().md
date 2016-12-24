@@ -1,3 +1,6 @@
+SCOPE_IDENTITY()取得返回在当前会话中的任何表内所生成的最后一个标识值
+比如新增一条记录，获得插入记录的ID号
+
 ```C#
 var pramTotalRowCount = new SqlParameter("@PKID", SqlDbType.Int) { Direction = ParameterDirection.Output };
 var parameters = new[]
