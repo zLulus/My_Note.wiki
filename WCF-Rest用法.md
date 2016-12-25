@@ -22,16 +22,17 @@ public static async void GetOneParameter(int value)
     var r= await client.GetStringAsync(string.Format("{0}GetOneParameter/{1}",url,value));
 }
 ```
-### 4种WebMessageBodyStyle
-Bare：请求和响应都是裸露的
-WrappedRequest：请求是包裹的（，响应是裸露的）
-WrappedResponse：响应是包裹的（，请求是裸露的）
-Wrapped：请求和响应都是包裹的
-例子：GetOneParameter      
-BodyStyle = WebMessageBodyStyle.Bare / WrappedRequest
-返回值："You get: 1"
-BodyStyle = WebMessageBodyStyle.WrappedResponse / Wrapped
-返回值：
+### 4种WebMessageBodyStyle  
+Bare：请求和响应都是裸露的    
+WrappedRequest：请求是包裹的（，响应是裸露的）   
+WrappedResponse：响应是包裹的（，请求是裸露的）    
+Wrapped：请求和响应都是包裹的    
+例子：GetOneParameter        
+BodyStyle = WebMessageBodyStyle.Bare / WrappedRequest   
+返回值："You get: 1"   
+BodyStyle = WebMessageBodyStyle.WrappedResponse / Wrapped    
+返回值：{"GetOneParameterResult":"You get: 1"}    
+WrappedRequest和Wrapped的请求是包裹的，即要指明key=value   
 
 ## GET多参数
 ### 写法1
