@@ -1,4 +1,4 @@
-Sp_helptext  PROCEDUREName
+Sp_helptext     PROCEDUREName
 
 ## 例子
 创建存储过程
