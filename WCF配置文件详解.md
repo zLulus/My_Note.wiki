@@ -1,7 +1,7 @@
 今天来看看WCF的配置方法。   
 ![](https://cloud.githubusercontent.com/assets/19277908/21470274/ca32f9a4-cabb-11e6-9cb9-06f7a6868ecb.png)      
 上图整理了服务配置过程中所用到的基本的元素，大致的步骤主要是首先要在调用服务的程序集中添加服务的一个引用，然后添加一个service并指定服务的名称、终结点，如果添加了behavior（行为）的配置，那么也需要添加一个behaviorConfiguration的配置信息。在添加一个service时会在其中指定终结点的信息，终结点说的就是服务的具体信息访问方式，在终结点中添加服务address及binding信息和contract（服务契约）信息等。在endpoint中添加的binding只是指定了服务绑定的访问方式，例如：basicHttpBinding等，真正的binding配置是需要在另外的binding中添加的，添加好后需要配置在endpoint的bindingConfiguration。下面看一个服务在客户端部署配置的示例。         
-```config
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <startup>
@@ -53,7 +53,7 @@ This service has an endpoint that added the property and the binding.
 ## service   
 service主要是用来配置endpoint和host的，它实际上代表了为程序集添加了一个服务的引用，其中的endpoint指定了服务的地址、绑定和协议，host则提供了服务寄宿的方式。   
 如下配置：   
-```config
+```xml
 <services>
   <service name="Wcfservice.Service1">
     <host>
@@ -74,7 +74,7 @@ service是对服务进行的配置，指定了服务的一些配置信息，另�
 如果系统提供的绑定功能不完全，那么也可以使用用户自定义的绑定功能，可以使用customBinding对象从预先存在的绑定元素中创建新的绑定，也可以通过从Binding派生类来创建完全由用户自定义的绑定。   
 2、基本功能   
 绑定除了定义绑定的方式外，还可以指定传输协议的类型、安全性、编码方式和事务等，通过绑定来配置WCF的基本操作类型，这样能够对服务做详细的一些配置，使服务的功能更加健全。   
-```config
+```xml
 <?xml version=”1.0” encoding=”utf-8” ?>
 <configuration>
   <system.serviceModel>
@@ -107,8 +107,7 @@ mexNamedPipeBinding” contract=”IMetadataExchange”/>
 ```
 ## Behavior
 行为属性，行为属性可以控制服务的运行时特性，主要分为服务行为和操作行为，这些行为或特性，可以通过配置runtime属性配置文件，或自定义行为来实现。   
-```config
-
+```xml
 <?xml version=”1.0” encoding=”utf-8” ?>
 <configuration>
   <system.serviceModel>
