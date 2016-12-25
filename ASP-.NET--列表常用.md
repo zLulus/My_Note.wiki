@@ -1,4 +1,4 @@
 Ul去掉原点
 ```js
-<ulstyle="list-style-type:none;"></ul>
+<ul style="list-style-type:none;"></ul>
 ```
