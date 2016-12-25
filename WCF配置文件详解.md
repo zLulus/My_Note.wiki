@@ -179,7 +179,7 @@ namespace ConsoleApplication1
 ## 结语   
 本文主要针对WCF在客户端进行配置时所使用的基本的配置节做了详细的讨论，主要是Service、Binding和Behavior的应用，另外需要注意的是在客户端进行服务配置时不建议采用代码配置的方法，最好使用xml文件进行发布配置，这样能很好的修改。最后还有在添加WCF时一定要根据不同的类别添加需要的WCF，WCF中有类库和Application两种，它们所针对的Host是不同的，如果是类库的话往往用来配置Console Application作为Host，如果是Application类的往往用来配置网站服务，否则在使用时很容易出错。
 
-来自 <http://www.uml.org.cn/zjjs/201503125.asp> 
+来自 <http://www.uml.org.cn/zjjs/201503125.asp>     
 相关参考资料：   
 http://www.uml.org.cn/zjjs/201503125.asp
 http://www.cnblogs.com/weichuo/archive/2008/07/09/1238979.html
