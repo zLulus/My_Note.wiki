@@ -1,6 +1,8 @@
 ## 传统方式
 将数据库操作封装成一个工具类
 ```C#
+using System.Data;
+using System.Data.SqlClient;
 public class TraditionalSQLServerDBManager
 {
     SqlConnection con;
