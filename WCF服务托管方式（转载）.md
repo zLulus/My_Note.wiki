@@ -1,0 +1,9 @@
+托管方式
+1、自托管
+https://msdn.microsoft.com/zh-cn/library/ms731758(v=vs.100).aspx
+2、windows服务/控制台托管
+https://msdn.microsoft.com/zh-cn/library/ms733069(v=vs.100).aspx
+3、IIS网站托管（多种托管方式）
+https://msdn.microsoft.com/zh-cn/library/ms733766(v=vs.100).aspx
+参考：
+https://msdn.microsoft.com/zh-cn/library/bb924407(v=vs.110).aspx
