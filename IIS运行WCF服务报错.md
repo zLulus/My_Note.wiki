@@ -19,3 +19,6 @@ aspnet_regiis -i
 MIME映射   
 ![](https://cloud.githubusercontent.com/assets/19277908/21501492/5c889cb4-cc83-11e6-950b-5a601c5bc952.png)
 ![](https://cloud.githubusercontent.com/assets/19277908/21501495/5f0b5742-cc83-11e6-99f6-b7c8c15d73b1.png)
+
+***
+# 修改了WebInvoke这些，需要重新生成才能起效，报错404（Not Found）
