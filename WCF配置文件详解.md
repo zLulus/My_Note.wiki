@@ -129,6 +129,7 @@ mexNamedPipeBinding” contract=”IMetadataExchange”/>
     <behaviors>
       <serviceBehaviors>
         <behavior name=”metadataSupport”>
+          <!--允许客户端侦听服务器日志，在正式运行前最好关闭-->
           <serviceDebug includeExceptionDetailInFaults=”true”/>
           <serviceMetadata httpGetEnabled=”false” httpGetUrl=””/>
           <serviceThrottling maxConcurrentCalls=”10” maxConcurrentInstances=”5” maxConcurrentSessions=”5”/>
