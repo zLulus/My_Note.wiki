@@ -1,3 +1,19 @@
+# EF7无法找寻依赖问题解决方案
+现象:          
+使用EF7的过程中,任何"dnx . XXX"的都会报错,提示"cannot resolve dependencies for target framework XXX".            
+原因:        
+项目所在目录不正确,dnx无法根据相对路径寻找引用.         
+解决方案:          
+ cd .\src             
+ cd .\{项目名称}             
+跳到正确目录即可   
+
+# 当IDENTITY_INSERT设置为OFF时，不能为表"XXX"中的标识列插入显示值
+解法1：设置为On       
+SET IDENTITY_INSERT Movie ON    //在此之后进行操作，设置一次即可（需要有影响行才生效）          
+INSERT INTO Movie (ID, name,time) VALUES(135,'hh','2016-07-01')           
+解法2：主键设置为自增长，不要设置值，则操作成功           
+
 # 无法为具有固定名称“System.Data.SqlClient”的 ADO.NET 提供程序加载在应用程序配置文件中注册的实体框架提供程序类型         
 WCF项目的Bin文件夹下缺少EntityFramework.SqlServer.dll这个程序集导致的      
 参考：http://www.th7.cn/Program/net/201403/183513.shtml
