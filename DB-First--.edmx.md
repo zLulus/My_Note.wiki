@@ -1,4 +1,4 @@
-# Model First查看Entity相互关系.edmx 
+# DB First查看Entity相互关系.edmx 
 图表        
 ![1](https://cloud.githubusercontent.com/assets/19277908/21516051/d5abffdc-cd0f-11e6-9930-4490e602ec7d.png)       
 .edmx源代码——xml文件       
@@ -11,7 +11,7 @@ xml内容
 ![1](https://cloud.githubusercontent.com/assets/19277908/21516097/34ba9ccc-cd10-11e6-84e7-af5a384f927f.png)
 ![2](https://cloud.githubusercontent.com/assets/19277908/21516099/356f5bb2-cd10-11e6-800b-815d8c06fc53.png)
 
-# Model First查看Entity属性分类
+# DB First查看Entity属性分类
 ## 属性&&导航属性
 ![1](https://cloud.githubusercontent.com/assets/19277908/21515950/efc40366-cd0e-11e6-80df-ef17054cc9fb.png)    
 属性是表的数据结构本身包含的
