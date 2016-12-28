@@ -162,7 +162,8 @@ match查询，使用and操作符时，所有的term查询都以must语句被添�
 
 # 分词专题
 一、为elasticsearch安装分词器
-在elasticsearch.yml文件末，添加下列文字。        
+在elasticsearch.yml文件末，添加下列文字。   
+```python     
 index.analysis.analyzer.ik.type : "ik"
         index:
           analysis:
@@ -176,6 +177,7 @@ index.analysis.analyzer.ik.type : "ik"
               ik_max_word:
                   type: ik
                   use_smart: false
+```
 提示：不用去变动elasticsearch的default analyzer设置。            
   
 分词测试：http://localhost:9200/163/_analyze?analyzer=ik_smart&pretty=true&text=食品安全         
