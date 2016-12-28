@@ -49,12 +49,14 @@ SELECT DISTINCT 列名称 FROM 表名称
 ```sql
 SELECT Company FROM Orders
 ```
-"Orders"表：
-Company	    OrderNumber
-IBM	    3532
-W3School    2356
-Apple	    4698
-W3School    6953
+"Orders"表：      
+```
+Company	    OrderNumber            
+IBM	          3532              
+W3School    2356          
+Apple	    4698            
+W3School    6953          
+```
 结果：
 ```sql
 Company
@@ -63,8 +65,8 @@ W3School
 Apple
 W3School
 ```
-请注意，在结果集中，W3School 被列出了两次。
-如需从 Company" 列中仅选取唯一不同的值，我们需要使用 SELECT DISTINCT 语句：
+请注意，在结果集中，W3School 被列出了两次。       
+如需从 Company" 列中仅选取唯一不同的值，我们需要使用 SELECT DISTINCT 语句：         
 ```sql
 SELECT DISTINCT Company FROM Orders 
 ```
@@ -75,17 +77,17 @@ IBM
 W3School
 Apple
 ```
-现在，在结果集中，"W3School" 仅被列出了一次。
-参考：http://www.w3school.com.cn/sql/sql_distinct.asp
+现在，在结果集中，"W3School" 仅被列出了一次。           
+参考：http://www.w3school.com.cn/sql/sql_distinct.asp             
 	
 ## where   
-SQL 使用单引号来环绕文本值（大部分数据库系统也接受双引号）。如果是数值，请不要使用引号。
-eg.
-数值：
+SQL 使用单引号来环绕文本值（大部分数据库系统也接受双引号）。如果是数值，请不要使用引号。            
+eg.         
+数值：        
 ```sql
 SELECT * FROM Persons WHERE Year>1965
 ```
-文本值：
+文本值：           
 ```sql
 SELECT * FROM Persons WHERE FirstName='Bush'
 ```
@@ -150,10 +152,10 @@ ON Persons.Id_P=Orders.Id_P
 ORDER BY Persons.LastName
 ```
 ### right join    
-从右表 (table_name2) 那里返回所有的行，即使在左表 (table_name1) 中没有匹配的行。
-### full join    
-只要其中某个表存在匹配（左右表匹配全部返回），FULL JOIN 关键字就会返回行。
-eg.我们希望列出所有的人，以及他们的订单，以及所有的订单，以及定购它们的人。（人一张表，订单一张表）
+从右表 (table_name2) 那里返回所有的行，即使在左表 (table_name1) 中没有匹配的行。          
+### full join     
+只要其中某个表存在匹配（左右表匹配全部返回），FULL JOIN 关键字就会返回行。       
+eg.我们希望列出所有的人，以及他们的订单，以及所有的订单，以及定购它们的人。（人一张表，订单一张表）            
 ```sql
 SELECT Persons.LastName, Persons.FirstName, Orders.OrderNo
 FROM Persons
@@ -161,17 +163,19 @@ FULL JOIN Orders
 ON Persons.Id_P=Orders.Id_P
 ORDER BY Persons.LastName
 ```
-结果集：
-LastName	FirstName	OrderNo
-Adams	        John	        22456
+结果集：      
+```   
+LastName	FirstName	OrderNo           
+Adams	        John	        22456         
 Adams	        John	        24562
-Carter	        Thomas	        77895
-Carter	        Thomas	        44678
-Bush	        George	 
-		 	 	34764
-FULL JOIN 关键字会从左表 (Persons) 和右表 (Orders) 那里返回所有的行     
-如果 "Persons" 中的行在表 "Orders" 中没有匹配，或者如果 "Orders" 中的行在表 "Persons" 中没有匹配，这些行同样会列出。         
-转载自：http://www.w3school.com.cn/sql/sql_join_full.asp
+Carter	        Thomas	        77895           
+Carter	        Thomas	        44678          
+Bush	        George	                 
+		 	 	             34764      
+```     
+FULL JOIN 关键字会从左表 (Persons) 和右表 (Orders) 那里返回所有的行           
+如果 "Persons" 中的行在表 "Orders" 中没有匹配，或者如果 "Orders" 中的行在表 "Persons" 中没有匹配，这些行同样会列出。                
+转载自：http://www.w3school.com.cn/sql/sql_join_full.asp         
 
 ### 表连接 join
 1)内连接:只连接匹配的行
@@ -194,7 +198,7 @@ select A.c1,B.c2 from A full join B on A.c3 = B.c3;
 ```sql
 select A.c1,B.c2 from A join B on A.c3 != B.c3;     
 ```       
-6)交叉连接:生成笛卡尔积——它不使用任何匹配或者选取条件，而是直接将一个数据源中的每个行与另一个数据源的每个行一一匹配
+6)交叉连接:生成笛卡尔积——它不使用任何匹配或者选取条件，而是直接将一个数据源中的每个行与另一个数据源的每个行一一匹配 
 ```sql
 select A.c1,B.c2 from A,B;       
 ```
@@ -223,4 +227,36 @@ SELECT LastName,FirstName,Address FROM Persons
 WHERE Address IS NOT NULL
 ```
 
-sql 不区分大小写
+## having
+```sql
+SELECT column_name, aggregate_function(column_name)
+FROM table_name
+WHERE column_name operator value
+GROUP BY column_name
+HAVING aggregate_function(column_name) operator value
+```
+eg.       
+我们拥有下面这个 "Orders" 表：    
+```        
+O_Id	OrderDate	OrderPrice	Customer            
+1	     2008/12/29	1000	        Bush            
+2	     2008/11/23	1600	        Carter          
+3	     2008/10/05	700	        Bush          
+4	    2008/09/28	300	        Bush           
+5	   2008/08/06	2000	        Adams           
+6	   2008/07/21	100	        Carter   
+```      
+现在，我们希望查找订单总金额少于 2000 的客户。      
+我们使用如下 SQL 语句：      
+```sql
+SELECT Customer,SUM(OrderPrice) FROM Orders
+GROUP BY Customer
+HAVING SUM(OrderPrice)<2000       
+```
+结果集类似：       
+Customer	SUM(OrderPrice)            
+Carter	        1700      
+现在我们希望查找客户 "Bush" 或 "Adams" 拥有超过 1500 的订单总金额。
+转载自：http://www.w3school.com.cn/sql/sql_having.asp
+
+## sql 不区分大小写
