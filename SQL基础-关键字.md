@@ -172,6 +172,32 @@ Bush	        George	 
 FULL JOIN 关键字会从左表 (Persons) 和右表 (Orders) 那里返回所有的行     
 如果 "Persons" 中的行在表 "Orders" 中没有匹配，或者如果 "Orders" 中的行在表 "Persons" 中没有匹配，这些行同样会列出。         
 转载自：http://www.w3school.com.cn/sql/sql_join_full.asp
+
+### 表连接 join
+1)内连接:只连接匹配的行
+```sql
+select A.c1,B.c2 from A join B on A.c3 = B.c3;
+```
+2)左外连接:包含左边表的全部行（不管右边的表中是否存在与它们匹配的行）以及右边表中全部匹配的行
+```sql
+select A.c1,B.c2 from A left join B on A.c3 = B.c3;
+```
+3)右外连接:包含右边表的全部行（不管左边的表中是否存在与它们匹配的行）以及左边表中全部匹配的行
+```sql
+select A.c1,B.c2 from A right join B on A.c3 = B.c3;
+```
+4)全外连接:包含左、右两个表的全部行，不管在另一边的表中是否存在与它们匹配的行
+```sql
+select A.c1,B.c2 from A full join B on A.c3 = B.c3;
+```
+5)非等连接:使用等值以外的条件来匹配左、右两个表中的行
+```sql
+select A.c1,B.c2 from A join B on A.c3 != B.c3;     
+```       
+6)交叉连接:生成笛卡尔积——它不使用任何匹配或者选取条件，而是直接将一个数据源中的每个行与另一个数据源的每个行一一匹配
+```sql
+select A.c1,B.c2 from A,B;       
+```
 		
 ## union/union all   
 用于合并两个或多个 SELECT 语句的结果集       
