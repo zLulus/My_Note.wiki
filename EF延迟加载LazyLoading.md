@@ -5,15 +5,23 @@
 阻止延迟加载解决方案：
 1、ToList()，返回的东西是个内存级的对象，就是说强迫它在这里执行了一次SQL语句，查询到的东西被放在Web服务器内存里了，这样可以达到缓存的效果，这就阻止了延迟加载
 2、在构造函数等地方写
- ContextOptions.LazyLoadingEnabled = false;
+```C#
+ContextOptions.LazyLoadingEnabled = false;
+```
 3、去掉属性里的virtual
 
 # 使用方式：两步
 第一：在需要延迟加载的属性前加上virtual ,该属性的类型可以是任务的集合类型ICOLLOCT<T>或者是0/1..1关联属性。
-如： public virtual List<Product> Products { get; set; }
+如： 
+```C#
+public virtual List<Product> Products { get; set; }
+```
 
 第二：在context构造器中开启延迟加载功能
- ContextOptions.LazyLoadingEnabled = true;
+```C#
+ContextOptions.LazyLoadingEnabled = true;
+```
+![1](https://cloud.githubusercontent.com/assets/19277908/21515752/579525bc-cd0d-11e6-97f7-a24672816f5a.png)
 
 # 现象
 会在对象中产生私有字段
