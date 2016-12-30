@@ -34,12 +34,13 @@
 # 文档标记
 ![3](https://cloud.githubusercontent.com/assets/19277908/21561586/5414cf08-cea9-11e6-8b8f-106246222e8a.png)
 ## 上标、下标
-
-![4](https://cloud.githubusercontent.com/assets/19277908/21561587/541505e0-cea9-11e6-875d-71597fd88dc2.png)
+效果如下
+![4](https://cloud.githubusercontent.com/assets/19277908/21561587/541505e0-cea9-11e6-875d-71597fd88dc2.png)   
+eg.     
+![5](https://cloud.githubusercontent.com/assets/19277908/21561588/54498342-cea9-11e6-9fcb-38fad78c7fef.png)       
 ## big，small
 big，small可嵌套使用
 较之原来的字体大/小一号
 到达最大/小的字号之后不再起作用（好像没有最大/小）
-![4](https://cloud.githubusercontent.com/assets/19277908/21561587/541505e0-cea9-11e6-875d-71597fd88dc2.png)
-![5](https://cloud.githubusercontent.com/assets/19277908/21561588/54498342-cea9-11e6-9fcb-38fad78c7fef.png)
+![5](https://cloud.githubusercontent.com/assets/19277908/21561599/81c1d81a-cea9-11e6-8c34-8b2ec8312156.png)
 ![6](https://cloud.githubusercontent.com/assets/19277908/21561589/59255a44-cea9-11e6-973a-4fdabdcc39a6.png)
