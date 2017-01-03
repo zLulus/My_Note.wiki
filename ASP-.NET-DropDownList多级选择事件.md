@@ -1,3 +1,9 @@
+# 思路
+
+# 例子
+数据结构
+
+
 前台
 地区搜索：@Html.DropDownList("Provinces",new SelectList(ViewBag.Provinceas System.Collections.IEnumerable,"PKID", "RegionName"), "请选择")
             &nbsp;&nbsp;
