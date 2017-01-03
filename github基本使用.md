@@ -9,13 +9,14 @@ Github Page可以拿来做个人主页或者Blog
 
 # 如何评判一个开源库好不好
 star　　2000以上靠谱
-
+![1](https://cloud.githubusercontent.com/assets/19277908/21608211/225019b4-d1f6-11e6-8076-0b399886a24a.png)    
 Issues　　　看错误解决速度＆错误个数        
-  
+![2](https://cloud.githubusercontent.com/assets/19277908/21608216/291127f2-d1f6-11e6-94aa-3cc83639afd1.png)
+
 # github栏目
 ## Issues  发现问题，解决问题
 ## Task List　记录任务与完成情况
- 
+![1](https://cloud.githubusercontent.com/assets/19277908/21608291/913a678a-d1f6-11e6-975d-39c250c394e4.png)     
 上传文件      
 利用＠迅速联系其他小伙伴，会自动发邮件给他们      
 ## Projects  计划
@@ -26,11 +27,13 @@ done
 ## Wiki
 文档记录       
 带版本历史       
- 
+![1](https://cloud.githubusercontent.com/assets/19277908/21608314/b76e6ac8-d1f6-11e6-9f14-2674fb90bd7d.png)
+![2](https://cloud.githubusercontent.com/assets/19277908/21608317/b85e7202-d1f6-11e6-819e-35106eb24325.png)
  
 ## Graphs
 统计
- 
+![3](https://cloud.githubusercontent.com/assets/19277908/21608316/b81addd0-d1f6-11e6-94d5-0d0bebbb19a1.png)
+
 ## Gist
 用途：        
 存放自己的工具         
@@ -53,14 +56,14 @@ Pull request，合并Branch，做Code　Review
 # Fork加入项目   watch/star
 Fork会建立一个这个项目自己的仓库       
 Coding一段时间之后，想同步原作者的代码/合并代码到原作者的仓库         
- 
+![1](https://cloud.githubusercontent.com/assets/19277908/21608338/db176f7e-d1f6-11e6-9e5a-fd893a4de42a.png)
 ## 同步原作者的代码
 自己的仓库放左边，原作者的仓库放右边         
 对自己的仓库创建一个pull request，合并代码到自己的仓库     
 ## 合并代码到原作者的仓库
 自己的仓库放右边，原作者的仓库放左边       
 对原作者的仓库创建一个pull request，合并代码到原作者的仓库       
- 
+![2](https://cloud.githubusercontent.com/assets/19277908/21608339/dbfa5f64-d1f6-11e6-90d8-f9e4601ba1a2.png)
 参考资料：http://www.360doc.com/content/13/0410/18/2569758_277424931.shtml 
 
 # 基本概念
@@ -80,7 +83,8 @@ https://www.codeschool.com/courses/try-git
 svn是拉最后一个版本        
 git是拉所有版本（REPO）       
 git下载zip则是最后一个版本，也没有多余的文件       
- 
+![3](https://cloud.githubusercontent.com/assets/19277908/21608349/ec184b18-d1f6-11e6-85b6-5b1643314e16.png)
+
 # 注意事项
 ## 任何功能新建分支
 不要吝啬pull requests，把每个功能都用分支区分开，分功能提交，不要一起提交         
@@ -127,10 +131,11 @@ README.md（github项目下面的简介内容即是README）
 
 # 注意自己对第三方的授权
 关于public和private的注意看，特别是授权访问private项目的      
- 
- 
+![1](https://cloud.githubusercontent.com/assets/19277908/21608416/4224b136-d1f7-11e6-95c7-6db56cf7b7d7.png)
+![2](https://cloud.githubusercontent.com/assets/19277908/21608414/41f6c492-d1f7-11e6-8f9e-30f9970ce6ba.png)
 点击查看详情 
- 
+![3](https://cloud.githubusercontent.com/assets/19277908/21608415/42236538-d1f7-11e6-9bdc-b7349608c798.png)
+
 # 有哪些需要知道的限制
 ### Repo Size
 没有硬性限制，但是官方不推荐大于1G
@@ -146,7 +151,8 @@ README.md（github项目下面的简介内容即是README）
 3. 只Watch需要关注的项目，减少干扰。[设置界面]        
 
 # 快速的Blame和历史变更查看（IDE集成） 
- 
+![1](https://cloud.githubusercontent.com/assets/19277908/21608458/8a4f05d8-d1f7-11e6-8f6a-d29377090246.png)
+
 # Deploy keys
 https://developer.github.com/guides/managing-deploy-keys/
 
