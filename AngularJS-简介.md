@@ -1,6 +1,9 @@
 # 简介
 AngularJS 是一个 JavaScript 框架     
-AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTML    
+AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTML  
+AngularJS表达式可以写在HTML里面    
+AngularJS表达式不支持条件和循环语句，而且没有exception语句    
+AngularJS表达式支持过滤器     
 
 # AngularJS 应用组成
 View(视图), 即 HTML   
