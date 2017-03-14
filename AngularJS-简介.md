@@ -1,26 +1,26 @@
 # 简介
-AngularJS 是一个 JavaScript 框架    
-AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTML   
+AngularJS 是一个 JavaScript 框架     
+AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTML    
 
 # 指令
-AngularJS 通过 ng-directives 扩展了 HTML   
-AngularJS 指令是以 ng 作为前缀的 HTML 属性   
-ng-app 指令定义一个 AngularJS 应用程序   
-ng-controller 定义了控制器 
-ng-model 指令把元素值（比如输入域的值）绑定到应用程序    
-ng-bind 指令把应用程序数据绑定到 HTML 视图   
-ng-init 指令初始化 AngularJS 应用程序变量
-ng-repeat 指令让每个重复项都访问了当前的重复对象
+AngularJS 通过 ng-directives 扩展了 HTML    
+AngularJS 指令是以 ng 作为前缀的 HTML 属性    
+ng-app 指令定义一个 AngularJS 应用程序    
+ng-controller 定义了控制器  
+ng-model 指令把元素值（比如输入域的值）绑定到应用程序     
+ng-bind 指令把应用程序数据绑定到 HTML 视图    
+ng-init 指令初始化 AngularJS 应用程序变量 
+ng-repeat 指令让每个重复项都访问了当前的重复对象 
 
 # 表达式
-AngularJS 表达式写在双大括号内：{{ expression }} 
-AngularJS 表达式把数据绑定到 HTML，这与 ng-bind 指令有异曲同工之妙 
-AngularJS 表达式 很像 JavaScript 表达式：它们可以包含文字、运算符和变量 
+AngularJS 表达式写在双大括号内：{{ expression }}   
+AngularJS 表达式把数据绑定到 HTML，这与 ng-bind 指令有异曲同工之妙   
+AngularJS 表达式 很像 JavaScript 表达式：它们可以包含文字、运算符和变量   
 
 # 示例
-ng-app不可省略 
-ng-init初始化变量
-ng-bind绑定变量，显示
+ng-app不可省略  
+ng-init初始化变量 
+ng-bind绑定变量，显示 
 ````html
 <div ng-app="" ng-init="firstName='John'">
     <p>姓名为 <span ng-bind="firstName"></span></p>
@@ -33,9 +33,9 @@ AngularJS 表达式使用
      <h1>Hello {{name}}</h1>
 </div>
 ```
-ng-controller指令定义了应用程序控制器，控制器是 JavaScript 对象，由标准的 JavaScript 对象的构造函数 创建（如下） 
-$scope（相当于作用域、控制范围）用来保存AngularJS Model(模型)的对象  
-控制器也可以有方法（变量和函数），调用fullName这个方法需要括号
+ng-controller指令定义了应用程序控制器，控制器是 JavaScript 对象，由标准的 JavaScript 对象的构造函数 创建（如下）   
+$scope（相当于作用域、控制范围）用来保存AngularJS Model(模型)的对象    
+控制器也可以有方法（变量和函数），调用fullName这个方法需要括号  
 ```html
 <p>尝试修改以下表单。</p>
 <div ng-app="myApp" ng-controller="myCtrl">
