@@ -24,11 +24,11 @@ $rootScope 可作用于整个应用中。是各个 controller 中 scope 的桥�
 </div>
 <p>注意 $rootScope 在循环对象内外都可以访问。</p>
 <script>
-var app = angular.module('myApp', []);
-
-app.controller('myCtrl', function($scope, $rootScope) {
-    $scope.names = ["Emil", "Tobias", "Linus","John"];
-    $rootScope.lastname = "Refsnes";
-});
+    var app = angular.module('myApp', []);
+    //传参里面，可以有$scope、$rootScope
+    app.controller('myCtrl', function($scope, $rootScope) {
+        $scope.names = ["Emil", "Tobias", "Linus","John"];
+        $rootScope.lastname = "Refsnes";
+    });
 </script>
 ```
