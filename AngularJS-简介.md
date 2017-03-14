@@ -2,6 +2,11 @@
 AngularJS 是一个 JavaScript 框架     
 AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTML    
 
+# AngularJS 应用组成
+View(视图), 即 HTML   
+Model(模型), 当前视图中可用的数据($scope/$rootScope)   
+Controller(控制器), 即 JavaScript 函数，可以添加或修改属性  
+
 # 指令
 AngularJS 通过 ng-directives 扩展了 HTML    
 AngularJS 指令是以 ng 作为前缀的 HTML 属性    
