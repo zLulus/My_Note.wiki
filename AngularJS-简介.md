@@ -34,23 +34,28 @@ AngularJS 表达式使用
 ```
 ng-controller指令定义了应用程序控制器，控制器是 JavaScript 对象，由标准的 JavaScript 对象的构造函数 创建（如下） 
 $scope（相当于作用域、控制范围）用来保存AngularJS Model(模型)的对象  
-控制器也可以有方法（变量和函数）   
+控制器也可以有方法（变量和函数），调用fullName这个方法需要括号
 ```html
+<p>尝试修改以下表单。</p>
 <div ng-app="myApp" ng-controller="myCtrl">
     名: <input type="text" ng-model="firstName"><br>
     姓: <input type="text" ng-model="lastName"><br>
     <br>
     姓名: {{firstName + " " + lastName}}
+    <br />
+    全名: {{fullName()}}
 </div>
 <script>
 var app = angular.module('myApp', []);
 app.controller('myCtrl', function($scope) {
     $scope.firstName= "John";
-    $scope.lastName= "Doe";
-    $scope.fullName = function() {
-        return $scope.firstName + " " + $scope.lastName;
-    }
+    $scope.lastName = "Doe";
+    $scope.fullName = function () {
+        debugger;
+        return $scope.firstName + " * " + $scope.lastName;
+    };
 });
+</script>
 </script>
 ```
 
