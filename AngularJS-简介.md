@@ -13,15 +13,16 @@ AngularJS 指令是以 ng 作为前缀的 HTML 属性
 ng-app 指令定义一个 AngularJS 应用程序    
 ng-controller 定义了控制器  
 ng-model 指令把元素值（比如输入域的值）绑定到应用程序，可以为应用数据提供状态值(invalid, dirty, touched, error)     
-ng-bind 指令把应用程序数据绑定到 HTML 视图    
+ng-bind 指令把应用程序数据绑定到 HTML 视图（双向绑定）    
 ng-init 指令初始化 AngularJS 应用程序变量 
-ng-repeat 指令让每个重复项都访问了当前的重复对象    
+ng-repeat 指令让每个重复项都访问了当前的重复对象，对于集合中（数组中）的每个项会 克隆一次 HTML 元素    
 ng-show 指令验证用户输入    
-ng-invalid 指令，处理当数据不合法的时候
+ng-invalid 指令，处理当数据不合法的时候    
+详细指令查询：http://www.runoob.com/angularjs/angularjs-reference.html    
 
 # 表达式
 AngularJS 表达式写在双大括号内：{{ expression }}   
-AngularJS 表达式把数据绑定到 HTML，这与 ng-bind 指令有异曲同工之妙   
+AngularJS 表达式把数据绑定到 HTML（双向绑定），这与 ng-bind 指令有异曲同工之妙   
 AngularJS 表达式 很像 JavaScript 表达式：它们可以包含文字、运算符和变量   
 
 # 示例
