@@ -16,6 +16,7 @@ ng-model 指令把元素值（比如输入域的值）绑定到应用程序
 ng-bind 指令把应用程序数据绑定到 HTML 视图    
 ng-init 指令初始化 AngularJS 应用程序变量 
 ng-repeat 指令让每个重复项都访问了当前的重复对象 
+ng-show 指令验证用户输入
 
 # 表达式
 AngularJS 表达式写在双大括号内：{{ expression }}   
@@ -63,6 +64,15 @@ app.controller('myCtrl', function($scope) {
 });
 </script>
 </script>
+```
+验证用户输入
+```html
+<form ng-app="" name="myForm">
+    Email:
+    <input type="email" name="myAddress" ng-model="text">
+    <span ng-show="myForm.myAddress.$error.email">不是一个合法的邮箱地址</span>
+</form>
+<p>在输入框中输入你的邮箱地址，如果不是一个合法的邮箱地址，会弹出提示信息。</p>
 ```
 
 摘自：http://www.runoob.com/angularjs/angularjs-intro.html
