@@ -1,7 +1,7 @@
 过滤器可以使用一个管道字符（|）添加到表达式和指令中   
 在一个表达式里面可以使用多个过滤器：ng-repeat="x in names | filter:test | orderBy:'country'"    
 过滤器类型如下：    
-(https://cloud.githubusercontent.com/assets/19277908/23884373/403ba19a-08a7-11e7-99c9-89a66861751d.png)
+![1](https://cloud.githubusercontent.com/assets/19277908/23884373/403ba19a-08a7-11e7-99c9-89a66861751d.png)
 
 # 示例
 动态计算
