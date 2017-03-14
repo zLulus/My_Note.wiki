@@ -6,11 +6,52 @@ AngularJS 通过 指令 扩展了 HTML，且通过 表达式 绑定数据到 HTM
 AngularJS 通过 ng-directives 扩展了 HTML   
 AngularJS 指令是以 ng 作为前缀的 HTML 属性   
 ng-app 指令定义一个 AngularJS 应用程序   
+ng-controller 定义了控制器 
 ng-model 指令把元素值（比如输入域的值）绑定到应用程序    
 ng-bind 指令把应用程序数据绑定到 HTML 视图   
 ng-init 指令初始化 AngularJS 应用程序变量
 
+# 表达式
+AngularJS 表达式写在双大括号内：{{ expression }} 
+AngularJS 表达式把数据绑定到 HTML，这与 ng-bind 指令有异曲同工之妙 
+AngularJS 表达式 很像 JavaScript 表达式：它们可以包含文字、运算符和变量 
 
 # 示例
+ng-app不可省略 
+ng-init初始化变量
+ng-bind绑定变量，显示
+````html
+<div ng-app="" ng-init="firstName='John'">
+    <p>姓名为 <span ng-bind="firstName"></span></p>
+</div>
+```
+AngularJS 表达式使用
+```html
+<div ng-app="">
+     <p>名字 : <input type="text" ng-model="name"></p>
+     <h1>Hello {{name}}</h1>
+</div>
+```
+ng-controller指令定义了应用程序控制器，控制器是 JavaScript 对象，由标准的 JavaScript 对象的构造函数 创建（如下） 
+$scope（相当于作用域、控制范围）用来保存AngularJS Model(模型)的对象  
+控制器也可以有方法（变量和函数）   
+```html
+<div ng-app="myApp" ng-controller="myCtrl">
+    名: <input type="text" ng-model="firstName"><br>
+    姓: <input type="text" ng-model="lastName"><br>
+    <br>
+    姓名: {{firstName + " " + lastName}}
+</div>
+<script>
+var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope) {
+    $scope.firstName= "John";
+    $scope.lastName= "Doe";
+    $scope.fullName = function() {
+        return $scope.firstName + " " + $scope.lastName;
+    }
+});
+</script>
+```
 
 摘自：http://www.runoob.com/angularjs/angularjs-intro.html
