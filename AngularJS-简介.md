@@ -12,11 +12,12 @@ AngularJS 通过 ng-directives 扩展了 HTML
 AngularJS 指令是以 ng 作为前缀的 HTML 属性    
 ng-app 指令定义一个 AngularJS 应用程序    
 ng-controller 定义了控制器  
-ng-model 指令把元素值（比如输入域的值）绑定到应用程序     
+ng-model 指令把元素值（比如输入域的值）绑定到应用程序，可以为应用数据提供状态值(invalid, dirty, touched, error)     
 ng-bind 指令把应用程序数据绑定到 HTML 视图    
 ng-init 指令初始化 AngularJS 应用程序变量 
-ng-repeat 指令让每个重复项都访问了当前的重复对象 
-ng-show 指令验证用户输入
+ng-repeat 指令让每个重复项都访问了当前的重复对象    
+ng-show 指令验证用户输入    
+ng-invalid 指令，处理当数据不合法的时候
 
 # 表达式
 AngularJS 表达式写在双大括号内：{{ expression }}   
@@ -73,6 +74,20 @@ app.controller('myCtrl', function($scope) {
     <span ng-show="myForm.myAddress.$error.email">不是一个合法的邮箱地址</span>
 </form>
 <p>在输入框中输入你的邮箱地址，如果不是一个合法的邮箱地址，会弹出提示信息。</p>
+```
+ng-invalid与required合用，在数据合理/不合理的两种情况下，显示不同效果
+```html
+<style>
+    input.ng-invalid {
+        border-color:red;
+    }
+</style>
+<form ng-app="" name="myForm">
+    输入你的名字:
+    <input name="myName" ng-model="myText" required>
+</form>
+<p>编辑文本域，不同状态边框颜色会发送变化。</p>
+<p>文本域添加了 required 属性，该值是必须的，如果为空则是不合法的。</p>
 ```
 
 摘自：http://www.runoob.com/angularjs/angularjs-intro.html
