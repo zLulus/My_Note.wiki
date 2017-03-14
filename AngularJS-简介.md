@@ -10,6 +10,7 @@ ng-controller 定义了控制器
 ng-model 指令把元素值（比如输入域的值）绑定到应用程序    
 ng-bind 指令把应用程序数据绑定到 HTML 视图   
 ng-init 指令初始化 AngularJS 应用程序变量
+ng-repeat 指令让每个重复项都访问了当前的重复对象
 
 # 表达式
 AngularJS 表达式写在双大括号内：{{ expression }} 
