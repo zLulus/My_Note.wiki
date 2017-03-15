@@ -20,4 +20,4 @@ AngularJS 会一直监控应用，处理事件变化， AngularJS 使用 $locati
         $scope.myUrl = $location.absUrl();
     });
 </script>
-``
+```
