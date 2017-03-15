@@ -21,3 +21,6 @@ AngularJS 会一直监控应用，处理事件变化， AngularJS 使用 $locati
     });
 </script>
 ```
+
+# 常用服务
+$http   http://www.runoob.com/angularjs/angularjs-http.html
