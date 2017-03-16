@@ -1,0 +1,37 @@
+主要效果是本机调试网站，将网站发布到某域名（如m16758r728.iok.la），可以进入VS断点，不必再用远程调试！！！      
+
+# 环境
+VS2015     
+windows 10操作系统      
+花生壳（可以用其他内网穿透的软件代替，本文以花生壳为例）       
+
+# localhost->127.0.0.1&&本机内网IP
+1、以管理员身份运行VS，启动调试      
+2、找到运行的IIS Express，右键“显示所有应用程序”     
+选中网站，下面显示了配置路径，打开配置文件进行编辑     
+该配置文件在.sln同目录的隐藏文件夹.vs\config下，名称为applicationhost.config     
+![1](https://cloud.githubusercontent.com/assets/19277908/23996075/242b9a82-0a87-11e7-9ceb-9c3a42f3fe12.png)     
+
+修改配置文件如下：     
+在sites节点下添加一个site子节点，并binding localhost、127.0.0.1、本机内网IP（cmd ipconfig），端口号任意（之后需与之一致，本文中端口号设置为8081）    
+修改name和id，保证不重复     
+![2](https://cloud.githubusercontent.com/assets/19277908/23996436/4d9b42f4-0a88-11e7-82f5-5d71d7e4ae69.png)     
+
+停止VS调试，右键项目设置属性     
+Web-服务器一栏，修改项目URL为127.0.0.1:端口号     
+![3](https://cloud.githubusercontent.com/assets/19277908/23996446/5e29548a-0a88-11e7-9bb7-5645613cecd6.png)     
+ 
+至此，127.0.0.1、本机内网IP可以访问IIS Express发布的站点了     
+
+# 内网穿透，给你的内网IP指定域名
+下载花生壳客户端，在本机安装并登陆     
+在花生壳网页端申请一个免费的域名，点击“内网穿透”一栏，进行设置    
+![4](https://cloud.githubusercontent.com/assets/19277908/23996600/f3c273b4-0a88-11e7-96a3-fabd553e0fe1.png)     
+
+至此，通过域名m16758r728.iok.la可以访问当前本机VS调试的程序，可以打断点调试     
+
+# 小贴士
+不用花生壳做内网穿透，可以用以下方式：    
+https://natapp.cn/     
+（免费隧道的域名*.natappfree.cc 被恶意举报,被腾讯封锁,将无法用于微信开发.付费隧道的域名可以使用,且尽量绑定二级域名.）    
+https://www.ngrok.cc/     
