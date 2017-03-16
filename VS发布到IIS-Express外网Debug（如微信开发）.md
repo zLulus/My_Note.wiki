@@ -17,21 +17,27 @@ windows 10操作系统
 修改name和id，保证不重复     
 ![2](https://cloud.githubusercontent.com/assets/19277908/23996436/4d9b42f4-0a88-11e7-82f5-5d71d7e4ae69.png)     
 
-停止VS调试，右键项目设置属性     
+3、停止VS调试，右键项目设置属性     
 Web-服务器一栏，修改项目URL为127.0.0.1:端口号     
 ![3](https://cloud.githubusercontent.com/assets/19277908/23996446/5e29548a-0a88-11e7-9bb7-5645613cecd6.png)     
  
 至此，127.0.0.1、本机内网IP可以访问IIS Express发布的站点了     
 
 # 内网穿透，给你的内网IP指定域名
-下载花生壳客户端，在本机安装并登陆     
-在花生壳网页端申请一个免费的域名，点击“内网穿透”一栏，进行设置    
+1、下载花生壳客户端，在本机安装并登陆     
+2、在花生壳网页端申请一个免费的域名，点击“内网穿透”一栏，进行设置    
 ![4](https://cloud.githubusercontent.com/assets/19277908/23996600/f3c273b4-0a88-11e7-96a3-fabd553e0fe1.png)     
 
 至此，通过域名m16758r728.iok.la可以访问当前本机VS调试的程序，可以打断点调试     
 
 # 小贴士
-不用花生壳做内网穿透，可以用以下方式：    
+1、不用花生壳做内网穿透，可以用以下方式：    
 https://natapp.cn/     
 （免费隧道的域名*.natappfree.cc 被恶意举报,被腾讯封锁,将无法用于微信开发.付费隧道的域名可以使用,且尽量绑定二级域名.）    
 https://www.ngrok.cc/     
+2、如果在localhost->127.0.0.1&&本机内网IP过程中遇到其他问题，可以参考下列解决方式：
+（1）cmd 以管理员身份运行  
+netsh http add urlacl url=http://127.0.0.1:你的端口号/ user=everyone  
+netsh http add urlacl url=http://本机内网IP:你的端口号/ user=everyone  
+（2）关闭防火墙
+（3）右击入站规则->新建规则->端口->特定本地端口处输入8080->允许连接->3个选项全选->输入新规则名称->完成
