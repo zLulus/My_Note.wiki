@@ -33,11 +33,11 @@ Web-服务器一栏，修改项目URL为127.0.0.1:端口号
 # 小贴士
 1、不用花生壳做内网穿透，可以用以下方式：    
 https://natapp.cn/     
-（免费隧道的域名*.natappfree.cc 被恶意举报,被腾讯封锁,将无法用于微信开发.付费隧道的域名可以使用,且尽量绑定二级域名.）    
-https://www.ngrok.cc/     
-2、如果在localhost->127.0.0.1&&本机内网IP过程中遇到其他问题，可以参考下列解决方式：
-（1）cmd 以管理员身份运行  
-netsh http add urlacl url=http://127.0.0.1:你的端口号/ user=everyone  
-netsh http add urlacl url=http://本机内网IP:你的端口号/ user=everyone  
-（2）关闭防火墙
-（3）右击入站规则->新建规则->端口->特定本地端口处输入8080->允许连接->3个选项全选->输入新规则名称->完成
+（免费隧道的域名*.natappfree.cc 被恶意举报,被腾讯封锁,将无法用于微信开发.付费隧道的域名可以使用,且尽量绑定二级域名.）     
+https://www.ngrok.cc/      
+2、如果在localhost->127.0.0.1&&本机内网IP过程中遇到其他问题，可以参考下列解决方式：    
+（1）cmd 以管理员身份运行   
+netsh http add urlacl url=http://127.0.0.1:你的端口号/ user=everyone     
+netsh http add urlacl url=http://本机内网IP:你的端口号/ user=everyone    
+（2）关闭防火墙     
+（3）右击入站规则->新建规则->端口->特定本地端口处输入8080->允许连接->3个选项全选->输入新规则名称->完成  
