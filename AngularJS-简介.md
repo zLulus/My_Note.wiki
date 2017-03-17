@@ -15,6 +15,7 @@ AngularJS 通过 ng-directives 扩展了 HTML
 AngularJS 指令是以 ng 作为前缀的 HTML 属性    
 ng-app 指令定义一个 AngularJS 应用程序    
 ng-controller 定义了控制器  
+注：一个页面只能有一个ng-app，可以有多个ng-controller     
 ng-model 指令把元素值（比如输入域的值）绑定到应用程序，可以为应用数据提供状态值(invalid, dirty, touched, error)     
 ng-bind 指令把应用程序数据绑定到 HTML 视图（双向绑定）    
 ng-init 指令初始化 AngularJS 应用程序变量 
