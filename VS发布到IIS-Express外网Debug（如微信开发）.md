@@ -6,6 +6,15 @@ windows 10操作系统
 花生壳（可以用其他内网穿透的软件代替，本文以花生壳为例）       
 
 # localhost->127.0.0.1&&本机内网IP
+产生现象：VS调试发布的站点，localhost可以访问，127.0.0.1和本机内网IP不能访问
+产生原因：localhost由ipv6解析，而非ipv4，cmd ping localhost即可发现
+![5](https://cloud.githubusercontent.com/assets/19277908/24024891/dbd9912e-0af1-11e7-8a09-2846a4538ff7.png)
+解决方案有以下几种：
+（1）修改localhost的本地回环，使localhost指向127.0.0.1，而不是ipv6
+（2）配置网站，使之可以识别127.0.0.1和本机内网IP
+（3）卸载ipv6，原理同（1）
+
+本文采用解决方案（2）
 1、以管理员身份运行VS，启动调试      
 2、找到运行的IIS Express，右键“显示所有应用程序”     
 选中网站，下面显示了配置路径，打开配置文件进行编辑     
