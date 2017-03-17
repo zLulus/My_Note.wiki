@@ -50,3 +50,4 @@ netsh http add urlacl url=http://127.0.0.1:你的端口号/ user=everyone
 netsh http add urlacl url=http://本机内网IP:你的端口号/ user=everyone    
 （2）关闭防火墙     
 （3）右击入站规则->新建规则->端口->特定本地端口处输入8080->允许连接->3个选项全选->输入新规则名称->完成  
+3、这个问题的结论就是“你要访问你的网站，就去找你网站所在的web服务器的ip和端口”     
