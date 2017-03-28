@@ -45,3 +45,12 @@
     });
 </script>
 ```
+
+实体类
+```
+public class FirstSort
+{
+    public int id { get; set; }
+    public string displayName { get; set; }
+}
+```
