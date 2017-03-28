@@ -53,3 +53,27 @@
     });
 </script>
 ```
+
+Controller
+```C#
+public ActionResult GetNgifData()
+{
+    List<TaskModel> list = new List<TaskModel>();
+    list.Add(new TaskModel() { Id = 1, TaskName = "任务1", OwnStatus = Status.todo });
+    list.Add(new TaskModel() { Id = 2, TaskName = "任务2", OwnStatus = Status.done });
+    list.Add(new TaskModel() { Id = 3, TaskName = "任务3", OwnStatus = Status.doing });
+    list.Add(new TaskModel() { Id = 4, TaskName = "任务4", OwnStatus = Status.doing });
+    list.Add(new TaskModel() { Id = 5, TaskName = "任务5", OwnStatus = Status.todo });
+    return Json(list);
+}
+```
+
+Model
+```C#
+public class TaskModel
+{
+    public int Id { get; set; }
+    public Status OwnStatus { get; set; }
+    public string TaskName { get; set; }
+}
+```
