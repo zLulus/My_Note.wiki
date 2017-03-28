@@ -47,7 +47,7 @@
 ```
 
 Controller
-```
+```C#
  public ActionResult GetFirstSort()
 {
     List<FirstSort> firstSorts = new List<FirstSort>();
@@ -61,7 +61,7 @@ Controller
 ```
 
 实体类
-```
+```C#
 public class FirstSort
 {
     public int id { get; set; }
