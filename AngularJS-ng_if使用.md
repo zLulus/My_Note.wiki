@@ -70,6 +70,12 @@ public ActionResult GetNgifData()
 
 Model
 ```C#
+public enum Status
+{
+    todo=0,
+    doing=1,
+    done=2
+}
 public class TaskModel
 {
     public int Id { get; set; }
