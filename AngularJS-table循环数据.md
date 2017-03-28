@@ -46,6 +46,20 @@
 </script>
 ```
 
+Controller
+```
+ public ActionResult GetFirstSort()
+{
+    List<FirstSort> firstSorts = new List<FirstSort>();
+    firstSorts.Add(new FirstSort() {id=1,displayName= "绑定分类1" });
+    firstSorts.Add(new FirstSort() { id = 2, displayName = "绑定分类2" });
+    firstSorts.Add(new FirstSort() { id = 3, displayName = "绑定分类3" });
+    firstSorts.Add(new FirstSort() { id = 4, displayName = "绑定分类4" });
+    firstSorts.Add(new FirstSort() { id = 5, displayName = "绑定分类5" });
+    return Json(firstSorts);
+}
+```
+
 实体类
 ```
 public class FirstSort
