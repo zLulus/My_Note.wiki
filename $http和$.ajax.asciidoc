@@ -1,0 +1,31 @@
+$http请求返回之后，给前台绑定数据赋值，会自动更新数据
+$.ajax请求返回之后，给前台绑定数据赋值，不会自动更新数据，需要用$scope.$apply手动刷新
+```js
+$http({
+    method: "POST",
+    url: "...",
+    data: parameters,
+}).success(function (data) {
+    //vm.data的数据更新后，会自动更新页面显示
+    vm.data=data;
+}).error(function (errorData) {
+    //console.log(error);
+});
+```
+
+```js
+$.ajax({
+    type: "post",
+    url: "...",
+    data: parameters,
+    success: function (data) {
+        //使用$scope.$apply手动刷新数据
+        $scope.$apply(function () {
+            vm.data= data;
+        });
+    },
+    error: function (error) {
+        console.log(error);
+        }
+    });
+```
