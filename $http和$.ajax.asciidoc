@@ -21,6 +21,7 @@ $.ajax({
     data: parameters,
     success: function (data) {
         //使用$scope.$apply手动刷新数据
+        //apply机制，将数据模型的变化在整个应用范围($scope)内进行通知
         $scope.$apply(function () {
             vm.data= data;
         });
