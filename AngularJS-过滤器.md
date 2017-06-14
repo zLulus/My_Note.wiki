@@ -10,6 +10,7 @@ app.controller('DemoController',['$scope','$filter',
 过滤器类型如下：    
 ![1](https://cloud.githubusercontent.com/assets/19277908/23884373/403ba19a-08a7-11e7-99c9-89a66861751d.png)  
 还包括json/limitTo/number   
+可以自定义过滤器  
 
 # 示例
 动态计算
