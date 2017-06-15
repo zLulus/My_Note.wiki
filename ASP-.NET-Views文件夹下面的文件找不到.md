@@ -1,0 +1,7 @@
+习惯将页面和它对应的js,css文件放在一个文件夹下，将这些都放在Views文件夹下
+
+运行的时候发现找不到js和css文件
+
+因为在MVC中，是不建议直接去访问Views文件夹的
+我们建立的ASP.NET MVC程序在默认情况下会在Views目录下加了一个web.config文件
+访问Views目录下的所有的文件都会由System.Web.HttpNotFoundHandler来处理，所以如果要把js和css文件放到Views目录下的话，需要修改Views/web.config文件
