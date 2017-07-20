@@ -21,6 +21,17 @@ $http({
 }).error(function (errorData) {
     //console.log(error);
 });
+//or
+$http({
+    method: "POST",
+    url: "...",
+    data: parameters,
+}).then(function (data) {
+    //vm.data的数据更新后，会自动更新页面显示
+    vm.data=data;
+}).error(function (errorData) {
+    //console.log(error);
+});
 ```
 
 ```js
