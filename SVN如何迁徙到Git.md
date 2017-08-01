@@ -50,9 +50,9 @@ git push -u origin master
 我们在Git服务器上面就可以看到从SVN上面迁徙过来的具体项目信息  
 ## 在VS里面打开项目，初尝效果
 打开VS 从已有的Git服务器上面迁徙代码 我们选择克隆  
- ![8](https://user-images.githubusercontent.com/19277908/27032819-3fb4b06a-4fa9-11e7-96f8-2793b21014d2.png)
+ ![8](https://user-images.githubusercontent.com/19277908/27032819-3fb4b06a-4fa9-11e7-96f8-2793b21014d2.png)   
 完成后，打开代码  
- ![9](https://user-images.githubusercontent.com/19277908/27032820-3fdeaf0a-4fa9-11e7-9ebb-1e1d113da0ff.png)
+ ![9](https://user-images.githubusercontent.com/19277908/27032820-3fdeaf0a-4fa9-11e7-9ebb-1e1d113da0ff.png)   
 可以清晰的看到作者、修改等信息已经完整的从SVN迁徙到Git上面了  
 Git相比于SVN 优点更多，除了满足基本的项目管理，同时分支功能很方便，不过也相对复杂一点，不过网上有很多Liunx命令，相信遇到的问题都是可以解决滴~~  
 
