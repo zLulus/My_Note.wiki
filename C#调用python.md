@@ -1,6 +1,8 @@
-参考资料：https://codefying.com/2015/10/02/executing-a-python-script-from-a-c-program/
+参考资料：
+https://codefying.com/2015/10/02/executing-a-python-script-from-a-c-program/
 
-demo:https://github.com/zLulus/NotePractice/tree/dev3/Console/CSharpUsingPythonDemo
+demo:
+https://github.com/zLulus/NotePractice/tree/dev3/Console/CSharpUsingPythonDemo
 
 代码
 ```C#
