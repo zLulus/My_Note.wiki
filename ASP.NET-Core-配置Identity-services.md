@@ -18,5 +18,5 @@ services.Configure<IdentityOptions>(options =>
 });
 ```
 
-参考文档:(更全面)
+参考文档:(更全面)   
 https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity?tabs=visual-studio%2Caspnetcore2x
