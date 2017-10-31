@@ -48,7 +48,7 @@ public static IEnumerable<IdentityResource> GetIdentityResources()
 ```
 (2)API资源(API resources)
 API资源是客户端访问API获得的资源
-#### Api
+```C#
 public static IEnumerable<ApiResource> GetApis()
 {
     return new[]
@@ -89,6 +89,7 @@ public static IEnumerable<ApiResource> GetApis()
         }
     };
 }
+```
 5.定义客户端（Client）
 根据不同的客户端，需要不同的配置，一些是MVC客户端的配置
 ```C#
@@ -132,6 +133,7 @@ services.AddIdentityServer()
     //添加测试用户
     .AddTestUsers(TestUsers.Users);
 
+//把认证信息保存在cookie里面,并设置指定cookie的名字和过期时间等
 services.AddAuthentication("MyCookie")
     .AddCookie("MyCookie", options =>
     {
@@ -139,14 +141,131 @@ services.AddAuthentication("MyCookie")
     });
 ```
 这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库
-#### Client
-以MvcClient为例
+至此IdentityServer完成
 
+#### Api
+1.引用IdentityServer4.AccessTokenValidation
+2.配置：将Api与IdentityServer服务器挂钩
+```C#
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddMvcCore()
+            .AddAuthorization()
+            .AddJsonFormatters();
+
+        services.AddAuthentication("Bearer")
+            .AddIdentityServerAuthentication(options =>
+            {
+                //这里添加IdentityServer服务器的地址
+                options.Authority = "http://localhost:5000";
+                options.RequireHttpsMetadata = false;
+                //这个Api资源的名称，注意与IdentityServer的Api资源对应
+                options.ApiName = "api1";
+            });
+    }
+
+    public void Configure(IApplicationBuilder app)
+    {
+        app.UseAuthentication();
+
+        app.UseMvc();
+    }
+}
+```
+3.添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份。
+```C#
+[Route("identity")]
+[Authorize]
+public class IdentityController : ControllerBase
+{
+    [HttpGet]
+    public IActionResult Get()
+    {
+        return new JsonResult(from c in User.Claims select new { c.Type, c.Value });
+    }
+}
+```
+
+#### Client
+以MvcClient项目为例
+1.引用IdentityModel
+2.配置
+```C#
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc();
+
+    JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
+
+    services.AddAuthentication(options =>
+        {
+            options.DefaultScheme = "Cookies";
+            options.DefaultChallengeScheme = "oidc";
+        })
+        .AddCookie("Cookies")
+        .AddOpenIdConnect("oidc", options =>
+        {
+            options.SignInScheme = "Cookies";
+            //IdentityServer服务器
+            options.Authority = "http://localhost:5000";
+            options.RequireHttpsMetadata = false;
+            //这个客户端的Id,Secret
+            options.ClientId = "mvc";
+            options.ClientSecret = "secret";
+            options.ResponseType = "code id_token";
+
+            options.SaveTokens = true;
+            options.GetClaimsFromUserInfoEndpoint = true;
+            //这个客户端的范围集合
+            options.Scope.Add("api1");
+            options.Scope.Add("offline_access");
+        });
+}
+
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    if (env.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
+    }
+    else
+    {
+        app.UseExceptionHandler("/Home/Error");
+    }
+
+    app.UseAuthentication();
+
+    app.UseStaticFiles();
+    app.UseMvcWithDefaultRoute();
+}
+```
+3.使用用户令牌访问Api
+```C#
+var accessToken = await HttpContext.GetTokenAsync("access_token");
+
+var client = new HttpClient();
+client.SetBearerToken(accessToken);
+//访问之前定义好的Api项目的方法
+var content = await client.GetStringAsync("http://localhost:5001/identity");
+```
+4.使用application identity访问Api
+```C#
+//先访问IdentityServer服务器，获得授权令牌
+//传参访问地址、客户端Id，客户端Secret
+var tokenClient = new TokenClient("http://localhost:5000/connect/token", "mvc", "secret");
+//传参范围
+var tokenResponse = await tokenClient.RequestClientCredentialsAsync("api1");
+
+//根据授权令牌访问Api
+var client = new HttpClient();
+client.SetBearerToken(tokenResponse.AccessToken);
+//访问之前定义好的Api项目的方法
+var content = await client.GetStringAsync("http://localhost:5001/identity");
+```
 参考文档:
 https://identityserver4.readthedocs.io/en/release/topics/startup.html
-
-### 基于此示例的修改
-
 
 ### 相关文档
 其他本文没有涵盖的内容，可以去官网进行查看：  
