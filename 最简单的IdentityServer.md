@@ -61,12 +61,68 @@ public void ConfigureServices(IServiceCollection services)
 6.查看IdentityServer的相关信息   
 通过这个网址查看:http://localhost:5000/.well-known/openid-configuration  
 ![2](https://user-images.githubusercontent.com/19277908/32248574-7472e5de-be5c-11e7-9f17-6b25a6b473ff.png)   
+```json
+{
+  "issuer": "http://localhost:5000",
+  "jwks_uri": "http://localhost:5000/.well-known/openid-configuration/jwks",
+  "authorization_endpoint": "http://localhost:5000/connect/authorize",
+  "token_endpoint": "http://localhost:5000/connect/token",
+  "userinfo_endpoint": "http://localhost:5000/connect/userinfo",
+  "end_session_endpoint": "http://localhost:5000/connect/endsession",
+  "check_session_iframe": "http://localhost:5000/connect/checksession",
+  "revocation_endpoint": "http://localhost:5000/connect/revocation",
+  "introspection_endpoint": "http://localhost:5000/connect/introspect",
+  "frontchannel_logout_supported": true,
+  "frontchannel_logout_session_supported": true,
+  "backchannel_logout_supported": true,
+  "backchannel_logout_session_supported": true,
+  "scopes_supported": [
+    "api1",
+    "offline_access"
+  ],
+  "claims_supported": [],
+  "grant_types_supported": [
+    "authorization_code",
+    "client_credentials",
+    "refresh_token",
+    "implicit"
+  ],
+  "response_types_supported": [
+    "code",
+    "token",
+    "id_token",
+    "id_token token",
+    "code id_token",
+    "code token",
+    "code id_token token"
+  ],
+  "response_modes_supported": [
+    "form_post",
+    "query",
+    "fragment"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "client_secret_basic",
+    "client_secret_post"
+  ],
+  "subject_types_supported": [
+    "public"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "RS256"
+  ],
+  "code_challenge_methods_supported": [
+    "plain",
+    "S256"
+  ]
+}
+```
 ## Api
 1.创建一个ASP.NET Core Web API项目   
 2.引用IdentityServer4.AccessTokenValidation  
 3.定义一个Api接口   
 用于测试授权  
-如果你直接访问http://localhost:5001/identity,你会得到一个401错误,因为调用这个接口需要凭证   
+如果你直接访问http://localhost:5001/identity ,你会得到一个401错误,因为调用这个接口需要凭证   
 ```C#
 [Route("identity")]
 [Authorize]
