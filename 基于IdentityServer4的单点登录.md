@@ -266,9 +266,9 @@ client.SetBearerToken(tokenResponse.AccessToken);
 //访问之前定义好的Api项目的方法
 var content = await client.GetStringAsync("http://localhost:5001/identity");
 ```
-参考文档:
-https://identityserver4.readthedocs.io/en/release/topics/startup.html
+参考文档:    
+https://identityserver4.readthedocs.io/en/release/topics/startup.html   
 
 ### 相关文档
-其他本文没有涵盖的内容，可以去官网进行查看：  
+其他本文没有涵盖的内容，可以去官网进行查看：    
 https://identityserver4.readthedocs.io/en/release/index.html  
