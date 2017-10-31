@@ -1,33 +1,33 @@
 ### 下载示例代码
-下载地址：https://github.com/IdentityServer/IdentityServer4.Samples  
-本文以IdentityServer4.Samples/Quickstarts/6_AspNetIdentity/的项目作为示例进行讲解  
+下载地址：https://github.com/IdentityServer/IdentityServer4.Samples   
+本文以IdentityServer4.Samples/Quickstarts/6_AspNetIdentity/的项目作为示例进行讲解    
 
-### 基本结构讲解
-项目结构如下
-![1](https://user-images.githubusercontent.com/19277908/32213798-b1f62e0c-be57-11e7-9448-d33a24f9a4ec.png)
-下面分开来讲
+### 基本结构讲解 
+项目结构如下  
+![1](https://user-images.githubusercontent.com/19277908/32213798-b1f62e0c-be57-11e7-9448-d33a24f9a4ec.png)  
+下面分开来讲  
 #### IdentityServer
-1.引用IdentityServer4.AspNetIdentity
-2.配置服务
+1.引用IdentityServer4.AspNetIdentity  
+2.配置服务  
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
     var builder = services.AddIdentityServer();
 }
 ```
-3.配置管道
-注意配置管道要写在路由的前面...
+3.配置管道  
+注意配置管道要写在路由的前面...  
 ```C#
 public void Configure(IApplicationBuilder app)
 {
     app.UseIdentityServer();
 }
 ```
-4.定义资源(Resource)
-资源分为身份资源(Identity resources)和API资源(API resources)
-(1)身份资源(Identity resources)
-身份资源是用户的用户名，姓名或电子邮件地址等数据。身份资源具有唯一的名称，可以为其分配任意声明类型。然后，这些声明将被包含在用户的身份令牌中。客户端将使用scope参数来请求访问身份资源。
-身份资源可以是IdentityServer自带的资源,也可以是自定义的资源。
+4.定义资源(Resource)  
+资源分为身份资源(Identity resources)和API资源(API resources)  
+(1)身份资源(Identity resources)  
+身份资源是用户的用户名，姓名或电子邮件地址等数据。身份资源具有唯一的名称，可以为其分配任意声明类型。然后，这些声明将被包含在用户的身份令牌中。客户端将使用scope参数来请求访问身份资源。  
+身份资源可以是IdentityServer自带的资源,也可以是自定义的资源。  
 ```C#
 public static IEnumerable<IdentityResource> GetIdentityResources()
 {
@@ -46,8 +46,8 @@ public static IEnumerable<IdentityResource> GetIdentityResources()
     };
 }
 ```
-(2)API资源(API resources)
-API资源是客户端访问API获得的资源
+(2)API资源(API resources)  
+API资源是客户端访问API获得的资源   
 ```C#
 public static IEnumerable<ApiResource> GetApis()
 {
@@ -90,8 +90,8 @@ public static IEnumerable<ApiResource> GetApis()
     };
 }
 ```
-5.定义客户端（Client）
-根据不同的客户端，需要不同的配置，一些是MVC客户端的配置
+5.定义客户端（Client）   
+根据不同的客户端，需要不同的配置，一些是MVC客户端的配置   
 ```C#
 var mvcClient = new Client
 {
@@ -118,8 +118,8 @@ var mvcClient = new Client
     },
 };
 ```
-其他配置请参阅：https://identityserver4.readthedocs.io/en/release/topics/clients.html
-6.把资源信息和客户端信息交给IdentityServer——重写配置
+其他配置请参阅：https://identityserver4.readthedocs.io/en/release/topics/clients.html  
+6.把资源信息和客户端信息交给IdentityServer——重写配置   
 ```C#
 services.AddIdentityServer()
     //读取客户端列表
@@ -140,12 +140,12 @@ services.AddAuthentication("MyCookie")
         options.ExpireTimeSpan = ...;
     });
 ```
-这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库
-至此IdentityServer完成
+这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库   
+至此IdentityServer完成   
 
 #### Api
-1.引用IdentityServer4.AccessTokenValidation
-2.配置：将Api与IdentityServer服务器挂钩
+1.引用IdentityServer4.AccessTokenValidation   
+2.配置：将Api与IdentityServer服务器挂钩   
 ```C#
 public class Startup
 {
@@ -174,7 +174,7 @@ public class Startup
     }
 }
 ```
-3.添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份。
+3.添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份。   
 ```C#
 [Route("identity")]
 [Authorize]
@@ -189,9 +189,9 @@ public class IdentityController : ControllerBase
 ```
 
 #### Client
-以MvcClient项目为例
-1.引用IdentityModel
-2.配置
+以MvcClient项目为例  
+1.引用IdentityModel  
+2.配置  
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -241,7 +241,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     app.UseMvcWithDefaultRoute();
 }
 ```
-3.使用用户令牌访问Api
+3.使用用户令牌访问Api   
 ```C#
 var accessToken = await HttpContext.GetTokenAsync("access_token");
 
@@ -250,7 +250,7 @@ client.SetBearerToken(accessToken);
 //访问之前定义好的Api项目的方法
 var content = await client.GetStringAsync("http://localhost:5001/identity");
 ```
-4.使用application identity访问Api
+4.使用application identity访问Api   
 ```C#
 //先访问IdentityServer服务器，获得授权令牌
 //传参访问地址、客户端Id，客户端Secret
