@@ -118,7 +118,8 @@ var mvcClient = new Client
     },
 };
 ```
-其他配置请参阅：https://identityserver4.readthedocs.io/en/release/topics/clients.html  
+其他配置请参阅：   
+https://identityserver4.readthedocs.io/en/release/topics/clients.html  
 6.把资源信息和客户端信息交给IdentityServer——重写配置   
 ```C#
 services.AddIdentityServer()
@@ -141,7 +142,8 @@ services.AddAuthentication("MyCookie")
     });
 ```
 这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库   
-至此IdentityServer完成   
+参阅：https://identityserver4.readthedocs.io/en/release/quickstarts/8_entity_framework.html   
+至此IdentityServer完成     
 
 #### Api
 1.引用IdentityServer4.AccessTokenValidation   
