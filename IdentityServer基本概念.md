@@ -2,7 +2,7 @@
 IdentityServer4是一个基于OpenID Connect和OAuth 2.0的针对ASP.NET Core 2.0的框架。  
 它具有以下特性：  
 (1)身份验证服务   
-针对你的所有应用程序(网站,移动,服务等)有集中的登录逻辑和工作流,IdentityServer是一个官方认证的OpenID Connect的实现.  
+针对你的所有应用程序(网站,移动,服务,原生应用等)有集中的登录逻辑和工作流,IdentityServer是一个官方认证的OpenID Connect的实现.  
 (2)单点登录/注销  
 (3)访问受到控制的API  
 为不同的客户提供访问API的令牌,比如网站,SPA,移动等  
@@ -17,3 +17,41 @@ IdentityServer使用Apache 2许可，这允许开发者们在它的基础上构�
 翻译自：https://identityserver4.readthedocs.io/en/release/  
 
 ### 概念图
+![apparch](https://user-images.githubusercontent.com/19277908/32205969-5f772dfe-be2d-11e7-91b9-851d885b841d.png)
+最常见的交互是:
+浏览器与web应用程序通信
+web应用程序与web APIs进行通信
+基于浏览器的应用程序与web APIs通信
+原生应用与web APIs通信
+基于服务的应用程序与web APIs通信
+web APIs与web APIs进行通信
+
+通常，每个层(前端、中间层和后端)都必须保护资源，并实现身份认证和授权.所以它们通常是针对同一个用户进行存储.
+将这些基本安全功能外包给安全令牌服务,可以防止在这些应用程序和端点之间复制该功能.
+对应用程序进行重构以支持安全令牌服务,这将形成以下体系结构和协议:
+![protocols](https://user-images.githubusercontent.com/19277908/32211021-952c33f4-be4b-11e7-8664-d909db8dc22b.png)
+这样的设计将安全问题分为两部分:
+#### 认证
+当应用程序需要知道当前用户的身份时，需要进行身份验证。 通常，这些应用程序代表该用户管理数据，并且需要确保该用户只能访问他被允许的数据。 最常见的例子是（经典）Web应用程序 - 但是基于原生和基于JS的应用程序也需要进行身份验证。
+
+最常见的身份验证协议是SAML2p，WS-Federation和OpenID Connect - SAML2p是最流行和最广泛部署的。
+
+OpenID Connect是三款中最新的，但被认为是未来的趋势，因为它具有现代应用的最大潜力。 它是从一开始就构建用于移动应用场景的，并且被设计为API友好。 
+#### API 访问
+应用程序有两种基本的方式与API通信:使用应用程序标识或委派用户的身份。 有时候两种方法需要组合使用。
+
+OAuth2是允许应用程序从安全令牌服务请求访问令牌,并使用它们与API进行通信的协议。这种方式减少了客户端应用程序和API的复杂性，因为认证和授权可以集中在了一起。
+#### OpenID Connect和OAuth 2.0:一起食用更佳
+OpenID Connect和OAuth 2.0非常相似,实际上OpenID Connect是在OAuth 2.0之上的扩展。两个基本的安全考虑，身份验证和API访问，被组合成了一个单一的协议,通常与安全令牌服务一起单一往返。
+
+我们认为OpenID Connect和OAuth 2.0的组合是在可预见的未来保护现代应用程序的最佳方法。IdentityServer4是这两个协议的实现，并且经过高度优化，可以解决当今移动,原生和Web应用程序的典型安全问题。
+#### IdentityServer4可以帮助我们实现什么
+IdentityServer是将规范兼容的OpenID Connect和OAuth 2.0终结点添加到任意ASP.NET Core应用程序的中间件。
+
+通常，你构建（或重新使用）包含登录和注销页面的应用程序，IdentityServer中间件会向其添加必要的协议头，以便客户端应用程序可以使用这些标准协议与其对话。
+![middleware](https://user-images.githubusercontent.com/19277908/32212572-6d717c50-be52-11e7-836a-d0013558461a.png)
+
+托管应用程序可以像你想要的一样复杂，但是我们通常建议通过仅包含身份验证相关的UI来使攻击面尽可能小。
+翻译自:https://identityserver4.readthedocs.io/en/release/intro/big_picture.html
+
+### 术语
