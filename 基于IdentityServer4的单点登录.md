@@ -1,5 +1,6 @@
 ## 组成
 IdentityServer,Api和Client(客户端,asp .net core)   
+本文以官方demo:https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/6_AspNetIdentity  作为模板进行讲解   
 
 ## IdentityServer
 1.引用IdentityServer4.AspNetIdentity   
@@ -335,6 +336,3 @@ client.SetBearerToken(tokenResponse.AccessToken);
 //访问之前定义好的Api项目的方法
 var content = await client.GetStringAsync("http://localhost:5001/identity");
 ```
-
-### 示例代码
-https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/6_AspNetIdentity
