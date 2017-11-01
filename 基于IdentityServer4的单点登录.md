@@ -1,10 +1,10 @@
 ## 组成
-IdentityServer,Api和Client(客户端,asp .net core)
+IdentityServer,Api和Client(客户端,asp .net core)   
 
 ## IdentityServer
-1.引用IdentityServer4.AspNetIdentity
-2.定义资源
-新建Config.cs文件,定义Api资源与Identity资源
+1.引用IdentityServer4.AspNetIdentity   
+2.定义资源  
+新建Config.cs文件,定义Api资源与Identity资源   
 ```C#
 public static IEnumerable<IdentityResource> GetIdentityResources()
 {
@@ -64,7 +64,7 @@ public static IEnumerable<ApiResource> GetApiResources()
 }
 ```
 3.定义客户端
-客户端指想要访问资源的Client
+客户端指想要访问资源的Client   
 ```C#
 public static IEnumerable<Client> GetClients()
 {
@@ -99,7 +99,7 @@ public static IEnumerable<Client> GetClients()
 }
 ```
 4.配置
-把资源信息和客户端信息交给IdentityServer
+把资源信息和客户端信息交给IdentityServer   
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -122,10 +122,10 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     app.UseIdentityServer();
 }
 ```
-这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库
-参阅：https://identityserver4.readthedocs.io/en/release/quickstarts/8_entity_framework.html
-5.多客户端的统一登录
-(1)用户表
+这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库   
+参阅：https://identityserver4.readthedocs.io/en/release/quickstarts/8_entity_framework.html   
+5.多客户端的统一登录  
+(1)用户表  
 ```C#
 //ApplicationUser继承于IdentityUser,可以在此为用户表添加属性,字段
 public class ApplicationUser : IdentityUser
@@ -211,13 +211,13 @@ public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = 
     return View(model);
 }
 ```
-6.设置IdentityServer项目的端口号为5000
-7.其他
-整个流程还需要包括注册,忘记密码,第三方登录,修改用户信息等,这些不属于IdentityServer的讨论范畴,在此不做讨论
+6.设置IdentityServer项目的端口号为5000   
+7.其他   
+整个流程还需要包括注册,忘记密码,第三方登录,修改用户信息等,这些不属于IdentityServer的讨论范畴,在此不做讨论   
 
 ## Api
-1.引用IdentityServer4.AccessTokenValidation
-2.配置：将Api与IdentityServer服务器挂钩
+1.引用IdentityServer4.AccessTokenValidation   
+2.配置：将Api与IdentityServer服务器挂钩   
 ```C#
 public class Startup
 {
@@ -247,7 +247,7 @@ public class Startup
 }
 ```
 3.Api接口
-添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份
+添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份   
 ```C#
 [Route("identity")]
 [Authorize]
@@ -260,12 +260,12 @@ public class IdentityController : ControllerBase
     }
 }
 ```
-4.设置Api项目的端口号为5001
+4.设置Api项目的端口号为5001   
 
 ## Client
-以MvcClient项目为例
-1.引用IdentityModel
-2.配置
+以MvcClient项目为例   
+1.引用IdentityModel   
+2.配置  
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -300,9 +300,9 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     app.UseAuthentication();
 }
 ```
-3.登录:跳转到IdentityServer的统一登录页面
+3.登录:跳转到IdentityServer的统一登录页面   
 ```C#
-//访问Secure页面的时候,如果没有登录,会自动跳转到设置的Authority的网址
+//访问Secure页面的时候,如果没有登录,会自动跳转到设置的Authority的网址   
 [Authorize]
 public IActionResult Secure()
 {
@@ -311,8 +311,8 @@ public IActionResult Secure()
     return View();
 }
 ```
-4.登陆成功后,调用Api接口
-(1)使用用户令牌访问Api
+4.登陆成功后,调用Api接口   
+(1)使用用户令牌访问Api   
 ```C#
 var accessToken = await HttpContext.GetTokenAsync("access_token");
 
