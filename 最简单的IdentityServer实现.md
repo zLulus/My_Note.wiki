@@ -2,6 +2,7 @@
 IdentityServer:用于登录、身份认证与授权
 Api:提供获得授权后调用的各接口
 Client(客户端,控制台):访问IdentityServer授权，再访问Api接口
+本文以官方demo:https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/1_ClientCredentials  进行讲解     
 
 ## IdentityServer
 1.引用IdentityServer4  
@@ -211,5 +212,3 @@ else
     Console.WriteLine(JArray.Parse(content));
 }
 ```
-### demo地址
-https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/1_ClientCredentials   
