@@ -1,12 +1,12 @@
 ## 组成
-IdentityServer:用于登录、身份认证与授权
-Api:提供获得授权后调用的各接口
-Client(客户端,控制台):访问IdentityServer授权，再访问Api接口
+IdentityServer:用于登录、身份认证与授权  
+Api:提供获得授权后调用的各接口  
+Client(客户端,控制台):访问IdentityServer授权，再访问Api接口  
 本文以官方demo:https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/1_ClientCredentials  进行讲解     
 
 ## IdentityServer
-1.引用IdentityServer4  
-2.定义Api资源  
+#### 1.引用IdentityServer4  
+#### 2.定义Api资源  
 添加一个Config.cs文件,在其中定义Api资源   
 ```C#
 public static IEnumerable<ApiResource> GetApiResources()
@@ -18,8 +18,7 @@ public static IEnumerable<ApiResource> GetApiResources()
     };
 }
 ```
-
-3.定义Client   
+#### 3.定义Client   
 继续在Config.cs中添加Client   
 ```C#
 public static IEnumerable<Client> GetClients()
@@ -45,7 +44,7 @@ public static IEnumerable<Client> GetClients()
     };
 }
 ```
-4.配置IdentityServer   
+#### 4.配置IdentityServer   
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -59,9 +58,9 @@ public void ConfigureServices(IServiceCollection services)
         .AddInMemoryClients(Config.GetClients());
 }
 ```
-5.在属性中将IdentityServer项目的端口号设置为5000  
+#### 5.在属性中将IdentityServer项目的端口号设置为5000  
 ![1](https://user-images.githubusercontent.com/19277908/32248620-9187449e-be5c-11e7-8142-fb9e5111920f.png)  
-6.查看IdentityServer的相关信息   
+#### 6.查看IdentityServer的相关信息   
 通过这个网址查看:http://localhost:5000/.well-known/openid-configuration  
 ![2](https://user-images.githubusercontent.com/19277908/32248574-7472e5de-be5c-11e7-9f17-6b25a6b473ff.png)   
 ```json
@@ -121,9 +120,9 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 ## Api
-1.创建一个ASP.NET Core Web API项目   
-2.引用IdentityServer4.AccessTokenValidation  
-3.定义一个Api接口   
+#### 1.创建一个ASP.NET Core Web API项目   
+#### 2.引用IdentityServer4.AccessTokenValidation  
+#### 3.定义一个Api接口   
 用于测试授权  
 如果你直接访问http://localhost:5001/identity ,你会得到一个401错误,因为调用这个接口需要凭证   
 ```C#
@@ -138,7 +137,7 @@ public class IdentityController : ControllerBase
     }
 }
 ```
-4.配置Api   
+#### 4.配置Api   
 ```C#
 public class Startup
 {
@@ -170,11 +169,11 @@ public class Startup
     }
 }
 ```
-4.在属性中将Api项目的端口号设置为5001   
+#### 5.在属性中将Api项目的端口号设置为5001   
 ## Client
 客户端控制台演示请求访问令牌，然后使用此令牌访问API   
-1.新建一个.net core的控制台程序   
-2.引用IdentityModel   
+#### 1.新建一个.net core的控制台程序   
+#### 2.引用IdentityModel   
 ```C#
 //从元数据中发现终结点,查找IdentityServer
 var disco = await DiscoveryClient.GetAsync("http://localhost:5000");
