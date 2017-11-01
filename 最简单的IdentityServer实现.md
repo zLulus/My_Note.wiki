@@ -1,5 +1,7 @@
 ## 组成
-IdentityServer,Api和Client(客户端,控制台)   
+IdentityServer:用于登录、身份认证与授权
+Api:提供获得授权后调用的各接口
+Client(客户端,控制台):访问IdentityServer授权，再访问Api接口
 
 ## IdentityServer
 1.引用IdentityServer4  
