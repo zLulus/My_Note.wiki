@@ -1,3 +1,4 @@
+### 下载与运行
 windows系统的下载地址是:   
 https://www.gnu.org/software/octave/download.html   
 有安装版，有免安装版   
@@ -6,4 +7,17 @@ https://www.gnu.org/software/octave/download.html
 octave-gui.exe是含UI的IDE   
 octave-cli-4.2.1.exe是不含UI的控制台IDE   
 ![2](https://user-images.githubusercontent.com/19277908/32362607-b17b7216-c0a5-11e7-811e-e0995ad6b80f.png)   
-    
+
+### 查看帮助
+显示当前Octave会话中可用的所有运算符，关键字，内置函数和可加载函数
+另一种方法是使用lookfor函数搜索文档
+```Octave
+help --list
+```
+显示某个命令的帮助文档，比如plot
+```Octave
+help plot
+```
+
+### 官方文档
+https://www.gnu.org/software/octave/doc/interpreter
