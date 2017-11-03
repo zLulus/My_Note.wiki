@@ -9,12 +9,14 @@ octave-cli-4.2.1.exe是不含UI的控制台IDE
 ![2](https://user-images.githubusercontent.com/19277908/32362607-b17b7216-c0a5-11e7-811e-e0995ad6b80f.png)   
 
 ### 查看帮助
-显示当前Octave会话中可用的所有运算符，关键字，内置函数和可加载函数   
+1.显示当前Octave会话中可用的所有运算符，关键字，内置函数和可加载函数   
 另一种方法是使用lookfor函数搜索文档   
 ```Octave
 help --list
 ```
-显示某个命令的帮助文档，比如plot  
+使用：-- less -- (f)orward, (b)ack, (q)uit   
+f，b用于翻页，q取消返回   
+2.显示某个命令的帮助文档，比如plot   
 ```Octave
 help plot
 ```
