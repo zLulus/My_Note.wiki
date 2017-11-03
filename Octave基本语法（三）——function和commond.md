@@ -55,10 +55,12 @@ x - w + y + …
 ### commond
 commond没有参数  
 一个完整的commond描述：
+```
 : diary  
 : diary on  
 : diary off  
 : diary filename  
+```
 记录所有命令及其生成的输出的列表，并将它们一起显示在终端上。  
 有效的选项有：  
 on  
