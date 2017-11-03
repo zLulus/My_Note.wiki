@@ -20,7 +20,14 @@ private List<(int number, int newNumber)> CaculateByTuple(List<int> numbers)
 
 ### 匿名对象
 ```C#
-
+private dynamic CaculateByDynamic(int number)
+{
+    return new
+    {
+        number = number,
+        newNumber = number * number
+    };
+}
 ```
 
 ### ref&out
@@ -68,6 +75,10 @@ public void Test()
     number = returnValues.number;
     newNumber = returnValues.newNumber;
 
+    //匿名对象
+    var returnValues2 = CaculateByDynamic(number);
+    number = returnValues2.number;
+    newNumber = returnValues2.newNumber;
 
     //元组2
     List<int> numbers = new List<int>();
@@ -79,3 +90,4 @@ public void Test()
 ```
 
 ### 示例
+https://github.com/zLulus/NotePractice/blob/dev3/Console/ConsoleDemo/ReturnsMultipleValuesTest.cs
