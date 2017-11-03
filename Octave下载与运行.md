@@ -21,5 +21,13 @@ f，b用于翻页，q取消返回
 help plot
 ```
 
+### 编辑和重新发布以前的命令
+在Octave提示符下，您可以使用Emacs或vi风格的编辑命令调用，默认键绑定使用Emacs样式命令   
+要调用上一个命令，请按Control-p（简写为C-p）,这样做通常会带回上一行的输入   
+C-n将显示下一行输入  
+C-b将光标向后移动  
+C-f将光标向前移动  
+......
+
 ### 官方文档
 https://www.gnu.org/software/octave/doc/interpreter
