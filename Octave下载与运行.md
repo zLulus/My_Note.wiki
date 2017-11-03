@@ -20,7 +20,7 @@ f，b用于翻页，q取消返回
 ```Octave
 help plot
 ```
-详细的官方说明：   
+详细的官方文档：   
 https://www.gnu.org/software/octave/doc/interpreter/Getting-Help.html#Getting-Help   
 
 ### 编辑和重新发布以前的命令
@@ -30,6 +30,5 @@ C-n将显示下一行输入
 C-b将光标向后移动  
 C-f将光标向前移动  
 ......
-
-### 官方文档
-https://www.gnu.org/software/octave/doc/interpreter
+详细的官方文档：   
+https://www.gnu.org/software/octave/doc/interpreter/Command-Line-Editing.html#Command-Line-Editing   
