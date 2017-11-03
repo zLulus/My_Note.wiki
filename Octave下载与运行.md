@@ -20,6 +20,8 @@ f，b用于翻页，q取消返回
 ```Octave
 help plot
 ```
+详细的官方说明：   
+https://www.gnu.org/software/octave/doc/interpreter/Getting-Help.html#Getting-Help   
 
 ### 编辑和重新发布以前的命令
 在Octave提示符下，您可以使用Emacs或vi风格的编辑命令调用，默认键绑定使用Emacs样式命令   
