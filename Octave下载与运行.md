@@ -1,6 +1,9 @@
 windows系统的下载地址是:   
 https://www.gnu.org/software/octave/download.html   
 有安装版，有免安装版   
+![1](https://user-images.githubusercontent.com/19277908/32362606-b10c0dae-c0a5-11e7-8903-0fda21a7b04f.png)   
 我下载的是免安装版，之后解压，在bin目录下找到启动程序   
 octave-gui.exe是含UI的IDE   
 octave-cli-4.2.1.exe是不含UI的控制台IDE   
+![2](https://user-images.githubusercontent.com/19277908/32362607-b17b7216-c0a5-11e7-811e-e0995ad6b80f.png)   
+    
