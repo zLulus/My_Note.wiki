@@ -5,17 +5,20 @@ Client(客户端,控制台):访问IdentityServer授权，再访问Api接口
 本文以官方demo:https://github.com/IdentityServer/IdentityServer4.Samples/tree/release/Quickstarts/1_ClientCredentials  进行讲解     
 
 ## 流程
-<img width="312" alt="1" src="https://user-images.githubusercontent.com/19277908/32472204-660fd57a-c39c-11e7-950b-5513de0aea7b.png">   
+<img width="312" alt="1" src="https://user-images.githubusercontent.com/19277908/32472204-660fd57a-c39c-11e7-950b-5513de0aea7b.png">     
+
 预设：IdentityServer配置各Api相关信息，Api配置IdentityServer相关信息   
 1.Client访问IdentityServer   
 2.IdentityServer验证用户信息并授权，返回给Client   
-3.Client拿着令牌去访问Api   
-4.Api确认令牌，并返回请求结果
+3.Client拿着令牌去访问Api    
+4.Api确认令牌，并返回请求结果  
 
 ## IdentityServer
 #### 1.引用IdentityServer4  
 #### 2.定义Api资源  
 添加一个Config.cs文件,在其中定义Api资源   
+Api资源指上述的Api，可以有多个，在这里设置了，并且Api的配置与之匹配，IdentityServer才能识别那个Api    
+eg.IdentityServer项目的Api资源池里面有一个名叫"api1"的Api资源，Api项目中设置ApiName为"api1"，则双方匹配   
 ```C#
 public static IEnumerable<ApiResource> GetApiResources()
 {
@@ -26,8 +29,11 @@ public static IEnumerable<ApiResource> GetApiResources()
     };
 }
 ```
-#### 3.定义Client   
-继续在Config.cs中添加Client   
+#### 3.定义Client    
+继续在Config.cs中添加Client     
+Client指的是各个调用服务的客户端，可以有多个    
+用户要设置ClientId，这是它的唯一标志，在Client列表里面，ClientId不能重复，ClientSecrets是用来验证用户的密码，AllowedScopes记录了它的权限范围      
+注意：可以多个客户端共用一个ClientId，则对于IdentityServer来说，这些客户端都是一个"Client"。这个在你的客户端都具有相同的权限范围，或者说要求完全一样的时候，可以简化为这样。   
 ```C#
 public static IEnumerable<Client> GetClients()
 {
@@ -37,22 +43,22 @@ public static IEnumerable<Client> GetClients()
         {
             ClientId = "client",
 
-            // no interactive user, use the clientid/secret for authentication
             AllowedGrantTypes = GrantTypes.ClientCredentials,
 
-            // secret for authentication
+            // 用于验证的secret
             ClientSecrets =
             {
                 new Secret("secret".Sha256())
             },
 
-            // scopes that client has access to
+            // 允许的范围
             AllowedScopes = { "api1" }
         }
     };
 }
 ```
 #### 4.配置IdentityServer   
+在services里面添加IdentityServer，并且将Api资源和Client集合放入内存，交给IdentityServer   
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
@@ -133,6 +139,7 @@ public void ConfigureServices(IServiceCollection services)
 #### 3.定义一个Api接口   
 用于测试授权  
 如果你直接访问http://localhost:5001/identity ,你会得到一个401错误,因为调用这个接口需要凭证   
+这里设置一个Api接口，路由是"identity"，跟传统的/controller/action访问路由不同，GET请求访问/identity即可   
 ```C#
 [Route("identity")]
 [Authorize]
@@ -146,6 +153,8 @@ public class IdentityController : ControllerBase
 }
 ```
 #### 4.配置Api   
+services添加IdentityServerAuthentication，设置授权地址为IdentityServer的网址（这里保证了在用户访问到未授权的方法时，会自动跳转到IdentityServer的授权页面）   
+注意保证Api的ApiName在IdentityServer的Api集合中   
 ```C#
 public class Startup
 {
