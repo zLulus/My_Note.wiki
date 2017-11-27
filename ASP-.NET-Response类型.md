@@ -1,3 +1,4 @@
+```C#
 .ContentType
  .htm,.html    Response.ContentType = "text/HTML";
  .txt    Response.ContentType= "text/plain";
@@ -6,3 +7,4 @@
  .jpg,.jpeg   Response.ContentType = "image/jpeg";
  .gif    Response.ContentType = "image/GIF";
  .pdf    Response.ContentType= "application/pdf";
+```
