@@ -41,7 +41,6 @@ INSERT语句中，必须指定插入列的列表
 # 性能相关
 ### WITH(NOLOCK)
 SELECT中涉及的表和视图，在非事务和特别的完整性要求的上下文中，使用WITH(NOLOCK)，而非NOLOCK   
-二者区别：（TODO）  
 跨服务器查询语句时，可以用WITH(NOLOCK)  
 ### 尽量利用主键
 在UPDATE和DELETE的WHERE子句中，尽量用主键   
