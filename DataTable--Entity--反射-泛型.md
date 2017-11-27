@@ -1,3 +1,4 @@
+```C#
 public static IEnumerable<T> Parse<T>(IEnumerable<DataRow> rows) where T : class, new()
 {
     if (rows == null || Enumerable.FirstOrDefault<DataRow>(rows) == null)
@@ -28,3 +29,4 @@ private static void Parse(object obj, IEnumerable<PropertyInfo> properties, Data
         catch{ }
     }
 }
+```
