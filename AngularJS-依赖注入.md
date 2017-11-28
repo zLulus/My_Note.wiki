@@ -14,7 +14,7 @@ app.controller('costCtrl', function($scope) {
 });
 ```
 
-### angularjs 定制服务
+### angularjs 自定义服务
 angularjs可以定义自己的服务，并通过依赖注入来使用  
 参考资料：   
 http://www.runoob.com/angularjs/angularjs-services.html
