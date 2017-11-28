@@ -1,4 +1,5 @@
 前台  +引用layerui
+```js
 <scriptsrc="~/Scripts/bootstrap.min.js"></script>
 <scriptsrc="~/Scripts/bootstrap-filestyle.min.js"></script>
 <styletype="text/css">
@@ -172,46 +173,47 @@ $('#localImag1').filestyle({
         $("#imagePath").val(path);
     }
 </script>
- 
+```
 后台
+```C#
 //上传图片 新增门店资产、修改门店资产使用
-        public ActionResult UploadPicture()
+public ActionResult UploadPicture()
+{
+    var _SImage = string.Empty;
+    Exception ex =null;
+    try
+    {
+        if(Request.Files.Count > 0)
         {
-            var _SImage = string.Empty;
-            Exception ex =null;
-            try
-            {
-                if(Request.Files.Count > 0)
-                {
-                    var Imgfile =Request.Files[0];
-                    var ext = Path.GetExtension(Imgfile.FileName);
-                    var client = new WcfClinet<IFileUpload>();
-                    //存的时候用相对路径
-                    var ImageFilePath =WebConfigurationManager.AppSettings["UploadShopAsset_image"];
-                    _SImage = ImageFilePath + Guid.NewGuid().ToString()+ ext;
-                    var buffer = new byte[Imgfile.ContentLength];
-                   Imgfile.InputStream.Read(buffer, 0, buffer.Length);
-                    var result_2 =client.InvokeWcfClinet(w => w.UploadImage(_SImage, buffer, 1000, 1000));
-                    return Json(new
-                    {
-                        //读的时候用网址  http://image.tuhu.test/   +相对路径  /yewu/tuhu_shop/ShopAsset/  +GUID
-                        SImage = WebConfigurationManager.AppSettings["UploadDoMain"] + _SImage,
-                        Msg = "上传成功"
-                    }, "text/html");
-                }
-            }
-            catch (Exception error)
-            {
-                ex = error;
-            }
+            var Imgfile =Request.Files[0];
+            var ext = Path.GetExtension(Imgfile.FileName);
+            var client = new WcfClinet<IFileUpload>();
+            //存的时候用相对路径
+            var ImageFilePath =WebConfigurationManager.AppSettings["UploadShopAsset_image"];
+            _SImage = ImageFilePath + Guid.NewGuid().ToString()+ ext;
+            var buffer = new byte[Imgfile.ContentLength];
+            Imgfile.InputStream.Read(buffer, 0, buffer.Length);
+            var result_2 =client.InvokeWcfClinet(w => w.UploadImage(_SImage, buffer, 1000, 1000));
             return Json(new
             {
                 //读的时候用网址  http://image.tuhu.test/   +相对路径  /yewu/tuhu_shop/ShopAsset/  +GUID
-                SImage = "",
-                Msg = ex != null ? ex.Message :""
+                SImage = WebConfigurationManager.AppSettings["UploadDoMain"] + _SImage,
+                Msg = "上传成功"
             }, "text/html");
         }
-
+    }
+    catch (Exception error)
+    {
+        ex = error;
+    }
+    return Json(new
+    {
+        //读的时候用网址  http://image.tuhu.test/   +相对路径  /yewu/tuhu_shop/ShopAsset/  +GUID
+        SImage = "",
+        Msg = ex != null ? ex.Message :""
+    }, "text/html");
+}
+```
 
 上传图片状态判断
 
