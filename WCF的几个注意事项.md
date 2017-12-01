@@ -1,10 +1,11 @@
 ### wcf托管服务注意的问题
-加上项目分为客户端-WCF服务-数据库三层   
+加上项目分为客户端-WCF服务-逻辑层-数据库三层   
 wcf一直出现异常，说没有初始化啊之类的，如果你的逻辑代码确定没有问题的话，思考是不是wcf的配置文件(app.config)出了问题   
 由于wcf，逻辑层，数据库层是同域的，虽然都引用了，但是需要在配置文件里面也需要修改   
 <img width="300" alt="1" src="https://user-images.githubusercontent.com/19277908/33465745-7b4cc0b0-d684-11e7-9893-a15be1e2e2fa.png">   
 ```
-需要把逻辑层的，数据库层的app.config拷贝到wcf的app.config里面（wcf是主线部分，客户端通过wcf来访问）   
+需要把逻辑层的，数据库层的app.config拷贝到wcf的app.config里面（wcf是主线部分，客户端通过wcf来访问）     
+WCF需要“认识”逻辑层和数据库层   
 ```
 但是！！！拷贝的时候虽然不懂得全部拷贝过来，简单粗暴，还是稍微注意一下结构   
 ![2](https://user-images.githubusercontent.com/19277908/33465762-8cf9ba98-d684-11e7-8fb7-7337b1a7e159.png)  
