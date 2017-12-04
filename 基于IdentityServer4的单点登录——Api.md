@@ -1,6 +1,5 @@
-## Api
-#### 1.引用IdentityServer4.AccessTokenValidation   
-#### 2.配置：将Api与IdentityServer服务器挂钩   
+## 1.引用IdentityServer4.AccessTokenValidation   
+## 2.配置：将Api与IdentityServer服务器挂钩   
 ```C#
 public class Startup
 {
@@ -29,7 +28,7 @@ public class Startup
     }
 }
 ```
-#### 3.Api接口
+## 3.Api接口
 添加一个新的Controller,使用此控制器来测试授权要求，以及通过Api可视化声明身份   
 ```C#
 [Route("identity")]
@@ -43,4 +42,4 @@ public class IdentityController : ControllerBase
     }
 }
 ```
-#### 4.设置Api项目的端口号为5001   
+## 4.设置Api项目的端口号为5001   
