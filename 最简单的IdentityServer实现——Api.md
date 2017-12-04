@@ -16,6 +16,7 @@ public class IdentityController : ControllerBase
     [HttpGet]
     public IActionResult Get()
     {
+        //这里是查询声明身份
         return new JsonResult(from c in User.Claims select new { c.Type, c.Value });
     }
 }
