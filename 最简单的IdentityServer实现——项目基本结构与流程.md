@@ -1,4 +1,5 @@
-## 组成
+## 项目结构
+共分为三个组成部分：
 IdentityServer:用于登录、身份认证与授权  
 Api:提供获得授权后调用的各接口  
 Client(客户端,控制台):访问IdentityServer授权，再访问Api接口  
