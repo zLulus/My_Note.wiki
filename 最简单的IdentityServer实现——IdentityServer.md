@@ -18,7 +18,7 @@ public static IEnumerable<ApiResource> GetApiResources()
     };
 }
 ```
-## 3.定义Client    
+## 3.定义客户端Client    
 继续在Config.cs中添加Client     
 Client指的是各个调用服务的客户端，可以有多个    
 用户要设置ClientId，这是它的唯一标志，在Client列表里面，ClientId不能重复，ClientSecrets是用来验证用户的密码，AllowedScopes记录了它的权限范围      
