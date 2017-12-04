@@ -4,7 +4,7 @@
 ## 2.定义资源  
 新建Config.cs文件,定义Api资源与Identity资源      
 资源分为身份资源(Identity resources)和API资源(API resources)   
-#### 身份资源(Identity resources)   
+#### (2)身份资源(Identity resources)   
 身份资源是用户的用户名，姓名或电子邮件地址等数据。身份资源具有唯一的名称，可以为其分配任意声明类型。然后，这些声明将被包含在用户的身份令牌中。客户端将使用scope参数来请求访问身份资源。   
 身份资源可以是IdentityServer自带的资源,也可以是自定义的资源。   
 ```C#
@@ -24,7 +24,7 @@ public static IEnumerable<IdentityResource> GetIdentityResources()
     };
 }
 ```
-#### API资源(API resources)   
+#### (1)API资源(API resources)   
 API资源是客户端访问API获得的资源   
 ```C#
 public static IEnumerable<ApiResource> GetApiResources()
@@ -131,14 +131,14 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库   
 参阅：https://identityserver4.readthedocs.io/en/release/quickstarts/8_entity_framework.html   
 ## 5.多客户端的统一登录  
-(1)用户表  
+#### (1)用户表  
 ```C#
 //ApplicationUser继承于IdentityUser,可以在此为用户表添加属性,字段
 public class ApplicationUser : IdentityUser
 {
 }
 ```
-(2)页面
+#### (2)页面
 ```C#
 <div class="col-md-4">
     <section>
@@ -180,7 +180,7 @@ public class ApplicationUser : IdentityUser
     </section>
 </div>
 ```
-(3)登录方法  
+#### (3)登录方法  
 这里是AspNet Identity的内容  
 ```C#
 [HttpPost]
@@ -220,4 +220,4 @@ public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = 
 ```
 ## 6.设置IdentityServer项目的端口号为5000   
 ## 7.其他   
-整个流程还需要包括注册,忘记密码,第三方登录,修改用户信息等,这些不属于IdentityServer的讨论范畴,在此不做讨论   
+整个流程还需要包括注册,注销,忘记密码,第三方登录,修改用户信息等,这些不属于IdentityServer的讨论范畴,在此不做讨论   
