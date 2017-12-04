@@ -13,3 +13,6 @@
 2.IdentityServer验证用户信息并授权，返回给Client   
 3.Client拿着令牌去访问Api    
 4.Api确认令牌，并返回请求结果  
+
+## 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/IdentityServer/IdentityServer.EasyDemo   
