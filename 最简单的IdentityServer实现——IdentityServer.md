@@ -1,4 +1,9 @@
-## 1.引用IdentityServer4  
+## 1.新建项目
+新建项目IdentityServer.EasyDemo.IdentityServer，选择.net core 2.0   
+![1](https://user-images.githubusercontent.com/19277908/33534709-43283798-d8e4-11e7-8275-4109601c1d70.png)   
+![2](https://user-images.githubusercontent.com/19277908/33534711-439690ee-d8e4-11e7-8b09-eff4a18385df.png)   
+引用IdentityServer4   
+![3](https://user-images.githubusercontent.com/19277908/33534712-43d3c39c-d8e4-11e7-9e61-b3d232e9e629.png)   
 ## 2.定义Api资源  
 添加一个Config.cs文件,在其中定义Api资源   
 Api资源指上述的Api，可以有多个，在这里设置了，并且Api的配置与之匹配，IdentityServer才能识别那个Api    
