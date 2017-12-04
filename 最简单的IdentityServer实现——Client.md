@@ -7,7 +7,7 @@
 ## 2.调用方法
 在Program.cs中，写上调用的方法，如下所示：
 ```C#
-//从元数据中发现终结点,查找IdentityServer
+//从元数据中发现终结点,查找IdentityServer(5000端口)
 var disco = await DiscoveryClient.GetAsync("http://localhost:5000");
 if (disco.IsError)
 {
