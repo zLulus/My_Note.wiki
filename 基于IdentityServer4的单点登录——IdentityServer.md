@@ -1,6 +1,5 @@
-## IdentityServer
-#### 1.引用IdentityServer4.AspNetIdentity   
-#### 2.定义资源  
+## 1.引用IdentityServer4.AspNetIdentity   
+## 2.定义资源  
 新建Config.cs文件,定义Api资源与Identity资源      
 资源分为身份资源(Identity resources)和API资源(API resources)   
 (1)身份资源(Identity resources)   
@@ -66,7 +65,7 @@ public static IEnumerable<ApiResource> GetApiResources()
     };
 }
 ```
-#### 3.定义客户端
+## 3.定义客户端
 客户端指想要访问资源的Client   
 ```C#
 public static IEnumerable<Client> GetClients()
@@ -103,7 +102,7 @@ public static IEnumerable<Client> GetClients()
 ```
 其他配置请参阅：   
 https://identityserver4.readthedocs.io/en/release/topics/clients.html   
-#### 4.配置
+## 4.配置
 把资源信息和客户端信息交给IdentityServer   
 ```C#
 public void ConfigureServices(IServiceCollection services)
@@ -129,7 +128,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 ```
 这里需要注意的是，以上的资源信息和客户端信息是存在内存中的，可以设置为读取数据库   
 参阅：https://identityserver4.readthedocs.io/en/release/quickstarts/8_entity_framework.html   
-#### 5.多客户端的统一登录  
+## 5.多客户端的统一登录  
 (1)用户表  
 ```C#
 //ApplicationUser继承于IdentityUser,可以在此为用户表添加属性,字段
@@ -217,6 +216,6 @@ public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = 
     return View(model);
 }
 ```
-#### 6.设置IdentityServer项目的端口号为5000   
-#### 7.其他   
+## 6.设置IdentityServer项目的端口号为5000   
+## 7.其他   
 整个流程还需要包括注册,忘记密码,第三方登录,修改用户信息等,这些不属于IdentityServer的讨论范畴,在此不做讨论   
