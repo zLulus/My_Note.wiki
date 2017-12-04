@@ -61,6 +61,12 @@ public void ConfigureServices(IServiceCollection services)
         .AddInMemoryClients(Config.GetClients());
 }
 ```
+```C#
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    app.UseIdentityServer();
+}
+```
 ## 5.在属性中将IdentityServer项目的端口号设置为5000  
 ![1](https://user-images.githubusercontent.com/19277908/32248620-9187449e-be5c-11e7-8142-fb9e5111920f.png)  
 ## 6.查看IdentityServer的相关信息   
