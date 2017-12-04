@@ -1,7 +1,6 @@
-## Api
-#### 1.创建一个ASP.NET Core Web API项目   
-#### 2.引用IdentityServer4.AccessTokenValidation  
-#### 3.定义一个Api接口   
+## 1.创建一个ASP.NET Core Web API项目   
+## 2.引用IdentityServer4.AccessTokenValidation  
+## 3.定义一个Api接口   
 用于测试授权  
 如果你直接访问http://localhost:5001/identity ,你会得到一个401错误,因为调用这个接口需要凭证   
 这里设置一个Api接口，路由是"identity"，跟传统的/controller/action访问路由不同，GET请求访问/identity即可   
@@ -17,7 +16,7 @@ public class IdentityController : ControllerBase
     }
 }
 ```
-#### 4.配置Api   
+## 4.配置Api   
 services添加IdentityServerAuthentication，设置授权地址为IdentityServer的网址（这里保证了在用户访问到未授权的方法时，会自动跳转到IdentityServer的授权页面）   
 注意保证Api的ApiName在IdentityServer的Api集合中   
 ```C#
@@ -51,4 +50,4 @@ public class Startup
     }
 }
 ```
-#### 5.在属性中将Api项目的端口号设置为5001   
+## 5.在属性中将Api项目的端口号设置为5001   
