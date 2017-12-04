@@ -1,7 +1,6 @@
-## Client
 客户端控制台演示请求访问令牌，然后使用此令牌访问API   
-#### 1.新建一个.net core的控制台程序   
-#### 2.引用IdentityModel   
+## 1.新建一个.net core的控制台程序   
+## 2.引用IdentityModel   
 ```C#
 //从元数据中发现终结点,查找IdentityServer
 var disco = await DiscoveryClient.GetAsync("http://localhost:5000");
