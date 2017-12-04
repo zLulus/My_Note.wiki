@@ -1,6 +1,13 @@
 ### 基本概念
 IdentityServer4是一个基于OpenID Connect和OAuth 2.0的针对ASP.NET Core 2.0的框架。 
 
+#### IdentityServer4可以帮助我们实现什么
+IdentityServer是将规范兼容的OpenID Connect和OAuth 2.0终结点添加到任意ASP.NET Core应用程序的中间件。   
+通常，你构建（或重新使用）包含登录和注销页面的应用程序，IdentityServer中间件会向其添加必要的协议头，以便客户端应用程序可以使用这些标准协议与其对话。  
+![middleware](https://user-images.githubusercontent.com/19277908/32212572-6d717c50-be52-11e7-836a-d0013558461a.png)   
+托管应用程序可以像你想要的一样复杂，但是我们通常建议通过只制作一个身份验证相关的UI来使攻击面尽可能小。  
+翻译自:https://identityserver4.readthedocs.io/en/release/intro/big_picture.html
+
 ### 特性 
 它具有以下特性：  
 1.身份验证服务   
