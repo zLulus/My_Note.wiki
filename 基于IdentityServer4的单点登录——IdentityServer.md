@@ -4,7 +4,7 @@
 ## 2.定义资源  
 新建Config.cs文件,定义Api资源与Identity资源      
 资源分为身份资源(Identity resources)和API资源(API resources)   
-#### (2)身份资源(Identity resources)   
+#### (1)身份资源(Identity resources)   
 身份资源是用户的用户名，姓名或电子邮件地址等数据。身份资源具有唯一的名称，可以为其分配任意声明类型。然后，这些声明将被包含在用户的身份令牌中。客户端将使用scope参数来请求访问身份资源。   
 身份资源可以是IdentityServer自带的资源,也可以是自定义的资源。   
 ```C#
@@ -24,7 +24,7 @@ public static IEnumerable<IdentityResource> GetIdentityResources()
     };
 }
 ```
-#### (1)API资源(API resources)   
+#### (2)API资源(API resources)   
 API资源是客户端访问API获得的资源   
 ```C#
 public static IEnumerable<ApiResource> GetApiResources()
