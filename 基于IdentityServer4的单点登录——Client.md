@@ -1,5 +1,7 @@
 以MvcClient项目为例   
-## 1.引用IdentityModel   
+## 1.新建项目并添加引用
+新建一个asp .net core 2.0的项目   
+引用IdentityModel   
 ## 2.配置  
 比之前的控制台客户端多这个步骤，需要配置这个客户端的ClientId，Secret，Scheme，作用范围等等，这些内容与IdentityServer的Client的内容对应   
 ```C#
@@ -48,7 +50,7 @@ public IActionResult Secure()
 }
 ```
 ## 4.登陆成功后,调用Api接口   
-(1)使用用户令牌访问Api   
+#### (1)使用用户令牌访问Api   
 ```C#
 var accessToken = await HttpContext.GetTokenAsync("access_token");
 
@@ -57,7 +59,7 @@ client.SetBearerToken(accessToken);
 //访问之前定义好的Api项目的方法
 var content = await client.GetStringAsync("http://localhost:5001/identity");
 ```
-(2)使用application identity访问Api
+#### (2)使用application identity访问Api
 ```C# 
 //先访问IdentityServer服务器，获得授权令牌
 //传参访问地址、客户端Id，客户端Secret
