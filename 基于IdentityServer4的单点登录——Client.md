@@ -1,7 +1,6 @@
-## Client
 以MvcClient项目为例   
-#### 1.引用IdentityModel   
-#### 2.配置  
+## 1.引用IdentityModel   
+## 2.配置  
 比之前的控制台客户端多这个步骤，需要配置这个客户端的ClientId，Secret，Scheme，作用范围等等，这些内容与IdentityServer的Client的内容对应   
 ```C#
 public void ConfigureServices(IServiceCollection services)
@@ -37,7 +36,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     app.UseAuthentication();
 }
 ```
-#### 3.登录:跳转到IdentityServer的统一登录页面   
+## 3.登录:跳转到IdentityServer的统一登录页面   
 因为Authorize特性，访问Secure页面的时候,如果没有登录,会自动跳转到设置的Authority的网址   
 ```C#
 [Authorize]
@@ -48,7 +47,7 @@ public IActionResult Secure()
     return View();
 }
 ```
-#### 4.登陆成功后,调用Api接口   
+## 4.登陆成功后,调用Api接口   
 (1)使用用户令牌访问Api   
 ```C#
 var accessToken = await HttpContext.GetTokenAsync("access_token");
