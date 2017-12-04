@@ -1,5 +1,8 @@
-## 1.引用IdentityServer4.AccessTokenValidation   
-## 2.配置：将Api与IdentityServer服务器挂钩   
+## 1.新建项目并添加引用
+新建一个asp .net core 2.0的项目   
+引用IdentityServer4.AccessTokenValidation     
+## 2.配置
+将Api与IdentityServer服务器挂钩    
 ```C#
 public class Startup
 {
