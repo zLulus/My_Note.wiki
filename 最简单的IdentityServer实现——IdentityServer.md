@@ -1,6 +1,5 @@
-## IdentityServer
-#### 1.引用IdentityServer4  
-#### 2.定义Api资源  
+## 1.引用IdentityServer4  
+## 2.定义Api资源  
 添加一个Config.cs文件,在其中定义Api资源   
 Api资源指上述的Api，可以有多个，在这里设置了，并且Api的配置与之匹配，IdentityServer才能识别那个Api    
 eg.IdentityServer项目的Api资源池里面有一个名叫"api1"的Api资源，Api项目中设置ApiName为"api1"，则双方匹配   
@@ -14,7 +13,7 @@ public static IEnumerable<ApiResource> GetApiResources()
     };
 }
 ```
-#### 3.定义Client    
+## 3.定义Client    
 继续在Config.cs中添加Client     
 Client指的是各个调用服务的客户端，可以有多个    
 用户要设置ClientId，这是它的唯一标志，在Client列表里面，ClientId不能重复，ClientSecrets是用来验证用户的密码，AllowedScopes记录了它的权限范围      
@@ -42,7 +41,7 @@ public static IEnumerable<Client> GetClients()
     };
 }
 ```
-#### 4.配置IdentityServer   
+## 4.配置IdentityServer   
 在services里面添加IdentityServer，并且将Api资源和Client集合放入内存，交给IdentityServer   
 ```C#
 public void ConfigureServices(IServiceCollection services)
@@ -57,9 +56,9 @@ public void ConfigureServices(IServiceCollection services)
         .AddInMemoryClients(Config.GetClients());
 }
 ```
-#### 5.在属性中将IdentityServer项目的端口号设置为5000  
+## 5.在属性中将IdentityServer项目的端口号设置为5000  
 ![1](https://user-images.githubusercontent.com/19277908/32248620-9187449e-be5c-11e7-8142-fb9e5111920f.png)  
-#### 6.查看IdentityServer的相关信息   
+## 6.查看IdentityServer的相关信息   
 通过这个网址查看:http://localhost:5000/.well-known/openid-configuration  
 ![2](https://user-images.githubusercontent.com/19277908/32248574-7472e5de-be5c-11e7-9f17-6b25a6b473ff.png)   
 ```json
