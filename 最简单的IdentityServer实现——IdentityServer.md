@@ -1,5 +1,5 @@
 ## 1.新建项目
-新建项目IdentityServer.EasyDemo.IdentityServer，选择.net core 2.0   
+新建ASP .Net Core项目IdentityServer.EasyDemo.IdentityServer，选择.net core 2.0   
 ![1](https://user-images.githubusercontent.com/19277908/33534709-43283798-d8e4-11e7-8275-4109601c1d70.png)   
 ![2](https://user-images.githubusercontent.com/19277908/33534711-439690ee-d8e4-11e7-8b09-eff4a18385df.png)   
 引用IdentityServer4   
