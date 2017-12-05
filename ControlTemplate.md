@@ -1,3 +1,4 @@
+#### ControlTemplate：外观定制
 ![2](https://user-images.githubusercontent.com/19277908/33600367-0158cbd8-d9e4-11e7-8e72-ebc483ebb737.png)   
 ```C#
 <ContentPresenter Margin="{TemplateBinding Padding}"/>
@@ -7,6 +8,7 @@ TemplateBinding Padding，即绑定每个CheckBox自己的Margin，更灵活
 ![3](https://user-images.githubusercontent.com/19277908/33600368-01952c4a-d9e4-11e7-9690-55ff8738df40.png)   
 效果：   
 ![4](https://user-images.githubusercontent.com/19277908/33600369-01d23eaa-d9e4-11e7-8a5c-71027a25957e.png)   
+
 #### ControlTemplate中可以使用触发器   
 ![5](https://user-images.githubusercontent.com/19277908/33600433-301ba120-d9e4-11e7-84fc-016de324e7b2.png)   
 stetter可以选择targetname，即一个控件的触发器可以修改另一个控件的属性   
