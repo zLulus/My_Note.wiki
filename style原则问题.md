@@ -7,9 +7,12 @@
 Style.xml   
 ```C#
 <Window.Resources>   
-<Grid.Resources>   
+    <Grid.Resources>   
 ….中间层
-<Button.Resources>   
+        <Button.Resources>   
+        </Button.Resources>  
+    </Grid.Resources> 
+</Window.Resources>     
 ```
 
 2、同级别遵循“就近”    
