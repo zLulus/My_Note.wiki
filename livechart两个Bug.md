@@ -1,5 +1,7 @@
+## Bug1
 decimal数据类型不报错，但是无法绘制     
 
+## Bug2
 vm赋给v之前，livechart控件绑定的数据源需要实例化，否则之后实例化赋值一系列无效（无法反映在界面上）   
 #### View
 ![1](https://user-images.githubusercontent.com/19277908/33651524-1cb09e02-daa1-11e7-904f-9d0d664e19b2.png)
