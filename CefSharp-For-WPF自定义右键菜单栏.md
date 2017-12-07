@@ -7,9 +7,14 @@
 ```
 
 ```C#
-//右键菜单栏
-MenuHandler.mainWindow = this;
-webBrowser.MenuHandler = new MenuHandler();
+public MainWindow()
+{
+    InitializeComponent();
+
+    //右键菜单栏
+    MenuHandler.mainWindow = this;
+    webBrowser.MenuHandler = new MenuHandler();
+}
 ```
 
 ## MenuHandler.cs
