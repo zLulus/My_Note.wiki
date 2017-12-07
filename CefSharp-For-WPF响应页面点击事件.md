@@ -44,3 +44,9 @@ public class BoundObject
     }
 }
 ```
+
+## js调用
+```js
+bound.openFile();
+```
+bound在C#中定义，这样就会调用BoundObject类的OpenFile方法
