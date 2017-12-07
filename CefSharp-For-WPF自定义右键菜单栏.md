@@ -1,3 +1,4 @@
+## 初始化
 ```C#
 <!--浏览器-->
 <cefSharpWPF:ChromiumWebBrowser Name="webBrowser" 
@@ -11,7 +12,7 @@ MenuHandler.mainWindow = this;
 webBrowser.MenuHandler = new MenuHandler();
 ```
 
-MenuHandler.cs
+## MenuHandler.cs
 ```C#
 public class MenuHandler : IContextMenuHandler
 {
@@ -128,5 +129,43 @@ public class MenuHandler : IContextMenuHandler
 }
 ```
 
-参考资料：    
+## CustomCommand.cs
+```C#
+public class CustomCommand : ICommand
+{
+    Action _TargetExecuteMethod;
+    Func<bool> _TargetCanExecuteMethod;
+    public event EventHandler CanExecuteChanged = delegate { };
+
+    public CustomCommand(Action executeMethod)
+    {
+        _TargetExecuteMethod = executeMethod;
+    }
+
+    bool ICommand.CanExecute(object parameter)
+    {
+        if (_TargetCanExecuteMethod != null)
+        {
+            return _TargetCanExecuteMethod();
+        }
+        if (_TargetExecuteMethod != null)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void RaiseCanExecuteChanged()
+    {
+        CanExecuteChanged(this, EventArgs.Empty);
+    }
+
+    void ICommand.Execute(object parameter)
+    {
+        _TargetExecuteMethod?.Invoke();
+    }
+}
+```
+
+## 参考资料   
 https://github.com/cefsharp/CefSharp/issues/1795    
