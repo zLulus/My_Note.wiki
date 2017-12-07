@@ -1,3 +1,5 @@
+效果：开始的时候会显示几秒，之后就不会再显示了   
+
 ```C#
 <!--浏览器-->
 <cefSharpWPF:ChromiumWebBrowser Name="webBrowser"  Grid.Row="0" >
