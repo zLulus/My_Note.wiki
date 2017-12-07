@@ -19,3 +19,6 @@ private void OnBrowserFrameLoadEnd(object sender, FrameLoadEndEventArgs args)
     }
 }
 ```
+
+参考资料：    
+https://stackoverflow.com/questions/43742596/how-can-i-get-cefsharp-to-hide-both-the-vertical-and-horizontal-scrollbars-when    
