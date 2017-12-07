@@ -5,7 +5,12 @@
 ```
 
 ```C#
-webBrowser.FrameLoadEnd += OnBrowserFrameLoadEnd;
+public MainWindow()
+{
+    InitializeComponent();
+
+    webBrowser.FrameLoadEnd += OnBrowserFrameLoadEnd;
+}
 
 private void OnBrowserFrameLoadEnd(object sender, FrameLoadEndEventArgs args)
 {
