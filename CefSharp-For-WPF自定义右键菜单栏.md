@@ -12,7 +12,7 @@ webBrowser.MenuHandler = new MenuHandler();
 ```
 
 MenuHandler.cs
-```
+```C#
 public class MenuHandler : IContextMenuHandler
 {
     public static Window mainWindow { get; set; }
