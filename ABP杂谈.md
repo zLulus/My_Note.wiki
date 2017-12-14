@@ -1,6 +1,6 @@
 ## AbpSession
-AbpSession实际上是键值对缓存，本质是扩展key-value  
-
+AbpSession实际上是键值对缓存，本质是扩展key-value   
+![1](https://user-images.githubusercontent.com/19277908/33993590-3019e48a-e0a5-11e7-86f7-a851a8dc27af.png)    
   
 ## app访问服务接口流程
 调用授权接口，进行授权，返回token，之后调用业务接口带上token    
