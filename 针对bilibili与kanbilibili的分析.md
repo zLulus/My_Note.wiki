@@ -3,7 +3,7 @@
 https://www.bilibili.com/video/av9912938/#page=31       
 变成      
 https://www.kanbilibili.com/video/av9912938/#page=31      
-则自动去https://www.bilibili.com/video/av9912938/#page=31读取视频流帮你下载     
+则自动去https://www.bilibili.com/video/av9912938/#page=31   读取视频流帮你下载     
 3.加入自己想做的事情——这里指的是广告     
 如此，流量就来了       
 显然B站后面也意识到了这一点，所以开始搞自己的bilibilijj了     
