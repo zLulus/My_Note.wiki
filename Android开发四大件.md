@@ -38,3 +38,4 @@ Widget（小插件）：应用程序在桌面上程序的不同方式，比如�
 #### Notification：提醒（下拉框消息）
 
 ## 举例
+![1](https://user-images.githubusercontent.com/19277908/34413455-ab2a09a0-ec1e-11e7-85c4-971fcf9ec480.png)     
