@@ -111,3 +111,29 @@ public class ViewHolder : Object
 	}
 }
 ```
+MainActivity
+```C#
+protected override void OnCreate(Bundle bundle)
+{
+	base.OnCreate(bundle);
+	SetContentView(Resource.Layout.Main);
+	ListView listView = FindViewById<ListView>(Resource.Id.id_lv_main);
+	List<Student>  StudentsList =new List<Student>();
+	StudentsList.Add(new Student()
+	{
+		Name = "朱泓霖"
+	});
+	CommonAdapter<Student > comAdapter =
+		new CommonAdapter<Student>(this, Resource.Layout.Item, StudentsList);
+	comAdapter.OnGetView += comAdapter_OnGetView;
+	listView.Adapter = comAdapter;
+}
+
+private View comAdapter_OnGetView(int position, View convertView, ViewGroup parent, Student item, ViewHolder viewHolder)
+{
+	//通过ViewHolder获取对象并赋值
+	viewHolder.GetView<TextView>(Resource.Id.id_tv_title).Text = item.Name;
+	return viewHolder.GetConvertView();
+}
+
+```
