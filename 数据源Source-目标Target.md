@@ -40,6 +40,7 @@ public BindDemo()
 }
 ```
 前端的Label绑定Name属性，其中Label是实现了依赖属性的
+Tips:WPF的所有现成控件都是实现了依赖属性的    
 ```C#
 <Label Content="{Binding Name}"></Label>
 ```
