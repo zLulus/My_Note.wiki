@@ -16,8 +16,7 @@ Task t = new Task(() =>
     }));
 });
 t.Start();
-```
-![1](https://user-images.githubusercontent.com/19277908/33649773-257b3026-da9a-11e7-99ba-bd15ca0823e1.png)    
+``` 
 
 ##### 示例代码
 https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/ChangeUI
