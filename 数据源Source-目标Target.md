@@ -44,3 +44,6 @@ Tips:WPF的所有现成控件都是实现了依赖属性的
 ```C#
 <Label Content="{Binding Name}"></Label>
 ```
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Bind  下的BindDemoForINotifyPropertyChanged
