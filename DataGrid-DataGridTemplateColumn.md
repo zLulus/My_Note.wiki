@@ -1,3 +1,4 @@
+设置单元格的样式
 ```C#
 <DataGrid.Columns>
     <DataGridTextColumn Header="检测项目" Binding="{Binding ItemName}" Width="*" />
