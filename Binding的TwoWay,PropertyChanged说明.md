@@ -2,7 +2,7 @@
 <DataGridTextColumn Width="*" Header=" 组合规则名称 " Binding="{Binding ComRuleNameBinding,Mode=TwoWay,UpdateSourceTrigger =PropertyChanged}"/>    
 ```
 #### Mode
-Mode：vm ，界面之间的赋值关系     
+源与目标之间的赋值关系     
 OneWay:使用 OneWay 绑定时，每当源发生变化，数据就会从源流向目标      
 OneTime: 绑定也会将数据从源发送到目标；但是，仅当启动了应用程序或 DataContext 发生更改时才会如此操作，因此，它不会侦听源中的更改通知     
 OneWayToSource: 绑定会将数据从目标发送到源    
