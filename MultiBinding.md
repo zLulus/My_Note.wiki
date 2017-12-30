@@ -19,3 +19,6 @@
 在上面的例子中，移动滑块，Label的两个值对应发生变化    
 用占位符把两个滑块的值拼接在一起    
 通过:N2来保留两位小数    
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/MultiBinding
