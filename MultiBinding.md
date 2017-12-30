@@ -1,9 +1,21 @@
-## 方法1
-功能：把两列的数据结合在一起赋给一列        
-Path不能绑定    
-![1](https://user-images.githubusercontent.com/19277908/33596739-c612c382-d9d7-11e7-90ef-c6ab0782ba17.png)    
-
-## 方法2
-![2](https://user-images.githubusercontent.com/19277908/33596741-c6540432-d9d7-11e7-8969-3f7852702690.png)   
-参考：   
-http://stackoverflow.com/questions/8377471/string-format-using-multibinding   
+```C#
+<StackPanel>
+	<Slider x:Name="sl1" Minimum="10" Maximum="100"/>
+	<Slider x:Name="sl2" Minimum="10" Maximum="100"/>
+	<Label x:Name="label13" Background="Yellow" Foreground="Black">
+		<Label.Content>
+			<TextBlock>
+				<TextBlock.Text>
+					<MultiBinding StringFormat="{}This is {0:N2} x {1:N2}">
+						<Binding ElementName="sl1" Path="Value" />
+						<Binding ElementName="sl2" Path="Value" />
+					</MultiBinding>
+				</TextBlock.Text>
+			</TextBlock>
+		</Label.Content>
+	</Label>
+</StackPanel>
+```
+在上面的例子中，移动滑块，Label的两个值对应发生变化    
+用占位符把两个滑块的值拼接在一起    
+通过:N2来保留两位小数    
