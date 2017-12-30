@@ -1,4 +1,4 @@
-#### Pack URI
+## Pack URI
 在 Windows Presentation Foundation (WPF) 中，使用统一资源标识符 (URI) 标识和加载文件的方式有很多，包括：    
 1.指定当应用程序第一次启动时显示的用户界面 (UI)     
 2.加载图像   
@@ -15,9 +15,11 @@ Pack URI 方案使用“pack”作为它的方案，并且包含两个组件：�
 pack://授权/路径    
 授权 指定包含部件的程序包的类型，而路径 则指定部件在程序包中的位置    
 
-#### 绝对与相对 Pack URI
-完全限定 pack URI 包括方案、授权和路径，它被视为绝对 pack URI。 作为一种针对开发人员的简化形式，XAML 元素通常允许您使用只包含路径的相对 pack URI 来设置相应的特性    
-例如，假设本地程序集中的某个资源文件具有以下绝对 pack URI    
+## 绝对与相对 Pack URI
+完全限定 pack URI 包括方案、授权和路径，它被视为绝对 pack URI       
+作为一种针对开发人员的简化形式，XAML 元素通常允许您使用只包含路径的相对 pack URI 来设置相应的特性         
+#### 例子
+假设本地程序集中的某个资源文件具有以下绝对 pack URI    
 pack://application:,,,/ResourceFile.xaml     
 引用此资源文件的相对 pack URI 如下所示    
 /ResourceFile.xaml   
