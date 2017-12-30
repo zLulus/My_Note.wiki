@@ -17,4 +17,6 @@ private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
 	MessageBox.Show($"Tag的内容是\"{tag}\"");
 }
 ```
- 
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Tag
