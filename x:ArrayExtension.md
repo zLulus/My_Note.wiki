@@ -15,4 +15,6 @@ Tips
 xmlns:sys="clr-namespace:System;assembly=mscorlib"
 ```
 
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/ArrayExtension
    
