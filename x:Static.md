@@ -17,3 +17,4 @@ public partial class GetStaticFromBackgroundCode : Window
 ```
 
 #### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/GetStaticFromBackgroundCode
