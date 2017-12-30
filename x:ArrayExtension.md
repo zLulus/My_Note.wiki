@@ -1,2 +1,13 @@
-![1](https://user-images.githubusercontent.com/19277908/33599666-c7e69224-d9e1-11e7-8c45-4a13aedb8683.png)   
+```C#
+<Window.Resources>
+	<x:ArrayExtension x:Key="array" Type="{x:Type sys:Int32}">
+		<sys:Int32>20</sys:Int32>
+		<sys:Int32>21</sys:Int32>
+		<sys:Int32>22</sys:Int32>
+	</x:ArrayExtension>
+</Window.Resources>
+<Grid>
+	<ListBox ItemsSource="{StaticResource array}"></ListBox>
+</Grid>
+```
    
