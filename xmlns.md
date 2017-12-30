@@ -16,8 +16,7 @@ xmlns:local="clr-namespace:WpfDemo.DataContextAndItemSource"
 （2）不在同一程序集   
 需要表明是哪个程序集(assembly)   
 ```C#
-xmlns:system="clr-namespace:System.IO;assembly=PresentationCore"
-xmlns:system2="clr-namespace:System;assembly=PresentationCore"
+xmlns:sys="clr-namespace:System;assembly=mscorlib"
 ```    
 #### xmlns为第三方控件，根据文档来   
 ![5](https://user-images.githubusercontent.com/19277908/33643255-deb0ee2c-da78-11e7-88f1-00f5f8e93ba2.png)    
