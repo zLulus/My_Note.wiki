@@ -10,4 +10,9 @@
 	<ListBox ItemsSource="{StaticResource array}"></ListBox>
 </Grid>
 ```
+Tips
+```C#
+xmlns:sys="clr-namespace:System;assembly=mscorlib"
+```
+
    
