@@ -32,4 +32,7 @@
 	<Button Style="{StaticResource childStyle}" Content="按钮"></Button>
 </Grid>
 ```  
-就近原则:父类子类同时设定属性，调用子类，以子类为准   
+就近原则:父类子类同时设定属性，调用子类，以子类为准 
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Style   的StyleInheritDemo和StyleInheritDemo2
