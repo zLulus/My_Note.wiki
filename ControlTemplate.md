@@ -1,15 +1,41 @@
-#### ControlTemplate：外观定制
-![2](https://user-images.githubusercontent.com/19277908/33600367-0158cbd8-d9e4-11e7-8e72-ebc483ebb737.png)   
+## ControlTemplate：外观定制
+```C#
+<Window.Resources>
+	<ControlTemplate x:Key="CheckBoxControlTemplate" TargetType="CheckBox">
+		<StackPanel>
+			<Rectangle Name="breakRectangle" Stroke="Red" StrokeThickness="2" Width="20" Height="20">
+				<Rectangle.Fill>
+					<!--默认Rectangle填充色为White-->
+					<SolidColorBrush Color="White"></SolidColorBrush>
+				</Rectangle.Fill>
+			</Rectangle>
+			<!--ContentPresenter 保留原控件属性-->
+			<ContentPresenter Margin="{TemplateBinding Padding}"></ContentPresenter>
+		</StackPanel>
+	</ControlTemplate>
+</Window.Resources>
+<Grid>
+	<Grid.RowDefinitions>
+		<RowDefinition Height="*"></RowDefinition>
+		<RowDefinition Height="*"></RowDefinition>
+		<RowDefinition Height="*"></RowDefinition>
+	</Grid.RowDefinitions>
+	<CheckBox Content="我是普通CheckBox"></CheckBox>
+	<CheckBox Grid.Row="1" Template="{StaticResource CheckBoxControlTemplate}" Content="我是模板CheckBox"></CheckBox>
+	<CheckBox Grid.Row="2" Template="{StaticResource CheckBoxControlTemplate}" Content="我是模板CheckBox，我跟上一个模板的区别在于Padding" Padding="15"></CheckBox>
+</Grid>
+```
+#### Tips   
 ```C#
 <ContentPresenter Margin="{TemplateBinding Padding}"/>
 ```
-ContentPresenter  保留原控件属性   
-TemplateBinding Padding，即绑定每个CheckBox自己的Margin，更灵活   
-![3](https://user-images.githubusercontent.com/19277908/33600368-01952c4a-d9e4-11e7-9690-55ff8738df40.png)   
-效果：   
-![4](https://user-images.githubusercontent.com/19277908/33600369-01d23eaa-d9e4-11e7-8a5c-71027a25957e.png)   
+ContentPresenter  保留原控件属性     
+TemplateBinding Padding，即绑定每个CheckBox自己的Margin，更灵活     
+#### 效果       
+![1](https://user-images.githubusercontent.com/19277908/34459564-a368f96c-ee2e-11e7-9ca3-51404e02ae7c.png)     
+此时，点击Rectangle是没有效果的     
 
-#### ControlTemplate中可以使用触发器   
+## ControlTemplate中使用触发器   
 ![5](https://user-images.githubusercontent.com/19277908/33600433-301ba120-d9e4-11e7-84fc-016de324e7b2.png)   
 stetter可以选择targetname，即一个控件的触发器可以修改另一个控件的属性   
 ![6](https://user-images.githubusercontent.com/19277908/33600434-312f7636-d9e4-11e7-8d93-bcce5976aff9.png)   
