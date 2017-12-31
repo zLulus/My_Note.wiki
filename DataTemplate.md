@@ -1,10 +1,32 @@
-![1](https://user-images.githubusercontent.com/19277908/33600751-296a9c5e-d9e5-11e7-8e61-5c38660402c3.png)
-
-
 DataTemplate作用是布局+数据绑定    
-![1](https://user-images.githubusercontent.com/19277908/33650646-d7aec098-da9d-11e7-85cc-117e92d4d3ce.png)    
+## 使用DataTemplate
+同时完成样式布局和数据绑定
+```C#
+<Window.Resources>
+	<DataTemplate x:Key="PersonDataTemplate">
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*"></RowDefinition>
+				<RowDefinition Height="*"></RowDefinition>
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"></ColumnDefinition>
+				<ColumnDefinition Width="*"></ColumnDefinition>
+			</Grid.ColumnDefinitions>
+			<TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}"></TextBlock>
+			<TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Age}"></TextBlock>
+			<TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Hometown}"></TextBlock>
+		</Grid>
+	</DataTemplate>
+</Window.Resources>
+<Grid>
+	<ListBox ItemsSource="{Binding}" ItemTemplate="{StaticResource PersonDataTemplate}"></ListBox>
+</Grid>
+```
+数据在后台赋值DataContext
 
-也可以不使用数据模板，使用表格控件中的"列"(DataGrid同)    
+## 不使用DataTemplate
+也可以不使用DataTemplate，使用表格控件中的"列"(DataGrid同)    
 ```C#
 <ListView  Height="287" HorizontalAlignment="Left" Margin="62,12,0,0" Name="listView1" VerticalAlignment="Top" Width="331">
     <ListView.View>
@@ -17,7 +39,6 @@ DataTemplate作用是布局+数据绑定
     </ListView.View>
 </ListView>
 ```
-
 
 ## DataTemplate和ControlTemplate混用
 针对ListBox等表格式控件   
