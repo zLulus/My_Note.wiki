@@ -122,3 +122,6 @@ https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/StyleUseTe
 对非内置属性的修改，用模板   
 用style识别不了textBlock1    
 直接写CheckBox 的Triggers识别不了IsChecked     
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/ControlTemplate   
