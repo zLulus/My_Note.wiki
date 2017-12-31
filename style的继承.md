@@ -1,6 +1,35 @@
 ## 第一种方式：瞄准控件的基类
-![1](https://user-images.githubusercontent.com/19277908/33599743-ffec279c-d9e1-11e7-8182-4bbe74f331aa.png)   
+如下例所示，继承ContentControl的控件，都可以使用这个Style     
+```C#
+<Window.Resources>
+	<Style x:Key="ContentControlStyle" TargetType="ContentControl">
+		<Setter Property="Background" Value="Pink"></Setter>
+		<Setter Property="FontSize" Value="12"></Setter>
+	</Style>
+</Window.Resources>
+<Grid>
+	<Grid.RowDefinitions>
+		<RowDefinition Height="*"></RowDefinition>
+		<RowDefinition Height="*"></RowDefinition>
+	</Grid.RowDefinitions>
+	<Label Style="{StaticResource ContentControlStyle}" Content="按钮和文本框使用了基于ContentControl的Style"></Label>
+	<Button Style="{StaticResource ContentControlStyle}" Content="按钮" Grid.Row="1"></Button>
+</Grid>
+```
 
 ## 第二种方式：继承
-![2](https://user-images.githubusercontent.com/19277908/33599745-002ae252-d9e2-11e7-8ac7-b468fd4b0408.png)   
-就近原则，父类子类同时设定属性，调用子类，以子类为准   
+```C#
+<Window.Resources>
+	<Style x:Key="baseStyle" TargetType="Button">
+		<Setter Property="Background" Value="Pink"></Setter>
+		<Setter Property="FontSize" Value="12"></Setter>
+	</Style>
+	<Style x:Key="childStyle" TargetType="Button" BasedOn="{StaticResource baseStyle}">
+		<Setter Property="FontSize" Value="50"></Setter>
+	</Style>
+</Window.Resources>
+<Grid>
+	<Button Style="{StaticResource childStyle}" Content="按钮"></Button>
+</Grid>
+```  
+就近原则:父类子类同时设定属性，调用子类，以子类为准   
