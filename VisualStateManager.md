@@ -93,3 +93,6 @@
 	Style="{StaticResource AnimatedStyle}" Click="ButtonClick"/>
 </Grid>
 ```
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/VisualStateManager   
