@@ -36,11 +36,25 @@ TemplateBinding Padding，即绑定每个CheckBox自己的Margin，更灵活
 此时，点击Rectangle是没有效果的     
 
 ## ControlTemplate中使用触发器   
-![5](https://user-images.githubusercontent.com/19277908/33600433-301ba120-d9e4-11e7-84fc-016de324e7b2.png)   
-stetter可以选择targetname，即一个控件的触发器可以修改另一个控件的属性   
-![6](https://user-images.githubusercontent.com/19277908/33600434-312f7636-d9e4-11e7-8d93-bcce5976aff9.png)   
-![7](https://user-images.githubusercontent.com/19277908/33600436-316dfe10-d9e4-11e7-84a8-650cb5c12111.png)   
-brush一类画笔，需定义为对象才能使用  
+```C#
+<ControlTemplate.Triggers>
+	<Trigger Property="IsChecked" Value="True">
+		<Setter TargetName="breakRectangle" Property="Fill" Value="Coral"></Setter>
+	</Trigger>
+</ControlTemplate.Triggers>
+```  
+Setter可以选择TargetName，即一个控件的触发器可以修改另一个控件的属性   
+#### 效果
+![2](https://user-images.githubusercontent.com/19277908/34459591-4b756186-ee2f-11e7-9fe1-41404d065312.png)
+
+## 使用Brush 
+Brush一类画笔，需定义为对象才能使用  
+```C#
+
+```  
+
+## 可以对比在Style中嵌套Template的写法
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/StyleUseTemplate    
 
 #### 
 用于外观定制   
