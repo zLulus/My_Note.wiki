@@ -43,16 +43,14 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Dictionary1.xaml"/>
-                <ResourceDictionary Source="Resources/Dictionary_Storyborad.xaml"/>
-                <ResourceDictionary Source="Resources/Generic.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="Style/MyStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
 ```
 #### 小结
-写法和写在Resources中一样，只是多了个ResourceDictionary的文件，和引用ResourceDictionary文件    
+写法和写在Resources中一样，只是多了个ResourceDictionary的文件，并需要引用ResourceDictionary文件才能使用Style         
 
 #### 示例代码
 https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Style   下的MyStyle和UseResourceDictionaryDemo
