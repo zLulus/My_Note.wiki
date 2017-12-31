@@ -47,3 +47,6 @@ Style中可以包含Template
 	<CheckBox Style="{StaticResource CheckBoxStyle}"></CheckBox>
 </Grid>
 ```
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/StyleUseTemplate
