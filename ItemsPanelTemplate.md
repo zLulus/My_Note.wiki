@@ -29,4 +29,7 @@
 在ListBox中指定ItemsPanel    
 #### 效果   
 ![1](https://user-images.githubusercontent.com/19277908/34459905-3fd7f1cc-ee39-11e7-9fa9-3e2f072976f6.png)     
-常见的条目控件有：ListBox,Menu,StatusBar等（默认纵向排列）     
+常见的条目控件有：ListBox,Menu,StatusBar等（默认纵向排列）    
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/ItemsPanelTemplate    
