@@ -24,6 +24,8 @@ DataTemplate作用是布局+数据绑定
 </Grid>
 ```
 数据在后台赋值DataContext
+#### 效果
+![1](https://user-images.githubusercontent.com/19277908/34459913-8be75094-ee39-11e7-928a-abf143c1a806.png)    
 
 ## 不使用DataTemplate
 也可以不使用DataTemplate，使用表格控件中的"列"(DataGrid同)    
