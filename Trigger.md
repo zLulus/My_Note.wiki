@@ -6,7 +6,8 @@ MultiDataTrigger
 EventTrigger   
 
 ## EventTrigger
-```C#
+指定触发的事件，触发事件之后执行的内容，这里写了两个动画效果   
+```C# 
 <CheckBox Content="随着鼠标划入划出，长度改变" HorizontalAlignment="Left" Width="70">
 	<CheckBox.Resources>
 		<Style TargetType="{x:Type CheckBox}">
@@ -44,7 +45,69 @@ EventTrigger
 ```
 
 ## Trigger
-![2](https://user-images.githubusercontent.com/19277908/33599815-40477a62-d9e2-11e7-82ee-66d7a45fd9e1.png)  
+```C#
+<Grid>
+	<Grid.Resources>
+		<Style x:Key="ButtonStyle" TargetType="Button">
+			<Setter Property="Foreground" Value="DarkOrange"></Setter>
+			<Style.Triggers>
+				<Trigger Property="IsMouseOver" Value="True">
+					<Setter Property="Foreground" Value="DarkRed"></Setter>
+				</Trigger>
+			</Style.Triggers>
+		</Style>
+	</Grid.Resources>
+	<Button Content="鼠标滑过时，修改字体颜色" Style="{StaticResource ButtonStyle}"></Button>
+</Grid>
+```
 
-## 举例
-![1](https://user-images.githubusercontent.com/19277908/33598921-674d5d64-d9df-11e7-9c3d-3fa834c3f84b.png)  
+## DataTrigger
+根据值，设置对应的效果    
+这里设置的是行头和单元格的效果，也可以设置为其他属性    
+```C#
+<Window.Resources>
+	<!--单元格的样式-->
+	<Style TargetType="DataGridCell" x:Key="ColorCell">
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding Type}" Value="0">
+				<Setter Property="Background" Value="Pink"></Setter>
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Type}" Value="1">
+				<Setter Property="Background" Value="Coral"></Setter>
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Type}" Value="2">
+				<Setter Property="Background" Value="Crimson"></Setter>
+			</DataTrigger>
+		</Style.Triggers>
+	</Style>
+</Window.Resources>
+<Grid>
+	<DataGrid ItemsSource="{Binding }" AutoGenerateColumns="False">
+		<!--行头的样式-->
+		<DataGrid.RowHeaderStyle>
+			<Style TargetType="DataGridRowHeader">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding Type}" Value="0">
+						<Setter Property="Background" Value="Pink"></Setter>
+					</DataTrigger>
+					<DataTrigger Binding="{Binding Type}" Value="1">
+						<Setter Property="Background" Value="Coral"></Setter>
+					</DataTrigger>
+					<DataTrigger Binding="{Binding Type}" Value="2">
+						<Setter Property="Background" Value="Crimson"></Setter>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</DataGrid.RowHeaderStyle>
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Type值" Width="*" Binding="{Binding TypeValue}"/>
+			<DataGridTextColumn Header="Type效果" Width="*" Binding="{Binding Type}" CellStyle="{StaticResource ColorCell}"/>
+		</DataGrid.Columns>
+	</DataGrid>
+</Grid>
+```
+#### 效果
+![1](https://user-images.githubusercontent.com/19277908/34460116-548c1754-ee40-11e7-877c-3249d125c84c.png)     
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Trigger  
