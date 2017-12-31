@@ -1,3 +1,4 @@
+DataGridTemplateColumn自定义单元格样式   
 ```C#
 <DataGrid Grid.Row="0" Name="BasicRuleDataGrid" PreviewMouseWheel="BasicRuleDataGrid_OnPreviewMouseWheel"                 
                        VerticalScrollBarVisibility="Auto"
@@ -30,7 +31,6 @@
     </DataGrid.Columns>
 </DataGrid>
 ```
-注意：Binding  必须是属性，不能是字段   
 列表说明：      
 数据源ItemsSource绑定类的collection   
 选择项SelectedItem绑定类的一个对象（便于后台操作，自动）  
