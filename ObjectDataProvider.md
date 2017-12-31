@@ -1,0 +1,23 @@
+```C#
+<Window.Resources>
+	<ObjectDataProvider x:Key="personList" ObjectType="{x:Type models:Person}">
+		<ObjectDataProvider.MethodParameters>
+			<models:Person>
+				<models:Person.Name>吴南</models:Person.Name>
+				<models:Person.Age>20</models:Person.Age>
+				<models:Person.Hometown>成都</models:Person.Hometown>
+			</models:Person>
+			<models:Person>
+				<models:Person.Name>刘艳</models:Person.Name>
+				<models:Person.Age>21</models:Person.Age>
+				<models:Person.Hometown>北京</models:Person.Hometown>
+			</models:Person>
+			<models:Person>
+				<models:Person.Name>刘芸</models:Person.Name>
+				<models:Person.Age>19</models:Person.Age>
+				<models:Person.Hometown>上海</models:Person.Hometown>
+			</models:Person>
+		</ObjectDataProvider.MethodParameters>
+	</ObjectDataProvider>
+</Window.Resources>
+```
