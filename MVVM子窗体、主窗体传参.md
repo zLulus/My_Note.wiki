@@ -1,7 +1,30 @@
-## 子窗体与主窗体传参的问题可以这样解决：
-![1](https://user-images.githubusercontent.com/19277908/33653855-49807ba2-daa9-11e7-8ead-59e40cb1391d.jpg)   
-![2](https://user-images.githubusercontent.com/19277908/33653856-49c0f5ce-daa9-11e7-8074-48a70c668b3f.jpg)   
-直接在主窗体里面操纵子窗体的控件，进行一系列操作，业务逻辑也放在主窗体。   
+## 在主窗体里面操纵子窗体的控件
+子窗体
+```C#
+<Label x:Name="DialogLabel"></Label>
+```  
+主窗体
+```C#
+<Grid>
+	<Grid.RowDefinitions>
+		<RowDefinition Height="*"></RowDefinition>
+		<RowDefinition Height="*"></RowDefinition>
+	</Grid.RowDefinitions>
+	<TextBox Margin="20" x:Name="InputTextBox"></TextBox>
+	<Button Margin="20" Grid.Row="1" Content="打开弹窗" Click="OpenDialog"></Button>
+</Grid>
+```  
+主窗体点击事件操作
+```C#
+private void OpenDialog(object sender, RoutedEventArgs e)
+{
+	Dialog dialog = new Dialog();
+        //在主窗体里面操纵子窗体的控件
+	dialog.DialogLabel.Content = InputTextBox.Text;
+	dialog.ShowDialog();
+}
+```  
+直接在主窗体里面操纵子窗体的控件，进行一系列操作，业务逻辑也放在主窗体   
 
 ## ShowDialog,DialogResult的判断可以这样解决：
 前台对应控件Text绑定Name  
