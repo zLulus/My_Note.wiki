@@ -5,7 +5,45 @@ INotifyPropertyChanged提供了解决方案。
 
 ## 方案1：INotifyPropertyChanged
 传统方式，实现接口INotifyPropertyChanged   
-![1](https://user-images.githubusercontent.com/19277908/33641092-1afa5044-da6f-11e7-939d-51720d14cabf.png)   
+```C#
+public class StudentByINotifyPropertyChanged: INotifyPropertyChanged
+{
+	public event PropertyChangedEventHandler PropertyChanged;
+	//实现INotifyPropertyChanged接口
+	private void NotifyPropertyChanged([CallerMemberName] String propertyName = "")
+	{
+		if (PropertyChanged != null)
+		{
+			PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+
+	private string sex;
+	private string name;
+
+	public string Sex
+	{
+		get { return sex; }
+		set
+		{
+			sex = value;
+			NotifyPropertyChanged("Sex");
+		}
+	}
+
+	public string Name
+	{
+		get { return name; }
+		set
+		{
+			name = value;
+			NotifyPropertyChanged("Name");
+		}
+	}
+}
+```
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/PropertyChanged
 
 ## 方案2：采用框架实现好的
 mvvmlight的ViewModelBase已实现该方法，使用如下   
