@@ -55,4 +55,4 @@
 写法和写在Resources中一样，只是多了个ResourceDictionary的文件，和引用ResourceDictionary文件    
 
 #### 示例代码
-https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Style   的MyStyle和UseResourceDictionaryDemo
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Style   下的MyStyle和UseResourceDictionaryDemo
