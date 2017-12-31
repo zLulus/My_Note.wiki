@@ -13,7 +13,7 @@ Style依赖原始控件，对控件的已有属性进行改造
 Template天马行空，实现对控件颠覆式的改造      
 Style中可以包含Template    
 
-#### style嵌套template
+#### Style嵌套Template
 ```C#
 <Window.Resources>
 	<Style TargetType="CheckBox" x:Key="CheckBoxStyle">
