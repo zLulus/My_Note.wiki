@@ -28,17 +28,20 @@ DataTemplate作用是布局+数据绑定
 ## 不使用DataTemplate
 也可以不使用DataTemplate，使用表格控件中的"列"(DataGrid同)    
 ```C#
-<ListView  Height="287" HorizontalAlignment="Left" Margin="62,12,0,0" Name="listView1" VerticalAlignment="Top" Width="331">
-    <ListView.View>
-        <GridView>
-            <GridView.Columns>
-                <GridViewColumn Header="姓名"  DisplayMemberBinding="{Binding Name}"/>
-                <GridViewColumn Header="年龄" DisplayMemberBinding="{Binding Age}"/>
-            </GridView.Columns>
-        </GridView>
-    </ListView.View>
+<ListView HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ItemsSource="{Binding }" HorizontalAlignment="Left" Name="listView1" VerticalAlignment="Top">
+	<ListView.View>
+		<GridView>
+			<GridView.Columns>
+				<GridViewColumn Header="姓名" DisplayMemberBinding="{Binding Name}"/>
+				<GridViewColumn Header="年龄" DisplayMemberBinding="{Binding Age}"/>
+				<GridViewColumn Header="年龄" DisplayMemberBinding="{Binding Hometown}"/>
+			</GridView.Columns>
+		</GridView>
+	</ListView.View>
 </ListView>
 ```
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/DataTemplate
 
 ## DataTemplate和ControlTemplate混用
 针对ListBox等表格式控件   
