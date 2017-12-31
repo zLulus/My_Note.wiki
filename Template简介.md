@@ -49,4 +49,4 @@ Style中可以包含Template
 ```
 
 #### 示例代码
-https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/StyleUseTemplate
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Template/StyleUseTemplate
