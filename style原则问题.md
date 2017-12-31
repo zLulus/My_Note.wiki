@@ -55,6 +55,9 @@ Coral>Aqua>Chartreuse
 ```
 2、同级别遵循“就近”    
 
-#### 不能共存
-![1](https://user-images.githubusercontent.com/19277908/33599142-2f356bdc-d9e0-11e7-9f9b-f072b18aa9ae.png)   
+#### 同一控件只能设置一次Resources
+![1](https://user-images.githubusercontent.com/19277908/34458866-c4d74386-ee1c-11e7-9d5b-2dc0c84e0ab4.png)      
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Style
    
