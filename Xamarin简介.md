@@ -1,6 +1,6 @@
 ## 简介
-简单来说，Xamarin提供了使用C#完成iOS，Android和Windows Phone三个移动平台开发的可能性    
-Xamarin包括Xamarin.Andriod、Xamarin.IOS、Xamarin.Forms、Windows Phone     
+简单来说，Xamarin提供了使用C#完成iOS，Android和Windows Phone三个移动平台开发的可能性      
+Xamarin包括Xamarin.Andriod、Xamarin.IOS、Xamarin.Forms等        
 
 ## 官方文档翻译
 当考虑如何构建iOS和Android应用程序时，许多人认为本机语言Objective-C，Swift和Java是唯一的选择。但是，在过去的几年里，出现了一个全新的移动应用平台生态系统。
