@@ -1,27 +1,6 @@
 堆栈式地放置内容
 可以在xaml中完成视图，也可以在cs代码中完成视图
 
-## 指定方向
-Orientation:摆放方向
-```
-//垂直（从上到下）
-Vertical = 0,
-//水平（从左往右）
-Horizontal = 1
-```
-VerticalOptions:垂直（上下）方向的选项
-HorizontalOptions:水平（左右）方向的选项
-```
-Start
-Center
-End
-Fill
-StartAndExpand
-CenterAndExpand
-EndAndExpand
-FillAndExpand
-```
-
 ## 示例
 #### 在cs代码中完成视图
 ```C#
@@ -53,7 +32,7 @@ Content = new StackLayout
 };
 ```
 #### 在xaml中完成视图
-这里注意默认生成的是Page,不是ContentPage，要手动修改，不然无效
+这里注意默认生成的是Page,不是ContentPage，要手动修改，不然无效    
 ```C#
 <ContentPage 
     x:Class="XamarinDemo.DemoPages.StackLayoutExample"
@@ -71,8 +50,49 @@ Content = new StackLayout
 </ContentPage>
 ```
 #### 效果
-![1](https://user-images.githubusercontent.com/19277908/34466452-748ab1ea-ef0e-11e7-9f49-80dcf3d58d5b.png)
-#### 设置方向
+![1](https://user-images.githubusercontent.com/19277908/34466452-748ab1ea-ef0e-11e7-9f49-80dcf3d58d5b.png)  
 
+## 指定方向
+Orientation:摆放方向
+```
+//垂直（从上到下）
+Vertical = 0,
+//水平（从左往右）
+Horizontal = 1
+```
+VerticalOptions:垂直（上下）方向的选项
+HorizontalOptions:水平（左右）方向的选项
+```
+Start
+Center
+End
+Fill
+StartAndExpand
+CenterAndExpand
+EndAndExpand
+FillAndExpand
+```
+#### 设置方向示例
+```C#
+//内容
+Content = new StackLayout
+{
+	//间距
+	Spacing = 10,
+	//垂直方向上，从底部出发
+	VerticalOptions = LayoutOptions.End,
+	//堆放三个Label的方向是水平
+	Orientation = StackOrientation.Horizontal,
+	//水平方向上，从开始（左边）出发
+	HorizontalOptions = LayoutOptions.Start,
+	Children = { red, yellow, green }
+};
+```
+#### 效果
+![2](https://user-images.githubusercontent.com/19277908/34466466-20bec82a-ef0f-11e7-8050-6e45c52303f0.png)    
+## Tips 
+同时设置xaml和cs代码    
+会以cs代码为准     
 
 #### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Xamarin.Forms/XamarinDemo/XamarinDemo/XamarinDemo/DemoPages
