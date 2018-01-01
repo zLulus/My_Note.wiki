@@ -90,9 +90,40 @@ Content = new StackLayout
 ```
 #### 效果
 ![2](https://user-images.githubusercontent.com/19277908/34466466-20bec82a-ef0f-11e7-8050-6e45c52303f0.png)    
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Xamarin.Forms/XamarinDemo/XamarinDemo/XamarinDemo/DemoPages   的StackLayoutExample
+
+## Children
+StackLayout的Children定义是
+```
+// 摘要:
+//     Gets an IList<View> of child element of the Layout.
+public IList<T> Children { get; }
+```
+所以Children可以装下View的集合，不止是Label，也可以是ListView等等
+#### 示例
+```C#
+var listView = new Xamarin.Forms.ListView
+{
+	RowHeight = 40
+};
+listView.ItemsSource = new string[]
+{
+	"Buy pears",
+	"Buy oranges",
+	"Buy mangos",
+	"Buy apples",
+	"Buy bananas"
+};
+Content = new StackLayout
+{
+	VerticalOptions = LayoutOptions.FillAndExpand,
+	Children = { listView }
+};
+```
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Xamarin.Forms/XamarinDemo/XamarinDemo/XamarinDemo/DemoPages   的StackLayoutExample    的ListViewInStackLayout
+
 ## Tips 
 同时设置xaml和cs代码    
 会以cs代码为准     
-
-#### 示例代码
-https://github.com/zLulus/NotePractice/tree/dev3/Xamarin.Forms/XamarinDemo/XamarinDemo/XamarinDemo/DemoPages
