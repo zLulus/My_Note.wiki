@@ -32,8 +32,8 @@ Content = new StackLayout
 };
 ```
 #### 在xaml中完成视图
-这里注意默认生成的是Page,不是ContentPage，要手动修改，不然无效    
-```C#
+这里注意默认生成的是Page,不是ContentPage，要手动修改，不然无效       
+```C# 
 <ContentPage 
     x:Class="XamarinDemo.DemoPages.StackLayoutExample"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -53,15 +53,15 @@ Content = new StackLayout
 ![1](https://user-images.githubusercontent.com/19277908/34466452-748ab1ea-ef0e-11e7-9f49-80dcf3d58d5b.png)  
 
 ## 指定方向
-Orientation:摆放方向
+Orientation:摆放方向    
 ```
 //垂直（从上到下）
 Vertical = 0,
 //水平（从左往右）
 Horizontal = 1
-```
-VerticalOptions:垂直（上下）方向的选项
-HorizontalOptions:水平（左右）方向的选项
+``` 
+VerticalOptions:垂直（上下）方向的选项    
+HorizontalOptions:水平（左右）方向的选项     
 ```
 Start
 Center
