@@ -127,5 +127,4 @@ Content = new StackLayout
 https://github.com/zLulus/NotePractice/tree/dev3/Xamarin.Forms/XamarinDemo/XamarinDemo/XamarinDemo/DemoPages   的StackLayoutExample    的ListViewInStackLayout
 
 ## Tips 
-同时设置xaml和cs代码    
-会以cs代码为准     
+同时设置xaml和cs代码,哪个在后面，以哪个为准，相当于被覆盖了    
