@@ -39,4 +39,4 @@ VS已经提供了更好的方式了，少年们！
 
 #### 感谢
 感谢我的组织  https://github.com/microexs  对我的悉心栽培（才怪）     
-感谢Lulus Young(https://github.com/snys98)大人 OTZ     
+感谢Lulus Young(https://github.com/snys98)    大人 OTZ     
