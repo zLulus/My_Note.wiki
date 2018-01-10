@@ -1,4 +1,4 @@
-```
+```C#
 var items = _voteRecordRepository.GetAll()
             .Where(x => programIds.Contains(x.ProgrammeId))
             .GroupBy(x=>new {x.ClientType,x.ProgrammeId})
