@@ -40,6 +40,7 @@ VS已经提供了更好的方式了，少年们！
 #### Tips
 安装IIS的时候，如果只安装默认勾选的选项是不够的，发布基于.net framework的网站时，会各种报错……无力吐槽      
 最后我把IIS的相关内容都安装完了，VS发布到IIS瞬间就完美了؏؏☝ᖗ乛◡乛ᖘ☝؏؏     
+![1](https://user-images.githubusercontent.com/19277908/34759922-a901a3b4-f618-11e7-86e9-8566e872316b.png)     
 
 ## 启动
 如果是.net core，在启动项中选择“IIS”这个配置     
