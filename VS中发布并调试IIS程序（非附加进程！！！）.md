@@ -15,11 +15,12 @@ VS已经提供了更好的方式了，少年们！
 ![1](https://user-images.githubusercontent.com/19277908/34551976-62da3d74-f159-11e7-83be-52a88c2a55f6.png)   
 
 ## 新建项目
-项目选择是mvc 6，而不是老版的mvc     
-正确的选项是（这里我选择的是"跑在.net framework下的core项目"）     
+.net framework or .net core的项目均可，只是二者设置上略有不同      
+#### .net core  
+这里我选择的是"跑在.net framework下的core项目"     
 ![2](https://user-images.githubusercontent.com/19277908/34551977-633e779e-f159-11e7-8273-11932dc28c23.png)     
 ![3](https://user-images.githubusercontent.com/19277908/34551978-637cc7ce-f159-11e7-98d6-ac510267cff8.png)    
-错误的选项是    
+#### .net framework
 ![4](https://user-images.githubusercontent.com/19277908/34551980-63b4b5da-f159-11e7-852a-52b80d10870c.png)   
 ![5](https://user-images.githubusercontent.com/19277908/34551981-63ec5ff8-f159-11e7-9d65-fafd0e1c9c9b.png)     
 
