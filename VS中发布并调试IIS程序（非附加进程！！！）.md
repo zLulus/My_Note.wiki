@@ -43,8 +43,8 @@ VS已经提供了更好的方式了，少年们！
 
 ## 启动
 如果是.net core，在启动项中选择“IIS”这个配置     
-启动项目          
-![8](https://user-images.githubusercontent.com/19277908/34552003-8c00c27c-f159-11e7-8114-cc6fb68abbf8.png)      
+![8](https://user-images.githubusercontent.com/19277908/34552003-8c00c27c-f159-11e7-8114-cc6fb68abbf8.png)     
+启动项目           
 然后你在5002站点的所有操作，都可以在VS中调试啦    
 
 #### 感谢
