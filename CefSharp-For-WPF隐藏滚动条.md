@@ -27,5 +27,8 @@ private void OnBrowserFrameLoadEnd(object sender, FrameLoadEndEventArgs args)
 }
 ```
 
+## 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/WPF/CefSharpWpfDemo  
+
 参考资料：    
 https://stackoverflow.com/questions/43742596/how-can-i-get-cefsharp-to-hide-both-the-vertical-and-horizontal-scrollbars-when    
