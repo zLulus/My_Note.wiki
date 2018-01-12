@@ -7,11 +7,11 @@
 
 ## 打包
 ![2](https://user-images.githubusercontent.com/19277908/34861585-bba96162-f7a0-11e7-85cd-9f89d6e742d7.png)    
-在bin目录下可以看到生成的.nupkg文件
+在bin目录下可以看到生成的.nupkg文件       
 ![3](https://user-images.githubusercontent.com/19277908/34861586-bbe84bfc-f7a0-11e7-9011-750a8473ca2f.png)    
 
 ## 发布包
-登录https://www.nuget.org，选择Upload    
+登录https://www.nuget.org   ，选择Upload    
 ![4](https://user-images.githubusercontent.com/19277908/34861587-bc29ad36-f7a0-11e7-8ec9-d5f55200a4a3.png)    
 上传成功之后，我们可以看到自己在设置里面填写的内容，进行核对    
 ![5](https://user-images.githubusercontent.com/19277908/34861589-bc72cbf6-f7a0-11e7-9895-ac29b7d3776b.png)    
