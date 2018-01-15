@@ -1,4 +1,4 @@
-```
+```C#
 //获得当前文件目录
 string rootPath = Directory.GetCurrentDirectory();
 string path = rootPath + "Your File Path";
@@ -10,7 +10,7 @@ stream.CopyTo(ms);
 byte[] bytes = ms.ToArray();
 ```
 
-```
+```C#
 string rootPath = Directory.GetCurrentDirectory();
 string path = rootPath + "Your File Path";
 FileStream stream = new FileStream(path, FileMode.Open);
