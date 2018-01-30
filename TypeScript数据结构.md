@@ -1,1 +1,9 @@
-   a
+boolean   
+number   
+string   
+数组   
+Tuple   
+enum   
+任意值any   
+空值void   
+Null和Undefined   
