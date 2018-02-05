@@ -1,3 +1,4 @@
+#### WebClient
 ```C#
 private static T GetDataCommonMethod<T>(string url, string host, HeaderData headerData) where T : class
 {
@@ -34,5 +35,29 @@ private static T GetDataCommonMethod<T>(string url, string host, HeaderData head
 
      T result = JsonConvert.DeserializeObject<T>(s0);
      return result;
+}
+```
+
+#### HttpClient
+```C#
+var baseAddress = new Uri("");
+var yourText = "";
+//UseCookies:处理程序是否使用 CookieContainer 属性来存储服务器Cookie 并在发送请求时使用这些 Cookie
+using (var handler = new HttpClientHandler { UseCookies = false })
+using (var client = new HttpClient(handler) { BaseAddress = baseAddress })
+{
+    var formContent = new FormUrlEncodedContent(new[]
+    {
+        new KeyValuePair<string, string>("id", "1")
+    });
+    //此处确定请求方式(POST)
+    var message = new HttpRequestMessage(HttpMethod.Post, "");
+    //添加Cookie信息
+    message.Headers.Add("Cookie", yourText);
+    message.Content = formContent;
+    //使用SendAsync方法，把请求传进去HttpRequestMessage
+    var result = await client.SendAsync(message);
+    strContent = await result.Content.ReadAsStringAsync();
+    var retObj = JsonConvert.DeserializeObject<ResultDto>(strContent);
 }
 ```
