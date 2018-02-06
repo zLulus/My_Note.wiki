@@ -1,5 +1,5 @@
 为了强制更新文件，取消浏览器缓存    
-```
+```html
 <link rel="stylesheet" href="~/XXX.css?time='+new Date().getTime()+'">
 <script src="~/XXX.js?time='+new Date().getTime()+'"></script>
 ```
