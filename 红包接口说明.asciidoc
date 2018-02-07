@@ -1,0 +1,16 @@
+## 用户授权并查询用户信息
+```
+http://wx.ddxc.org/weixin/WeiXinRedPackInterface
+GET
+```
+#### 返回结果
+
+
+## 发红包接口
+```
+http://wx.ddxc.org/weixin/ReallySendRedPackInterface
+POST
+```
+#### 请求参数
+
+#### 返回结果
