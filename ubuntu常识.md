@@ -5,7 +5,7 @@ or
 ssh 账号@52.224.176.40   弹窗再输入密码         
 
 ## root登录
-#### 开启root
+#### 开启root(不做也可以)
 First, You need to enable the root account:
 ```
 #sudo passwd root
