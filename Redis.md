@@ -1,6 +1,7 @@
 # Redis资源
-Redis下载     
+Redis下载(这里都是封装好的基于windows的redis服务)     
 https://github.com/dmajkic/redis/downloads         
+https://github.com/MicrosoftArchive/redis/releases      
 入门        
 http://www.yiibai.com/redis/redis_quick_guide.html         
 官网         
