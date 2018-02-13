@@ -31,9 +31,29 @@ namespace BarrageDemo2.Website
 ```
 
 ## 客户端
-
+引用
+```js
+<!--引用Microsoft.AspNet.SignalR后自动添加-->
+<script src="~/Scripts/jquery.signalR-2.2.2.min.js"></script>
+```
+创建连接
+```js
+connection = $.connection("/barrageConnection");
+```
+发送消息
+```js
+connection.send({ userName: userName, comment: comment });
+```
+接收消息
+```js
+connection.received(function (data) {
+    var bulletObj = JSON.parse(data);
+    //......
+});
+```
 
 #### 示例代码
+https://github.com/zLulus/BarrageDemo/tree/master/BarrageDemo2.Website     
 
 #### 参考资料
 Microsoft.AspNet.SignalR介绍，用于任何即时性的功能           
