@@ -32,4 +32,9 @@ namespace BarrageDemo2.Website
 
 ## 客户端
 
+
 #### 示例代码
+
+#### 参考资料
+Microsoft.AspNet.SignalR介绍，用于任何即时性的功能           
+https://docs.microsoft.com/en-us/aspnet/signalr/overview/getting-started/introduction-to-signalr      
