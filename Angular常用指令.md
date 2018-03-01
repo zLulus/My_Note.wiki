@@ -28,6 +28,10 @@ ng generate service your-service-name
 ng generate service your-service-name --module=app
 ```
 在生成的时候没有指定方法，也可以手动注入服务。   
+#### Creating a class(创建Class)
+```
+ng generate class your-class-name
+```
 #### Add the AppRoutingModule(添加路由)
 ```
 ng generate module app-routing --flat --module=app
