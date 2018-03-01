@@ -80,3 +80,30 @@ Style binding语法类似于Property binding。
 ```
 
 ## Event binding
+两种写法
+```html
+<button (click)="onSave()">Save</button>
+<button on-click="onSave()">On Save</button>
+```
+```html
+<input [value]="currentHero.name"
+       (input)="currentHero.name=$event.target.value" >
+```
+还可以自定义Event    
+
+## Two-way binding ( [(...)] )
+Angular为双向绑定提供了一种特殊的双向数据绑定语法，[(x)]。 [(x)]语法将属性绑定的括号[x]与事件绑定的括号(x)组合在一起。    
+```
+[( )] = BANANA IN A BOX
+香蕉在一个盒子里
+在盒子中形象化一个香蕉，记住圆括号在括号内。
+```
+#### 示例
+```
+<app-sizer [(size)]="fontSizePx"></app-sizer>
+<div [style.font-size.px]="fontSizePx">Resizable Text</div>
+```
+双向绑定语法实际上只是语法绑定和事件绑定的语法糖。    
+```
+<app-sizer [size]="fontSizePx" (sizeChange)="fontSizePx=$event"></app-sizer>
+```
