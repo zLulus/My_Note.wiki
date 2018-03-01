@@ -14,8 +14,8 @@
 ```html
 <button (click)="deleteHero()">Delete hero</button>
 ```
-传参
-```
+传参    
+```html
 <button (click)="onSave($event)">Save</button>
 <button *ngFor="let hero of heroes" (click)="deleteHero(hero)">{{hero.name}}</button>
 <form #heroForm (ngSubmit)="onSubmit(heroForm)"> ... </form>
