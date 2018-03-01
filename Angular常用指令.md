@@ -10,11 +10,11 @@ ng new your-application-name
 ```
 ng serve
 ```
-#### Create the component
+#### Create the component(创建component)
 ```
 ng generate component your-component-name
 ```
-#### Create the Service
+#### Create the service(创建Service)
 ```
 ng generate service your-service-name
 ```
@@ -24,13 +24,13 @@ ng generate service your-service-name
 ng generate service your-service-name --module=app
 ```
 在生成的时候没有指定方法，也可以手动注入服务。   
-#### Add the AppRoutingModule
+#### Add the AppRoutingModule(添加路由)
 ```
 ng generate module app-routing --flat --module=app
 ```
 --flat将文件放在src / app中而不是它自己的文件夹中。    
 --module = app告诉CLI将其注册到AppModule的imports数组中。    
-#### Install  package from npm
+#### Install package from npm(安装npm包)
 Install the In-memory Web API package from npm     
 ```
 npm install angular-in-memory-web-api --save
