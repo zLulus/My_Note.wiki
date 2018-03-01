@@ -14,6 +14,10 @@ ng serve
 ```
 ng generate component your-component-name
 ```
+如果不想要.html文件，采用模板内嵌的方式，使用下列指令
+```
+ng generate component your-component-name -it
+```
 #### Create the service(创建Service)
 ```
 ng generate service your-service-name
