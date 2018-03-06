@@ -1,4 +1,5 @@
 #### WebClient
+HeaderData是自定义类对象，存储header信息
 ```C#
 private static T GetDataCommonMethod<T>(string url, string host, HeaderData headerData) where T : class
 {
