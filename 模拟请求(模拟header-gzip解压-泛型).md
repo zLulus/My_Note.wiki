@@ -17,6 +17,7 @@ private static T GetDataCommonMethod<T>(string url, string host, HeaderData head
         var items = x.Split(new[] { ':' }, 2, StringSplitOptions.RemoveEmptyEntries);
         var key = items[0].Trim();
         var value = items[1].Trim();
+        //ValueTuple是C# 7中的语法，.net framework框架在4.7以上自带
         return new ValueTuple<string, string>(key, value);
      }).ToList();
      headerPairs.ForEach(x =>
