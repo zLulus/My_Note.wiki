@@ -1,12 +1,3 @@
-#### 注意事项
-1.不能带   
-```
-Connection: keep-alive
-```
-报错:InnerException = {"Keep-Alive 和 Close 不能使用此属性设置。\r\n参数名: value"}    
-2."User-Agent","Accept-Language","application/json"这些，注意中间不要有空格   
-报错:指定的值含有无效的 HTTP 标头字符。\r\n参数名: name     
-
 #### WebClient
 ```C#
 private static T GetDataCommonMethod<T>(string url, string host, HeaderData headerData) where T : class
@@ -70,3 +61,12 @@ using (var client = new HttpClient(handler) { BaseAddress = baseAddress })
     var retObj = JsonConvert.DeserializeObject<ResultDto>(strContent);
 }
 ```
+
+#### 注意事项
+1.不能带   
+```
+Connection: keep-alive
+```
+报错:InnerException = {"Keep-Alive 和 Close 不能使用此属性设置。\r\n参数名: value"}    
+2."User-Agent","Accept-Language","application/json"这些，注意中间不要有空格   
+报错:指定的值含有无效的 HTTP 标头字符。\r\n参数名: name     
