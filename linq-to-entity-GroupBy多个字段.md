@@ -6,7 +6,10 @@ var items = _voteRecordRepository.GetAll()
             {
                 ProgramId = group.Key.ProgrammeId,
                 GetVote=group.Count(),
-                ClientType=group.Key.ClientType
+                ClientType=group.Key.ClientType,
+                //这里group是一个集合，如果要取某条记录的信息需要先查找实体，比如:
+                DishName=group.FirstOrDefault()!=null?group.FirstOrDefault().DishName:"",
+                NameList= group.ToList().Select(x=>x.Name).ToList(),
             })
             .ToList();
 ```
