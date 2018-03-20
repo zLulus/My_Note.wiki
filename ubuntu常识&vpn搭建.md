@@ -54,6 +54,8 @@ python /usr/local/ssr_hhx/shadowsocksr/shadowsocks/server.py -p 端口号 -k 密
 -O 协议(大写)
 -o 混淆(小写)
 ```
+协议参考文档：   
+https://github.com/shadowsocksr-backup/shadowsocks-rss/blob/master/ssr.md    
 #### Tips
 azure服务器，需要开启8899端口的访问   
 ![1](https://user-images.githubusercontent.com/19277908/36073287-f4f90fe6-0f68-11e8-9ca9-7e93048debd2.png)       
