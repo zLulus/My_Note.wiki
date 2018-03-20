@@ -48,6 +48,13 @@ wget --no-check-certificate https://raw.githubusercontent.com/huanghuixin1/ssr_i
 ```
 python /usr/local/ssr_hhx/shadowsocksr/shadowsocks/server.py -p 端口号 -k 密码 -m none -O auth_chain_a -o tls1.2_ticket_auth_compatible &
 ```
+参数说明：
+```
+-m 加密方式
+-O 协议(大写)
+-o 混淆(小写)
+```
+#### Tips
 azure服务器，需要开启8899端口的访问   
 ![1](https://user-images.githubusercontent.com/19277908/36073287-f4f90fe6-0f68-11e8-9ca9-7e93048debd2.png)       
 #### 客户端
