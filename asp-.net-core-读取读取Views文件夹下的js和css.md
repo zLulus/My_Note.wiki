@@ -1,3 +1,4 @@
+在Startup.cs的Configure方法中    
 ```C#
 //读取Views文件夹下的js和css
 app.UseStaticFiles(new StaticFileOptions()
