@@ -1,3 +1,5 @@
+#### 安装Node
+先去Node官网下载并安装Node.js      
 #### Install the Angular CLI(安装Angular CLI)
 ```
 npm install -g @angular/cli
