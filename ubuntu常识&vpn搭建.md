@@ -1,3 +1,7 @@
+Windows系统搭建vpn参见：    
+https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server    
+ 
+以下讲的是ubuntu系统搭建vpn    
 ## 使用xshell连接
 新建  输入公网IP       
 连接，输入账号密码          
