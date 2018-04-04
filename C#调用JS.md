@@ -2,6 +2,16 @@
 https://github.com/sebastienros/jint      
 可用，但是没有JS的环境     
 https://github.com/sebastienros/jint/issues/240   
+```C#
+string filePath="";
+string data="";
+string jsCode = System.IO.File.ReadAllText(filePath);
+var square = new Engine()
+                                        .SetValue("data", data) // define a new variable
+                                        .Execute(jsCode) // execute a statement
+                                        .GetCompletionValue() // get the latest statement completion value
+                                        .ToObject(); // converts the value to .NET
+```
 
 #### cmd调用node
 http://phantomjs.org/quick-start.html   
