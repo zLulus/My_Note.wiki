@@ -1,4 +1,5 @@
 #### C#调用JS库
+1.
 https://github.com/sebastienros/jint      
 可用，但是没有JS的环境     
 https://github.com/sebastienros/jint/issues/240   
@@ -12,6 +13,8 @@ var square = new Engine()
                                         .GetCompletionValue() // get the latest statement completion value
                                         .ToObject(); // converts the value to .NET
 ```
+2.Microsoft.JScript
+https://msdn.microsoft.com/zh-cn/library/microsoft.jscript.aspx?f=255&MSPPError=-2147217396
 
 #### cmd调用node
 http://phantomjs.org/quick-start.html   
