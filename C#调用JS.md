@@ -8,7 +8,7 @@ phantomjs XX.js 参数1 参数2
 ```
 获得结果
 #### 使用C#执行
-```
+```C#
 //注意：保证phantomjs.exe和js在生成目录下存在
 string url = "传参";
 //这里调用cmd.exe
@@ -34,6 +34,18 @@ pProcess.WaitForExit();
 //取出计算结果
 Console.WriteLine(output[0]);
 pProcess.Close();
+```
+```js
+function Test() {
+    //创建phantomjs对象
+    var system = require('system');
+    //取出参数
+    var data = system.args[1];
+    console.log(Math.floor(data));
+}
+
+Test();
+phantom.exit();
 ```
 示例代码:https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibrary/ExcuteJsByPhantomjs
 
