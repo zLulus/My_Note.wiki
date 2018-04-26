@@ -21,3 +21,5 @@ https请求需要安装数字证书，使用fiddler，下载软件提供的数�
 
 ### 手机抓包-Fiddler的相关设置
 ![2](https://user-images.githubusercontent.com/19277908/31749528-17d94150-b4ad-11e7-89bc-57a063d713e1.png)
+#### 手机连接电脑的wifi-设置代理
+![1](https://user-images.githubusercontent.com/19277908/39281797-02948e16-48f6-11e8-824a-9d9ebcb80496.png)     
