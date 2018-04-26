@@ -16,7 +16,7 @@ cef.redist.x86
 ## WPF写法
 ```
 xmlns:cefSharpWPF="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf"
-<cefSharpWPF:ChromiumWebBrowser Address="http://led.yoyocms.com/led/v4/"></cefSharpWPF:ChromiumWebBrowser>
+<cefSharpWPF:ChromiumWebBrowser Address="url/"></cefSharpWPF:ChromiumWebBrowser>
 ```
 
 ## Any CPU的支持
