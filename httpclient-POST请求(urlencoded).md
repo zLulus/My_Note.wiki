@@ -1,4 +1,5 @@
-搬砖搬砖~
+搬砖搬砖~     
+Content-Type:application/x-www-form-urlencoded的请求如下    
 ```C#
 var nvc = new List<KeyValuePair<string, string>>();
 nvc.Add(new KeyValuePair<string, string>("account", ""));
