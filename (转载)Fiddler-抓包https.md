@@ -15,10 +15,9 @@ The Root certificate could not be found;
 The root certificate could not be located;
 
 Fiddler 抓取https 显示 Tunnel to ... 443;
-```
- 
 
 等等...
+```
 
 ## 已经安装fiddler的情况
 1.清除C:\Users\Administrator\AppData\Roaming\Microsoft\Crypto\RSA 目录下所有文件（首次安装fiddler请忽略）   
@@ -32,18 +31,18 @@ Fiddler 抓取https 显示 Tunnel to ... 443;
 
 ## 未安装fiddler的情况
 1.下载最新版fiddler ，强烈建议在官网下载：https://www.telerik.com/download/fiddler   
-2. 正常傻瓜式安装，下一步，下一步，安装完毕后，先不用急于打开软件。   
-3.下载并安装Fiddler证书生成器：http://www.telerik.com/docs/default-source/fiddler/addons/fiddlercertmaker.exe?sfvrsn=2
+2. 正常傻瓜式安装，下一步，下一步，安装完毕后，先不用急于打开软件。    
+3.下载并安装Fiddler证书生成器：http://www.telerik.com/docs/default-source/fiddler/addons/fiddlercertmaker.exe?sfvrsn=2    
 4.打开Fiddler，点击工具栏中的Tools—>Options    
 ![4](https://user-images.githubusercontent.com/19277908/39902008-2b87667e-54bb-11e8-937e-a09f16452dad.png)    
 5.点击https设置选项，勾选选择项   
 ![5](https://user-images.githubusercontent.com/19277908/39902009-2c081d28-54bb-11e8-84ee-4bf92e9eb888.png)   
 6.点击Actions,点击第二项：Export Root Certificate to Desktop，这时候桌面上会出现证书FiddlerRoot.cer文件，点击OK设置成功，关闭fiddler   
 ![6](https://user-images.githubusercontent.com/19277908/39902010-2c3f983e-54bb-11e8-83a8-2c4adc3e5464.png)   
-7.PC端，在浏览器中导入证书FiddlerRoot.cer，以谷歌浏览器为例说明，在浏览器上输入: chrome://settings/   
+7.PC端，在浏览器中导入证书FiddlerRoot.cer，以谷歌浏览器为例说明，在浏览器上输入: chrome://settings/    
 然后进入高级设置，点击管理证书  
-![7](https://user-images.githubusercontent.com/19277908/39902011-2c77c29a-54bb-11e8-9c04-cd8bd70f7f36.png)  
-8.在受信任的根证书颁发机构，对证书进行导入   
+![7](https://user-images.githubusercontent.com/19277908/39902011-2c77c29a-54bb-11e8-9c04-cd8bd70f7f36.png)    
+8.在受信任的根证书颁发机构，对证书进行导入    
 ![8](https://user-images.githubusercontent.com/19277908/39902012-2caffc78-54bb-11e8-9e41-e688b44c0959.png)   
 9.重新打开fiddler，就可以在电脑上进行https抓包了。   
 ![9](https://user-images.githubusercontent.com/19277908/39902013-2ce3faaa-54bb-11e8-8206-d3273d4b360d.png)    
