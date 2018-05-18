@@ -1,6 +1,9 @@
 小学弟做的一个demo，动态生成类，觉得蛮有意思的，存个档    
 相关资料：    
+```
 https://docs.microsoft.com/zh-cn/dotnet/framework/reflection-and-codedom/emitting-dynamic-methods-and-assemblies    
+https://github.com/FanHuaRan/dotnetbeancopier     
+```
 
 ```C#
 using System;
