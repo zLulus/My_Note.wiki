@@ -1,6 +1,6 @@
 ## 安装
-jdk
-apktool
+jdk     
+apktool      
 
 ## 流程
 #### 安装jdk
