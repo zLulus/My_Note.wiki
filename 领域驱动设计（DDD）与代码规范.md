@@ -1,5 +1,5 @@
 ```
-应用层X领域层 
+应用层AppService X 领域层Manage    
 	应用层：dto->业务-manage组装         
 	领域层：entity+持久化             
 	多表处理/查询：应用层      
