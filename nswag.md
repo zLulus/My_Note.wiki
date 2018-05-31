@@ -1,9 +1,9 @@
 #### 作用
-根据api自动生成前端服务
+根据api自动生成前端服务    
 
 #### 目录
-/nswag
-有三个文件
+/nswag    
+有三个文件    
 ```
 refresh.bat
 service.config.nswag
@@ -11,8 +11,8 @@ service.extensions.ts
 ```
 
 #### 使用
-1.启动服务
-2.配置service.config.nswag
+1.启动服务     
+2.配置service.config.nswag     
 ```
 "swaggerGenerator": {
     "fromSwagger": {
@@ -22,12 +22,12 @@ service.extensions.ts
     }
 },
 ```
-3.启动bat文件refresh.bat
-4.查看前端源代码，已经生成ServiceProxy
-
-5.在service-proxy.module.ts中添加新的服务
-
-6.在Component中注入、使用
+3.启动bat文件refresh.bat    
+4.查看前端源代码，已经生成ServiceProxy      
+![1](https://user-images.githubusercontent.com/19277908/40772396-6e060c7a-64f2-11e8-90f1-8e15b94012af.png)    
+5.在service-proxy.module.ts中添加新的服务     
+![2](https://user-images.githubusercontent.com/19277908/40772397-6e5f7544-64f2-11e8-9dfa-2f7bcab8c82b.png)     
+6.在Component中注入、使用    
 ```
 import { Component, OnInit } from '@angular/core';
 import { XXXServiceProxy } from '@shared/service-proxies/service-proxies';
