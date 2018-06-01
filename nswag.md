@@ -52,7 +52,7 @@ export class XXXComponent extends AppComponentBase implements OnInit {
   }
 
   ngOnInit() {
-   this.settingsData = this._XXXServiceProxy.getWeilaiCCMUSettings();
+   this.settingsData = this._XXXServiceProxy.getXXX();
   }
 
 }
