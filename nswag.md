@@ -30,21 +30,29 @@ service.extensions.ts
 6.在Component中注入、使用    
 ```
 import { Component, OnInit } from '@angular/core';
+import { AppComponentBase } from '@shared/component-base';
+import { Injector } from '@angular/core';
 import { XXXServiceProxy } from '@shared/service-proxies/service-proxies';
 
 @Component({
-  selector: 'app-xxx-xxx',
-  templateUrl: './xxx-xxx.component.html',
+  selector: 'app-personal-center',
+  templateUrl: './XXX.component.html',
   styles: []
 })
-export class XXXComponent implements OnInit {
+
+// AppComponentBase本地化
+export class XXXComponent extends AppComponentBase implements OnInit {
+  public settingsData: any = {};
 
   constructor(
-    private _xxxService: XXXServiceProxy
-  ) { }
+    injector: Injector,
+    private _XXXServiceProxy: XXXServiceProxy
+  ) {
+      super(injector);
+  }
 
   ngOnInit() {
-    this._xxxService.getxxx();
+   this.settingsData = this._XXXServiceProxy.getWeilaiCCMUSettings();
   }
 
 }
