@@ -14,7 +14,7 @@ service.extensions.ts
 #### 使用
 1.启动服务     
 2.配置service.config.nswag     
-```
+```json
 "swaggerGenerator": {
     "fromSwagger": {
         //这里
@@ -29,7 +29,7 @@ service.extensions.ts
 5.在service-proxy.module.ts中添加新的服务     
 ![2](https://user-images.githubusercontent.com/19277908/40772397-6e5f7544-64f2-11e8-9dfa-2f7bcab8c82b.png)     
 6.在Component中注入、使用    
-```
+```typescript
 import { Component, OnInit } from '@angular/core';
 import { AppComponentBase } from '@shared/component-base';
 import { Injector } from '@angular/core';
