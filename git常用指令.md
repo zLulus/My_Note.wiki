@@ -2,3 +2,8 @@
 ```
 git checkout version
 ```
+
+#### 撤销本地commit
+```
+
+```
