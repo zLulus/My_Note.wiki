@@ -12,7 +12,7 @@ service.extensions.ts
 ```
 
 #### 使用
-1.启动服务     
+1.启动swagger服务     
 2.配置service.config.nswag     
 ```json
 "swaggerGenerator": {
