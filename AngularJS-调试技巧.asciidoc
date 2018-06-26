@@ -1,3 +1,4 @@
 引用完整js而非min.js，可以看到报错信息     
+
 #### 参考资料
 https://stackoverflow.com/questions/18287482/angularjs-1-2-injectormodulerr    
