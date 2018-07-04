@@ -47,6 +47,7 @@ npm install angular-in-memory-web-api --save
 ```
 
 #### 参考资料 Angular CLI
+https://github.com/angular/angular-cli/wiki/stories     
 https://cli.angular.io/    
 https://angular.cn/guide/cheatsheet    
 https://segmentfault.com/a/1190000009771946     
