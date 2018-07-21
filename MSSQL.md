@@ -167,6 +167,7 @@ WHERE   ( PKID > ( SELECT   MAX(PKID)
 ORDER BY PKID;
 ```
 ### 分页函数  OFFSET/FETCH NEXT
+需要注意的是，这是MSSQL 2012以后出的，在此之前的版本无法使用   
 跳过指定的行数
 ```sql
 --跳过前10个，取后面的全部数据
