@@ -19,8 +19,9 @@ Microsoft.VisualStudio.Web.CodeGeneration.Design
 Scaffold-DbContext "Data Source=IP; Database=DbName; User ID=sa; Password=password;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Tables -Tables Table1,Table2
 ```
 参数说明：
-OutputDir 输出文件夹（这里取名为"Tables"）
-Tables 选择的表，默认全部
+OutputDir 输出文件夹（这里取名为"Tables"）   
+Tables 选择的表，默认全部       
+会生成一个dbcontext，如果该项目原有dbcontext，需要手动拷贝一下   
 
 #### 参考资料
-https://docs.microsoft.com/en-us/ef/core/get-started/aspnetcore/existing-db
+https://docs.microsoft.com/en-us/ef/core/get-started/aspnetcore/existing-db    
