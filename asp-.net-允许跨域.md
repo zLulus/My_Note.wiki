@@ -1,4 +1,4 @@
-```
+```C#
 <!--允许跨域-->
 <httpProtocol>
   <customHeaders>
