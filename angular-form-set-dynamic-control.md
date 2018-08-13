@@ -1,5 +1,8 @@
+#### 实现效果
+form表单控件的实时更新
+
 #### 关键代码
-```angular
+```typescript
 // 这里有一个控件数组，包含控件的显示名称、属性名和控件类型（输入框、图片上传、富文本编辑器等等）
 this.properties=[
   {nameChain:'属性名'，controlType:0,displayName:'显示名称'}
@@ -11,8 +14,9 @@ this.properties.forEach(property => {
   this.validateForm.addControl(property.nameChain, this.fb.control(null, Validators.required));
 });
 ```
-```angular
-// 前端循环properties，填充控件即可
+前端循环properties，填充控件即可
+```html
+// 这里不是使用的form
 <div *ngFor="let property of properties">
     <label>{{property.displayName}}</label>
     <!--输入框-->
