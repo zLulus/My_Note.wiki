@@ -8,20 +8,21 @@
 ```
 
 #### 操作
-安装包
+##### 安装包
 ```
 Microsoft.EntityFrameworkCore.SqlServer
 Microsoft.EntityFrameworkCore.Tools
 Microsoft.VisualStudio.Web.CodeGeneration.Design
 ```
-使用指令
+##### 使用指令
 ```
 Scaffold-DbContext "Data Source=IP; Database=DbName; User ID=sa; Password=password;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Tables -Tables Table1,Table2
 ```
 参数说明：
 OutputDir 输出文件夹（这里取名为"Tables"）   
 Tables 选择的表，默认全部       
-会生成一个dbcontext，如果该项目原有dbcontext，需要手动拷贝一下   
+##### 注意     
+会生成一个dbcontext，如果该项目原有dbcontext，需要手动拷贝一下，主要是迁移Tables+OnModelCreating    
 
 #### 参考资料
 https://docs.microsoft.com/en-us/ef/core/get-started/aspnetcore/existing-db    
