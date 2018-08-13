@@ -2,4 +2,4 @@
 组件
 
 #### 参考资料
-https://ng.ant.design/
+https://ng.ant.design/docs/introduce/zh
