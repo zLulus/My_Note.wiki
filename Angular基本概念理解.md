@@ -1,4 +1,5 @@
-[(ngModel)] + Output  和  Form是两套内容
+## [(ngModel)] + Output  和  Form是两套内容
+
         <app-upload-sort [(fileBindList)]="this.dataObj[property.nameChain]" #uploadSort></app-upload-sort>
     // 图片输出
     @Output()
@@ -11,14 +12,13 @@
             this.fileBindListChange.emit(v);
         }
     }
-Form的动态初始化
-    参考资料：https://stackoverflow.com/questions/36627573/angular2-form-controlgroup-who-hold-an-undefined-number-of-control/36641967#36641967
-build压缩
+## build指令-压缩
     ng build --prod
-前端存储
+## 前端存储数据的方式
     localstorage
     indexdb
     sessionstorage
+## 一些符号的概念
 #nzTable   模块变量
 []   输入（绑定值）
 ()   输出（绑定事件）
