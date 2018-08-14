@@ -1,5 +1,5 @@
 执行命令
-```
+```node
 ng update @angular/cli --migrate-only --from=1.7.1
 npm install --save-dev @angular/cli@latest
 ```
