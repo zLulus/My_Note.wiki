@@ -1,16 +1,7 @@
-1.修改package.json
-```
-"devDependencies": {
-    "@angular/cli": "~6.1.3",
-}
-```
-2.npm i
-3.报错
-```
-Local workspace file ('angular.json') could not be found.
-```
 执行命令
 ```
-Local workspace file ('angular.json') could not be found.
+ng update @angular/cli --migrate-only --from=1.7.1
+npm install -g @angular/cli@latest
 ```
-4.
+
+https://stackoverflow.com/questions/49810580/error-local-workspace-file-angular-json-could-not-be-found
