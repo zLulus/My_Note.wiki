@@ -34,6 +34,6 @@ this.router.navigateByUrl(`/target-route`,{
 ```
 skipLocationChange：Navigates without pushing a new state into history.     
 ng-alain的tab根据路由的history生成=>tab没有关闭=生成了history=>要关闭tab,需要不保留history    
-关键词：angular 4 route navigate without pushing a new state into history.    
+关键词：angular 4 route navigate without pushing a new state into history.         
 #### 参考资料
 https://angular.io/api/router/NavigationExtras
