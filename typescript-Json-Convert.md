@@ -1,5 +1,5 @@
 #### 关键代码
-```
+```typescript
 this.data={};
 // json string
 this.dataStr=JSON.stringify(this.data);
