@@ -8,7 +8,7 @@ export class StartupService {
         private inj: Injector) {
     }
 
-load(): Promise<any> {
+    load(): Promise<any> {
         // only works with promises
         const pLoadData = new Promise(async (resolve, reject) => {
             // reuse-tab  是否重用页面,把这个页面排除了,所以只要跳转到别的页面 目标tab就会消失
