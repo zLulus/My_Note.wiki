@@ -2,7 +2,7 @@
 离开页面时，做出逻辑判断   
 以ng-alain的项目为基础做演示       
 效果如图：    
-![test3](https://user-images.githubusercontent.com/19277908/44137823-5a0e7818-a0a4-11e8-88a3-acc1a192b176.gif)
+![test3](https://user-images.githubusercontent.com/19277908/44137982-f62ef5c4-a0a4-11e8-95b8-4c148c04eb97.gif)    
 
 #### 关键代码
 定义一个CanDeactivateGuardService   
