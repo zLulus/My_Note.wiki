@@ -1,0 +1,3 @@
+#### localstorage
+#### indexdb
+#### sessionstorage
