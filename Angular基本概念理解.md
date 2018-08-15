@@ -1,24 +1,5 @@
-## [(ngModel)] + Output  和  Form是两套内容
-
-        <app-upload-sort [(fileBindList)]="this.dataObj[property.nameChain]" #uploadSort></app-upload-sort>
-    // 图片输出
-    @Output()
-    fileBindListChange = new EventEmitter();
-    // 初始化图片
-    @Input()
-    public set fileBindList(v: []) {
-        if (v) {
-            this.fileList = v;
-            this.fileBindListChange.emit(v);
-        }
-    }
-## build指令-压缩
-    ng build --prod
-## 前端存储数据的方式
-    localstorage
-    indexdb
-    sessionstorage
 ## 一些符号的概念
+```
 #nzTable   模块变量
 []   输入（绑定值）
 ()   输出（绑定事件）
@@ -36,3 +17,31 @@ nzShowExpand  指令属于ng  ng-zorro：指令
     [(nzFileList)]="this.dataObj[property.nameChain]"  这里本身接收代码
     [(nzFileList)]="'单引号输入字符串'"
 *ngFor =ngFor  两种写法  
+```
+
+## [(ngModel)] + Output/Input  和  Form是两套内容
+Output/Input示例如下：
+自定义app-upload-sort
+```
+<app-upload-sort [(fileBindList)]="this.dataObj[property.nameChain]" #uploadSort></app-upload-sort>
+```
+定义输入与输出
+```
+// 图片输出
+@Output()
+fileBindListChange = new EventEmitter();
+// 初始化图片
+@Input()
+public set fileBindList(v: []) {
+    if (v) {
+        this.fileList = v;
+        this.fileBindListChange.emit(v);
+    }
+}
+```
+## 前端存储数据的方式
+```
+localstorage
+indexdb
+sessionstorage
+```
