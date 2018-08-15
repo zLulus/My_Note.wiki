@@ -1,5 +1,7 @@
 #### 实现效果
-form表单控件的实时更新
+form表单控件的实时更新    
+效果如图   
+![test3](https://user-images.githubusercontent.com/19277908/44140929-37cd00a8-a0ae-11e8-9151-6557573aeffc.gif)    
 
 #### 关键代码
 ```typescript
