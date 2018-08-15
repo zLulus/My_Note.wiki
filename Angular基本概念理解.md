@@ -24,11 +24,11 @@ nzShowExpand是ng-zorro的指令，“指令”这个概念来自ng
 ## [(ngModel)] + Output/Input  和  Form是两套内容
 Output/Input示例如下：
 自定义app-upload-sort
-```
+```typescript
 <app-upload-sort [(fileBindList)]="fileList"></app-upload-sort>
 ```
 定义输入与输出
-```
+```typescript
 // 图片输出
 @Output()
 fileBindListChange = new EventEmitter();
@@ -40,10 +40,4 @@ public set fileBindList(v: []) {
         this.fileBindListChange.emit(v);
     }
 }
-```
-## 前端存储数据的方式
-```
-localstorage
-indexdb
-sessionstorage
 ```
