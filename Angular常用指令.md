@@ -45,6 +45,11 @@ Install the In-memory Web API package from npm
 ```
 npm install angular-in-memory-web-api --save
 ```
+#### 发布
+```
+ng build --prod
+```
+--prod表示压缩   
 
 #### 参考资料 Angular CLI
 https://github.com/angular/angular-cli/wiki/stories     
