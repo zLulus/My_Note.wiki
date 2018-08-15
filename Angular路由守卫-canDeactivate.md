@@ -1,9 +1,11 @@
 #### 目的
-离开页面时，做出逻辑判断
-以ng-alain的项目为基础做演示
+离开页面时，做出逻辑判断   
+以ng-alain的项目为基础做演示       
+效果如图：    
+![test3](https://user-images.githubusercontent.com/19277908/44137823-5a0e7818-a0a4-11e8-88a3-acc1a192b176.gif)
 
 #### 关键代码
-定义一个CanDeactivateGuardService 
+定义一个CanDeactivateGuardService   
 ```typescript
 export class CanDeactivateGuardService implements CanDeactivate<CanDeactivateComponent> {
 
@@ -14,7 +16,7 @@ export class CanDeactivateGuardService implements CanDeactivate<CanDeactivateCom
     }
 }
 ```
-在component中完成leaveTip方法
+在component中完成leaveTip方法    
 ```typescript
 leaveTip() {
   return Observable.create((observer) => {
@@ -36,7 +38,7 @@ leaveTip() {
   });
 }
 ```
-设置ng-alain的ReuseTabMatchMode，排除can-deactivate这个目标路由
+设置ng-alain的ReuseTabMatchMode，排除can-deactivate这个目标路由    
 ```typescript
 this.reuseTabService.mode = ReuseTabMatchMode.URL;
 const excludes = new Array<RegExp>();
