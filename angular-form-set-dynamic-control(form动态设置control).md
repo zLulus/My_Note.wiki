@@ -26,5 +26,8 @@ this.properties.forEach(property => {
 </div>
 ```
 
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/form-set-dynamic-control
+
 #### 参考资料
 https://stackoverflow.com/questions/36627573/angular2-form-controlgroup-who-hold-an-undefined-number-of-control/36641967#36641967
