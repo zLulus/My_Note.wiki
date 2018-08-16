@@ -1,3 +1,5 @@
+使用管理插件Settings Sync
+
 #### 参考资料
 https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync
 
