@@ -8,6 +8,9 @@ IdentityServer是将规范兼容的OpenID Connect和OAuth 2.0终结点添加到�
 托管应用程序可以像你想要的一样复杂，但是我们通常建议通过只制作一个身份验证相关的UI来使攻击面尽可能小。  
 翻译自:https://identityserver4.readthedocs.io/en/release/intro/big_picture.html
 
+#### OAuth 2.0 概念
+https://blog.csdn.net/kkkloveyou/article/details/65531491
+
 ### 特性 
 它具有以下特性：  
 1.身份验证服务   
