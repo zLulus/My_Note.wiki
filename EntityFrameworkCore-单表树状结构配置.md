@@ -26,5 +26,20 @@ modelBuilder.Entity<TreeNode>()
     .OnDelete(DeleteBehavior.ClientSetNull);
 ```
 
+#### 数据查询需要使用延迟加载
+```C#
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    => optionsBuilder
+        .UseLazyLoadingProxies()
+        .UseSqlServer(myConnectionString);
+```
+或者
+```C#
+    .AddDbContext<BloggingContext>(
+        b => b.UseLazyLoadingProxies()
+              .UseSqlServer(myConnectionString));
+```
+参考资料：https://docs.microsoft.com/zh-cn/ef/core/querying/related-data#lazy-loading   
+
 #### 示例代码
 https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite.EntityFramework/WebsiteDbContext.cs
