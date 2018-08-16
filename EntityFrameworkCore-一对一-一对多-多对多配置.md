@@ -2,7 +2,7 @@
 ![default](https://user-images.githubusercontent.com/19277908/44181624-389dbb80-a135-11e8-9aa1-33f98007cf73.png)    
 表设计如下：    
 入学记录     
-```
+```C#
 public class AdmissionRecord
 {
     [Key]
@@ -12,7 +12,7 @@ public class AdmissionRecord
 }
 ```
 班级   
-```
+```C#
 public class Class
 {
     [Key]
@@ -23,7 +23,7 @@ public class Class
 }
 ```
 学生-教师关系表
-```
+```C#
 public class StudentTeacherRelationship
 {
     [Key]
@@ -35,7 +35,7 @@ public class StudentTeacherRelationship
 }
 ```
 教师
-```
+```C#
 public class Teacher
 {
     [Key]
@@ -46,7 +46,7 @@ public class Teacher
 }
 ```
 学生
-```
+```C#
 public class Student
 {
     [Key]
@@ -65,7 +65,7 @@ public class Student
 
 #### 一对一
 学生-入学记录
-```
+```C#
 public long AdmissionRecordId { get; set; }
 //Student-AdmissionRecord 1:1
 [ForeignKey("AdmissionRecordId")]
@@ -74,7 +74,7 @@ public virtual AdmissionRecord AdmissionRecord { get; set; }
 
 #### 一对多
 学生-班级
-```
+```C#
 modelBuilder.Entity<Class>()
     .HasMany(p => p.Students)
     .WithOne(p => p.Class)
@@ -90,7 +90,7 @@ modelBuilder.Entity<Class>()
 
 #### 多对多
 学生-教师
-```
+```C#
 //通过StudentTeacherRelationship中间表，通过实现两个1:n，实现m:n
 modelBuilder.Entity<StudentTeacherRelationship>()
     .HasOne(p => p.Student)
