@@ -1,0 +1,2 @@
+#### 参考资料
+https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync
