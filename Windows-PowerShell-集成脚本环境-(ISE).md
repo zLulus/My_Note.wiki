@@ -10,5 +10,9 @@ At C:\Users\......\.nuget\packages\entityframework\6.2.0\tools\EntityFramework.p
 ![1](https://user-images.githubusercontent.com/19277908/44242713-be853980-a1fd-11e8-8d63-c8e2f2072ffa.png)    
 
 #### 参考资料
+基本介绍   
 https://docs.microsoft.com/zh-cn/powershell/scripting/getting-started/fundamental/windows-powershell-integrated-scripting-environment--ise-?view=powershell-6
+调试   
 https://docs.microsoft.com/zh-cn/powershell/scripting/core-powershell/ise/how-to-debug-scripts-in-windows-powershell-ise?view=powershell-6
+语法    
+https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-error?view=powershell-6
