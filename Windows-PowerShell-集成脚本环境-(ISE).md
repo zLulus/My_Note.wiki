@@ -11,8 +11,8 @@ At C:\Users\......\.nuget\packages\entityframework\6.2.0\tools\EntityFramework.p
 
 #### 参考资料
 基本介绍   
-https://docs.microsoft.com/zh-cn/powershell/scripting/getting-started/fundamental/windows-powershell-integrated-scripting-environment--ise-?view=powershell-6
+https://docs.microsoft.com/zh-cn/powershell/scripting/getting-started/fundamental/windows-powershell-integrated-scripting-environment--ise-?view=powershell-6    
 调试   
-https://docs.microsoft.com/zh-cn/powershell/scripting/core-powershell/ise/how-to-debug-scripts-in-windows-powershell-ise?view=powershell-6
+https://docs.microsoft.com/zh-cn/powershell/scripting/core-powershell/ise/how-to-debug-scripts-in-windows-powershell-ise?view=powershell-6     
 语法    
-https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-error?view=powershell-6
+https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/write-error?view=powershell-6   
