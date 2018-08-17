@@ -7,7 +7,7 @@ At C:\Users\......\.nuget\packages\entityframework\6.2.0\tools\EntityFramework.p
 ```
 最后提到了EntityFramework.psm1    
 .psm1文件和.psd1文件可以用 PowerShell ISE 打开并进行调试     
-
+![1](https://user-images.githubusercontent.com/19277908/44242713-be853980-a1fd-11e8-8d63-c8e2f2072ffa.png)    
 
 #### 参考资料
 https://docs.microsoft.com/zh-cn/powershell/scripting/getting-started/fundamental/windows-powershell-integrated-scripting-environment--ise-?view=powershell-6
