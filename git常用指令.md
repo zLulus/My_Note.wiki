@@ -2,6 +2,11 @@
 ```
 git checkout version
 ```
+回滚到某版本，并删除之后的提交
+```
+git reset --hard commitid
+git push -f origin 分支名
+```
 
 #### 撤销本地commit
 ```
