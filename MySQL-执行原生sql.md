@@ -20,6 +20,7 @@ public class MySqlHelper
         using(var connection= new MySqlConnection(conn))
         {
             MySqlCommand cmd = new MySqlCommand(sql, connection);
+            //需要open才能执行Command
             connection.Open();
             using (MySqlDataReader reader = cmd.ExecuteReader())
             {
