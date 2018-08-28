@@ -15,6 +15,8 @@ SetSqlGenerator("MySql.Data.MySqlClient", new MySql.Data.Entity.MySqlMigrationSq
 [DbConfigurationType(typeof(MySqlEFConfiguration))]
 ```
 5.修改Web.config文件    
+providers在安装MySql.Data.Entity后会自行添加，有一个mysql的，有一个sql server的，把sql server的去掉    
+然后手动修改defaultConnectionFactory    
 ```xml
 <entityFramework>
   <defaultConnectionFactory type="MySql.Data.Entity.MySqlConnectionFactory, MySql.Data.Entity.EF6" />
