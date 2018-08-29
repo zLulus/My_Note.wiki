@@ -1,5 +1,6 @@
 ### 根据某属性去重
-使用第三方库:https://github.com/morelinq/MoreLINQ
+使用第三方库:    
+https://github.com/morelinq/MoreLINQ    
 ```
 Install-Package morelinq -Version 3.0.0
 ```
