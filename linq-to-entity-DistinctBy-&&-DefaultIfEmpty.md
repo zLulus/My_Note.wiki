@@ -1,4 +1,4 @@
-#### 根据某属性去重
+### 根据某属性去重
 使用第三方库:https://github.com/morelinq/MoreLINQ
 ```
 Install-Package morelinq -Version 3.0.0
@@ -7,7 +7,7 @@ Install-Package morelinq -Version 3.0.0
 data.DistinctBy(x=>x.Id)
 ```
 
-#### 实现left join
+### 实现left join
 使用DefaultIfEmpty()，是left join   
 没有DefaultIfEmpty()，是inner join    
 ```C#
@@ -26,3 +26,5 @@ var query2 = (
     }
 );
 ```
+#### 参考资料
+https://stackoverflow.com/questions/19356439/left-join-in-linq-to-entities
