@@ -72,7 +72,7 @@ https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibrary/ExcuteJs
 2.Microsoft.JScript    
 https://msdn.microsoft.com/zh-cn/library/microsoft.jscript.aspx?f=255&MSPPError=-2147217396     
 3.使用CefSharp创造浏览器环境     
-4.Microsoft.ClearScript        
+4.Microsoft.ClearScript(比较新，没有实验)        
 https://github.com/Microsoft/ClearScript      
 
 ## 比较绕的一种方式
