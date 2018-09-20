@@ -71,6 +71,15 @@ public long AdmissionRecordId { get; set; }
 [ForeignKey("AdmissionRecordId")]
 public virtual AdmissionRecord AdmissionRecord { get; set; }
 ```
+另解    
+```C#
+modelBuilder.Entity<Student>()
+    .HasOne(p => p.AdmissionRecord)
+    .WithOne(p => p.Student)
+    .HasForeignKey<Student>(p => p.AdmissionRecordId);
+```
+参考资料：     
+https://www.learnentityframeworkcore.com/configuration/one-to-one-relationship-configuration     
 
 #### 一对多
 学生-班级
