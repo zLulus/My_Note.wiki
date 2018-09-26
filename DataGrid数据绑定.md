@@ -58,10 +58,8 @@ MyGrid.Children.Add(dataGrid);
 https://github.com/zLulus/NotePractice/blob/dev3/WPF/WpfDemo/Bind/DataGridBackgroundBind.xaml
 https://github.com/zLulus/NotePractice/blob/dev3/WPF/WpfDemo/Bind/DataGridBackgroundBind.xaml.cs
 
-#### 动态生成：列头后台生成，列头重复解决方案
-![1](https://user-images.githubusercontent.com/19277908/33598857-3a6155c6-d9df-11e7-86c1-1a12cd9a3a45.png)
-后台：在后面加唯一键后缀ID   
-前台只显示名称，绑定"名称+ID"   
+#### 其他：列头重复解决方案
+当前用户场景，如果遇到行列互换，即将员工姓名和月份互换，可能出现列名相同的问题（员工同名），则最好将列头绑定改为员工姓名+员工编号，保证唯一性，前端只显示名称，绑定"名称+ID"   
 
 ## 前端数据绑定
 #### 数据结构
@@ -83,7 +81,7 @@ public class TeacherDetailInfo
 }
 ```
 #### 关键代码
-```C#
+```xml
 <DataGrid ItemsSource="{Binding }" AutoGenerateColumns="False" CanUserAddRows="False">
     <DataGrid.Columns>
         <DataGridTextColumn Header="编号" Binding="{Binding SchoolNumber}"/>
