@@ -1,1 +1,0 @@
-http://stackoverflow.com/questions/13565484/how-can-i-pass-the-event-argument-to-a-command-using-triggers
