@@ -17,6 +17,8 @@ EntityFramework6.Npgsql
 https://github.com/npgsql/EntityFramework6.Npgsql
 .net core
 Npgsql.EntityFrameworkCore.PostgreSQL
+Microsoft.EntityFrameworkCore.Tools
+Microsoft.EntityFrameworkCore.Design
 https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL
 ```
 解决报错：The ADO.NET provider with invariant name 'Npgsql' is either not registered in the machine or application config file, or could not be loaded.
