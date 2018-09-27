@@ -19,6 +19,18 @@ https://github.com/npgsql/EntityFramework6.Npgsql
 Npgsql.EntityFrameworkCore.PostgreSQL
 https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL
 ```
+解决报错：The ADO.NET provider with invariant name 'Npgsql' is either not registered in the machine or application config file, or could not be loaded.
+```xml
+<system.data>
+  <DbProviderFactories>
+    <remove invariant="Npgsql" />
+    <add name="Npgsql Data Provider" invariant="Npgsql" description=".Net Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" support="FF" />
+  </DbProviderFactories>
+</system.data>
+```
+参考资料：
+https://stackoverflow.com/questions/35425249/unable-to-find-or-load-npgsql-with-entity-framework
+https://github.com/npgsql/npgsql/issues/1439
 #### 示例代码
 
 #### 参考资料
