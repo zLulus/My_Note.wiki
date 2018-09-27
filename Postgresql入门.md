@@ -36,3 +36,4 @@ https://github.com/npgsql/npgsql/issues/1439
 #### 参考资料
 https://github.com/npgsql/EntityFramework6.Npgsql   
 http://www.npgsql.org/efcore/index.html     
+https://docs.microsoft.com/en-us/ef/core/get-started/netcore/new-db-sqlite
