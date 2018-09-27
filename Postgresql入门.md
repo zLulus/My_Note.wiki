@@ -10,5 +10,13 @@ Navicat也可以连接PostgreSQL
 
 #### PostgreSQL关于C#的数据驱动——Npgsql
 官方资料：https://github.com/npgsql/npgsql    
-  
+安装包
+```
+.net framework
+EntityFramework6.Npgsql
+https://github.com/npgsql/EntityFramework6.Npgsql
+.net core
+Npgsql.EntityFrameworkCore.PostgreSQL
+https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL
+```
 示例代码：
