@@ -19,4 +19,8 @@ https://github.com/npgsql/EntityFramework6.Npgsql
 Npgsql.EntityFrameworkCore.PostgreSQL
 https://github.com/npgsql/Npgsql.EntityFrameworkCore.PostgreSQL
 ```
-示例代码：
+#### 示例代码
+
+#### 参考资料
+https://github.com/npgsql/EntityFramework6.Npgsql   
+http://www.npgsql.org/efcore/index.html     
