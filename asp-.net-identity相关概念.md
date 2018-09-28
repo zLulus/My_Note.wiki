@@ -13,5 +13,9 @@ https://docs.microsoft.com/zh-cn/previous-versions/msp-n-p/ff359101(v=pandp.10)
 ![272156155309035](https://user-images.githubusercontent.com/19277908/46194760-e60b0e00-c334-11e8-9a1b-262d566020aa.png)  
 #### 参考链接
 http://www.cnblogs.com/jesse2013/p/aspnet-identity-claims-based-authentication-and-owin.html
- 
+## Identity
+一个用户有很多个claim，不同的claim排列组合可以生成多个claimsidentity   
+identity就是当前生效的claimsidentity        
+当前的认证方式在进行认证的时候，会根据自己的需要去找到自己需要的claims         
+这一部分claims就是identity的值，这一部分claims组成的claimsidentity就是identity       
 
