@@ -15,6 +15,7 @@ token就是根据身份信息获取到的通行票据
 联合身份：您还可以接收在您自己的领域之外生成的令牌，如果您信任发行人，则接受它们。 这称为联合身份。 联合身份允许单点登录，允许用户登录不同领域的应用程序，而无需输入特定于域的凭据。 用户登录一次以访问不同领域中的多个应用程序。     
 #### 参考链接
 https://docs.microsoft.com/zh-cn/previous-versions/msp-n-p/ff359101(v=pandp.10)     
+https://andrewlock.net/introduction-to-authentication-with-asp-net-core/     
 ## ClaimsIdentity
 ![272156155309035](https://user-images.githubusercontent.com/19277908/46194760-e60b0e00-c334-11e8-9a1b-262d566020aa.png)  
 #### 参考链接
