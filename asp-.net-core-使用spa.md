@@ -10,6 +10,7 @@ Microsoft.AspNetCore.SpaServices
 ```C#
 services.AddSpaStaticFiles(c =>
 {
+    //这里设置路由
     c.RootPath = "ClientApp/dist";
 });
 ```
@@ -18,7 +19,7 @@ app.UseSpa(spa =>
 {
     // To learn more about options for serving an Angular SPA from ASP.NET Core,
     // see https://go.microsoft.com/fwlink/?linkid=864501
-
+    //这里是angular项目的根目录
     spa.Options.SourcePath = "ClientApp";
 
     if (env.IsDevelopment())
@@ -26,6 +27,11 @@ app.UseSpa(spa =>
         spa.UseAngularCliServer(npmScript: "start");
     }
 });
+```
+先在angular目录下执行  
+```
+npm i
+npm run build
 ```
 
 #### 参考资料
