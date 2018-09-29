@@ -29,7 +29,7 @@ app.UseSpa(spa =>
 });
 ```
 先在angular目录下执行  
-```
+```angular
 npm i
 npm run build
 ```
