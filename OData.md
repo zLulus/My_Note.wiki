@@ -65,6 +65,9 @@ var container = new Default.Container(new Uri(serviceUri));
 //调用自定义方法
 var rate = container.GetSalesTaxRate(1);
 ```
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetFramework/NotePractice
+https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetFramework/OData.Client
 #### 参考资料
 https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-endpoint     
 https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-client-app      
