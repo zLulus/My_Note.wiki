@@ -36,5 +36,5 @@ https://stackoverflow.com/questions/11990036/how-to-add-web-api-to-an-existing-a
 
 #### 参考资料
 https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-endpoint     
-https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-client-app
+https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-client-app      
 http://www.cnblogs.com/bluedoctor/p/4384659.html      
