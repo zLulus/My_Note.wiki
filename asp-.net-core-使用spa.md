@@ -6,6 +6,11 @@
 ```
 Microsoft.AspNetCore.SpaServices
 ```
+先在angular目录下执行  
+```angular
+npm i
+npm run build
+```
 关键代码
 ```C#
 services.AddSpaStaticFiles(c =>
@@ -28,11 +33,9 @@ app.UseSpa(spa =>
     }
 });
 ```
-先在angular目录下执行  
-```angular
-npm i
-npm run build
-```
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite/Startup.cs
 
 #### 参考资料
 http://www.talkingdotnet.com/implement-asp-net-core-spa-template-feature-in-angular6-app/    
