@@ -1,7 +1,7 @@
 开放数据协议 (OData) 是一种用于 web 的数据访问协议
 OData 提供统一的方式来查询和操作数据集通过 CRUD 操作 （创建、 读取、 更新和删除）
 以下以asp .net为例作讲解
-## 向已存在的asp .net 项目中添加web api
+## Server:向已存在的asp .net 项目中添加web api
 引用
 ```
 Microsoft.AspNet.WebApi
@@ -30,7 +30,11 @@ RouteConfig.RegisterRoutes(RouteTable.Routes);
 https://stackoverflow.com/questions/11990036/how-to-add-web-api-to-an-existing-asp-net-mvc-4-web-application-project
 
 ## 体验OData定义web api
+#### Server
+
+#### Client
 
 #### 参考资料
 https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-endpoint     
+https://docs.microsoft.com/zh-cn/aspnet/web-api/overview/odata-support-in-aspnet-web-api/odata-v4/create-an-odata-v4-client-app
 http://www.cnblogs.com/bluedoctor/p/4384659.html      
