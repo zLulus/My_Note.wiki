@@ -1,7 +1,7 @@
-开放数据协议 (OData) 是一种用于 web 的数据访问协议
-OData 提供统一的方式来查询和操作数据集通过 CRUD 操作 （创建、 读取、 更新和删除）
-以下以asp .net为例作讲解
-## Server:向已存在的asp .net 项目中添加web api
+开放数据协议 (OData) 是一种用于 web 的数据访问协议     
+OData 提供统一的方式来查询和操作数据集通过 CRUD 操作 （创建、 读取、 更新和删除）  
+以下以asp .net为例作讲解    
+## Server:向已存在的asp .net 项目中添加web api    
 引用
 ```
 Microsoft.AspNet.WebApi
