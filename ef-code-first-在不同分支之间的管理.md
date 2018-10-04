@@ -10,3 +10,4 @@
 #### .net core
 与.net framework的ef不同，有一个XXXSnapshot.cs文件，以此来记录迁移记录并生成迁移文件     
 在分支迁库的时候，会修改Snapshot文件，所以合并到master分支的时候，保留原Snapshot文件，重新迁库    
+在Git中，可以使用tag来记录原Snapshot文件    
