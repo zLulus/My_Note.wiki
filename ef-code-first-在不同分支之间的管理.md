@@ -18,8 +18,8 @@
 在Git中，可以使用tag来记录原Snapshot文件    
 
 ## 其他
-这样的流程没有遵循Git workflow，如果遵从workflow
-则过程大致如下：
+这样的流程没有遵循Git workflow，如果遵从workflow   
+则过程大致如下：     
 ```
 从master迁出brandA和brandB
 brandA完成开发后，master PR到brandA，在brandA中解决冲突，再从brandA PR到master
@@ -27,4 +27,4 @@ brandB同理
 brandA和brandB PR到master没有顺序问题，brandB先也可以
 ```
 #### 参考资料
-https://www.atlassian.com/git/tutorials/comparing-workflows
+https://www.atlassian.com/git/tutorials/comparing-workflows    
