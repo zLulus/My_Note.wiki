@@ -18,7 +18,7 @@
 protected void Application_Start()
 {
     //关闭初始化        
-    System.Data.Entity.Database.SetInitializer<CMSModels.MvcXOCMSContext>(null);
+    System.Data.Entity.Database.SetInitializer<YourDbContext>(null);
 }
 ```
 #### 参考资料
