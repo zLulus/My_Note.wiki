@@ -54,3 +54,4 @@ public ActionResult RedirectByForm(string url)
 二者不可混用，比如ajax请求+Redirect，这样返回的页面在Network请求里面，而不是实现跳转页面
 
 #### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetFramework/NotePractice/Views/RedirectUrl
