@@ -28,3 +28,5 @@ public class GetValueFromOtherViewModel
     public string Value { get; set; }
 }
 ```
+#### 参考资料
+https://stackoverflow.com/questions/44958888/redirect-in-a-net-api-action-filter
