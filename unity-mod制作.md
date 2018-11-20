@@ -10,6 +10,12 @@ https://github.com/phorcys/Taiwu_mods
 https://www.dll4free.com/assembly-csharp.dll.html
 https://cmake.org/download/
 ```
+创建C#脚本(新建Mod)
+在Unity里面选择Assets->Create C# Script    
+然后用VS打开，生成库就没有问题   
+```
+http://www.andnixsh.com/2018/01/how-to-create-simple-mod-menu-in-unity.html
+```
 找不到unity相关库     
 https://answers.unity.com/questions/1235110/the-type-or-namespace-unityengine-could-not-be-fou.html    
 ```
