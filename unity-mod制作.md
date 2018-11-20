@@ -10,6 +10,12 @@ https://github.com/phorcys/Taiwu_mods
 https://www.dll4free.com/assembly-csharp.dll.html
 https://cmake.org/download/
 ```
+找不到unity相关库     
+https://answers.unity.com/questions/1235110/the-type-or-namespace-unityengine-could-not-be-fou.html    
+```
+1.用Unity Editor打开任意脚本，unity会重新生成，或者用Assets - 打开C#项目
+2.找到各个dll，手动引入
+```
 
 ## 其他
 unity with VS    
