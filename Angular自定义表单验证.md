@@ -1,3 +1,4 @@
+为年龄输入框添加了两个验证，并分情况填写了提示语    
 ```html
 <form nz-form [formGroup]="validateForm">
   <nz-form-item>
@@ -13,11 +14,15 @@
   </nz-form-item>
 </form>
 ```
+[Validators.required, this.isMoreThanZero]为age字段的验证列表   
+其中Validators.required是Validators提供的验证，this.isMoreThanZero是自定义验证    
 ```ts
 this.validateForm = this.fb.group({
     age: [null, [Validators.required, this.isMoreThanZero]], // 年龄
 });
-
+```
+自定义isMoreThanZero的验证规则    
+```ts
 /**
  * @description  自定义表单验证:是数字并且大于等于0
  */
@@ -30,3 +35,6 @@ isMoreThanZero = (control: FormControl) => {
     }
 }
 ```
+
+#### 示例代码
+https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/data-transfer
