@@ -61,3 +61,6 @@ changeData=function(){
 
 ## 示例代码
 https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/data-transfer
+
+## 参考资料
+https://angularfirebase.com/lessons/sharing-data-between-angular-components-four-methods/
