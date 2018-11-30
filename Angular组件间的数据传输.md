@@ -18,7 +18,7 @@ data-transfer-two
 // 根据前端的命名获得组件
 @ViewChild('dataTransferTwoChild') compDataTransferTwoChild: DataTransferTwoChildComponent; // 子组件
 ```
-```
+```ts
 // 验证子组件表单
 for (const i in this.compDataTransferTwoChild.childValidateForm.controls){
     if (this.compDataTransferTwoChild.childValidateForm.controls[i].errors != null) {
