@@ -52,7 +52,9 @@ isMoreThanZero = (control: FormControl) => {
     </nz-form-control>
 </nz-form-item>
 ```
-设置表单验证
+设置表单验证     
+Tip:[默认值,[同步校验],[异步校验]]    
+这里this.checkData是异步校验，所以写到第三个参数的位置     
 ```ts
 this.validateForm = this.fb.group({
     code: [null, [Validators.required], [this.checkData]], // 编码
