@@ -72,6 +72,12 @@ checkData: AsyncValidatorFn = (control: FormControl): Promise<ValidationErrors |
     });
 }
 ```
+设置表单验证
+```
+this.validateForm = this.fb.group({
+    code: [null, [Validators.required], [this.checkData]], // 编码
+});
+```
 如果存在，返回true，不存在，返回false
 ```ts
 checkData(params): Promise<any> {
