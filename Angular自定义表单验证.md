@@ -52,6 +52,12 @@ isMoreThanZero = (control: FormControl) => {
     </nz-form-control>
 </nz-form-item>
 ```
+设置表单验证
+```ts
+this.validateForm = this.fb.group({
+    code: [null, [Validators.required], [this.checkData]], // 编码
+});
+```
 调用testService的方法，异步查询结果
 ```ts
 /**
@@ -71,12 +77,6 @@ checkData: AsyncValidatorFn = (control: FormControl): Promise<ValidationErrors |
         }, 1500);
     });
 }
-```
-设置表单验证
-```
-this.validateForm = this.fb.group({
-    code: [null, [Validators.required], [this.checkData]], // 编码
-});
 ```
 如果存在，返回true，不存在，返回false
 ```ts
