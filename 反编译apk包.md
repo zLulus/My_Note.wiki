@@ -1,6 +1,6 @@
 # jeb
 官网    
-https://jebpartitions.com/    
+https://www.pnfsoftware.com/    
 
 # apktool   
 ## 需要环境
