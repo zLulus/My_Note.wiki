@@ -1,7 +1,9 @@
-## 安装
+# jeb
+
+# apktool   
+## 需要环境
 jdk     
 apktool      
-
 ## 流程
 #### 安装jdk
 http://www.oracle.com/technetwork/java/javase/downloads/jdk10-downloads-4416644.html   
