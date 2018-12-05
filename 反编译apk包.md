@@ -20,7 +20,7 @@ apktool XXX.apk
 ```
 apktool d XXX.apk
 ```
-重新编译
+重新编译，填写文件夹名称
 ```
 apktool b XXX
 ```
