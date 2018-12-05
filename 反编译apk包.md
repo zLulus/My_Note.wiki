@@ -1,3 +1,7 @@
+# classyshark
+https://github.com/google/android-classyshark/releases    
+下载下来之后是一个可执行的jar文件，在终端执行java -jar classyshark.jar即可打开图形化界面。在打开的图形操作界面中拖入待目标apk，即可展示出反编译之后的结果。   
+
 # jeb
 官网    
 https://www.pnfsoftware.com/    
