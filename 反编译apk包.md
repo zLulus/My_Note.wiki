@@ -1,4 +1,6 @@
 # jeb
+官网    
+https://jebpartitions.com/    
 
 # apktool   
 ## 需要环境
