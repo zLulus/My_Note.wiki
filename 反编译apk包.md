@@ -28,3 +28,6 @@ apktool d XXX.apk
 ```
 apktool b XXX
 ```
+
+# 参考资料
+https://www.jianshu.com/p/9e0d1c3e342e   
