@@ -14,3 +14,11 @@ https://ibotpeaches.github.io/Apktool/install/
 ```
 apktool XXX.apk
 ```
+反编译
+```
+apktool d XXX.apk
+```
+重新编译
+```
+apktool b XXX
+```
