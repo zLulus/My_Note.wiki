@@ -9,6 +9,8 @@ http://www.oracle.com/technetwork/java/javase/downloads/jdk10-downloads-4416644.
 参考资料：https://blog.csdn.net/stewen_001/article/details/21102033     
 #### 安装apktool
 https://ibotpeaches.github.io/Apktool/install/   
+下载apktool.bat，下载apktool.jar     
+将二者放到用户有权限的目录，执行cmd    
 #### 在windows下进行反编译   
 打开cmd窗口，保证当前目录就是apktool所在目录，直接执行   
 ```
