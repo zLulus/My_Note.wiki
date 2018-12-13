@@ -1,3 +1,4 @@
+## 概念
 转载自:https://www.cnblogs.com/dudu/p/6367303.html   
 
 ASP.NET Core 的验证模型是 claims-based authentication 。Claim 是对被验证主体特征的一种表述，比如：登录用户名是...，email是...，用户Id是...，其中的“登录用户名”，“email”，“用户Id”就是ClaimType。    
@@ -16,4 +17,66 @@ var claimsIdentity = new ClaimsIdentity(new Claim[] { new Claim(ClaimTypes.Name,
 var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
 await context.Authentication.SignInAsync(_cookieAuthOptions.AuthenticationScheme, claimsPrincipal);
 ```
-要用Cookie代表一个通过验证的主体，必须包含Claim, ClaimsIdentity, ClaimsPrincipal这三个信息，以一个持有合法驾照的人做比方，ClaimsPrincipal就是持有证件的人，ClaimsIdentity就是证件，"Basic"就是证件类型（这里假设是驾照），Claim就是驾照中的信息。    
+要用Cookie代表一个通过验证的主体，必须包含Claim, ClaimsIdentity, ClaimsPrincipal这三个信息，以一个持有合法驾照的人做比方，ClaimsPrincipal就是持有证件的人，ClaimsIdentity就是证件，"Basic"就是证件类型（这里假设是驾照），Claim就是驾照中的信息。  
+
+## 关键代码
+Startup.cs
+```C#
+public IServiceProvider ConfigureServices(IServiceCollection services)
+{
+    services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddCookie(JwtBearerDefaults.AuthenticationScheme, options =>
+            {
+                options.LoginPath = "/Home/LogIn";
+            });
+}
+
+public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+{
+    app.UseJwtTokenMiddleware();
+}
+```
+UseJwtTokenMiddleware
+```C#
+public static class JwtTokenMiddleware
+{
+    public static IApplicationBuilder UseJwtTokenMiddleware(this IApplicationBuilder app, string schema = JwtBearerDefaults.AuthenticationScheme)
+    {
+        return app.Use(async (ctx, next) =>
+        {
+            if (ctx.User.Identity?.IsAuthenticated != true)
+            {
+                var result = await ctx.AuthenticateAsync(schema);
+                if (result.Succeeded && result.Principal != null)
+                {
+                    ctx.User = result.Principal;
+                }
+            }
+
+            await next();
+        });
+    }
+}
+```
+登录
+```C#
+var loginResult = await _logInManager.LoginAsync(input.UserName, input.Password, GetTenancyNameOrNull());
+
+if (loginResult.Result!= AbpLoginResultType.Success)
+{
+    throw CreateExceptionForFailedLoginAttempt(loginResult.Result, input.UserName, GetTenancyNameOrNull());
+}
+
+var claimsPrincipal = new ClaimsPrincipal(loginResult.Identity);
+
+await HttpContext.SignInAsync(JwtBearerDefaults.AuthenticationScheme,
+    claimsPrincipal, new AuthenticationProperties
+    {
+        IsPersistent = true
+    });
+await UnitOfWorkManager.Current.SaveChangesAsync();
+```
+退出登录
+```
+await HttpContext.SignOutAsync(JwtBearerDefaults.AuthenticationScheme);
+```
