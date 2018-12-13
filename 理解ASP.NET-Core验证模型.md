@@ -20,7 +20,7 @@ await context.Authentication.SignInAsync(_cookieAuthOptions.AuthenticationScheme
 要用Cookie代表一个通过验证的主体，必须包含Claim, ClaimsIdentity, ClaimsPrincipal这三个信息，以一个持有合法驾照的人做比方，ClaimsPrincipal就是持有证件的人，ClaimsIdentity就是证件，"Basic"就是证件类型（这里假设是驾照），Claim就是驾照中的信息。  
 
 ## 关键代码
-Startup.cs
+#### Startup.cs
 ```C#
 public IServiceProvider ConfigureServices(IServiceCollection services)
 {
@@ -58,7 +58,7 @@ public static class JwtTokenMiddleware
     }
 }
 ```
-登录
+#### 登录
 ```C#
 var loginResult = await _logInManager.LoginAsync(input.UserName, input.Password, GetTenancyNameOrNull());
 
@@ -76,7 +76,7 @@ await HttpContext.SignInAsync(JwtBearerDefaults.AuthenticationScheme,
     });
 await UnitOfWorkManager.Current.SaveChangesAsync();
 ```
-退出登录
-```
+#### 退出登录
+```C#
 await HttpContext.SignOutAsync(JwtBearerDefaults.AuthenticationScheme);
 ```
