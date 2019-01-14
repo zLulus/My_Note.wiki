@@ -7,6 +7,8 @@
 
 4、从路由器抓包  
 
+参考资料：http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureForAndroid     
+
 ## 补充：数字证书
 https请求需要安装数字证书，使用fiddler，下载软件提供的数字证书，在手机上安装
 ### 概念
