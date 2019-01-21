@@ -15,3 +15,5 @@
 发布网站的目录D:\PhotoServer     
 照片目录D:\PhotoServer\publish\12.jpg      
 访问 网址http://localhost:1001/publish/12.jpg      
+## 其他
+这样访问图片的速度不高，建议使用CDN实现这种资源的存储和访问         
