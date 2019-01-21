@@ -15,9 +15,11 @@ Release模式下SHA1:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11
 上述文字仅作解决问题过程中思路记载，无需重复操作，若现在想在自己手机上也能定位应该怎么做？      
 (1)在Release模式下利用文件夹里面的android.keystore对apk进行签名，过程参考[如何在VS里面给apk文件进行签名](https://developer.xamarin.com/guides/android/deployment,_testing,_and_metrics/publishing_an_application/part_2_-_signing_the_android_application_package/)链接中的文章   
 或者直接找到VS里面顶部工具栏，工具--->Android---->Publish Android App   
-(2)在Publish选择文件夹Keystore里面的android.keystore之后下方要求填入密码，别名之类的，正确方式如下:  
+(2)在Publish选择文件夹Keystore里面的android.keystore之后下方要求填入密码，别名之类的，正确方式如下: 
+``` 
 Location:选择文件夹Keystore里面的android.keystore的路径   
 password:111111  
 Alias:Alias  
-Key password:111111(注:android.keystore的密钥)	  			
+Key password:111111(注:android.keystore的密钥)     
+```		
 (3)得到—signApk，安装至手机，定位效果OK   
