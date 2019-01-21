@@ -53,6 +53,33 @@ public static void SpoofIpAddressBySetProxyWhileRequest(string ip, int port,stri
     var str = response.Content.ReadAsStringAsync().Result;
 }
 ```
+```C#
+string address = $"{ip}:{port}";
+WebResponse response = null;
+HttpWebRequest request = null;
+try
+{
+    WebProxy webProxy = new WebProxy(address, true);
+    webProxy.Credentials = CredentialCache.DefaultCredentials;
+
+    request = (HttpWebRequest)WebRequest.Create(url);
+    request.Proxy = webProxy;
+    request.Timeout = 15 * 1000;
+    request.ReadWriteTimeout = 15 * 1000;
+
+    Stopwatch stopwatch = new Stopwatch();
+    stopwatch.Start();
+    response = request.GetResponse();
+    stopwatch.Stop();
+    var totalMilliseconds= stopwatch.Elapsed.TotalMilliseconds;
+
+    response.Dispose();
+}
+catch(Exception ex)
+{
+
+}
+```
 #### 全局代理
 修改计算机配置   
 ```C#
