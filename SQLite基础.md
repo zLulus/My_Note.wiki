@@ -10,3 +10,7 @@
 
 ## 创建
 可以在Navicat中创建   
+
+## SQLite3数据库引擎
+在官网可以下载
+http://www.sqlite.org/download.html
