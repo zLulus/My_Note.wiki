@@ -30,4 +30,9 @@ password:111111
 Alias:Alias  
 Key password:111111(注:android.keystore的密钥)     
 ```		
-(3)得到—signApk，安装至手机，定位效果OK   
+(3)得到—signApk，安装至手机，定位效果OK    
+3.key的理解   
+apk的key由publish android application生成    
+apk的key（应用签名），可以多个app使用一个，即开发使用一个     
+第三方key需要提供 签名证书的sha1（证书非供唯一的一个APP使用） + package Name（唯一对应一个App） 生成    
+第三方的key放在manifest里面    
