@@ -1,4 +1,5 @@
 ## 简介
+GeoServer是一个功能齐全,遵循OGC开放标准的开源WFS-T和WMS服务器。利用Geoserver可以把数据作为maps/images来 发布(利用WMS来实现)也可以直接发布实际的数据(利用WFS来实现),同时也提供了修改，删除和新增的功能(利用WFS-T)。
 
 ## 准备
 ```
@@ -6,30 +7,28 @@ Tomcat:Web服务器(安装部署见服务器部分)   Web服务器
 GeoServer:Web服务app，GIS服务器                  GIS服务器，Web应用程序
 JDK:GeoServer用Java开发，支持GeoServe        桌面消费者
 ```
-tomcat和GeoServer位数需要对应，要么全部32bit，要么全部64bit
-OpenLayers是GIS的JS库，Web消费
+tomcat和GeoServer位数需要对应，要么全部32bit，要么全部64bit   
+OpenLayers是GIS的JS库，Web消费    
 
 ## GeoServer下载
-官网：http://geoserver.org/download/
-也可以去github  https://github.com/geoserver/geoserver/pulls
-![1](https://user-images.githubusercontent.com/19277908/51523200-19365780-1e66-11e9-97b5-29e09a7a795e.png)
-一个版本有很多下载源：war,exe等
-exe安装
-推荐下载war版，解压即可用，免安装（部署到服务器时，直接拷贝，并安装tomcat服务即可）
-解压出来的文件，只要war文件即可
-war文件也是压缩文件
-![2](https://user-images.githubusercontent.com/19277908/51523202-19365780-1e66-11e9-9b1a-2d21d5a0e518.png)
+官网：http://geoserver.org/download/    
+也可以去github  https://github.com/geoserver/geoserver/pulls      
+![1](https://user-images.githubusercontent.com/19277908/51523200-19365780-1e66-11e9-97b5-29e09a7a795e.png)    
+一个版本有很多下载源：war,exe等            
+推荐下载war版（压缩文件），解压即可用，免安装（部署到服务器时，直接拷贝，并安装tomcat服务即可）     
+解压出来的文件，只要war文件即可      
+![2](https://user-images.githubusercontent.com/19277908/51523202-19365780-1e66-11e9-9b1a-2d21d5a0e518.png)     
 
 ## 在tomcat上发布服务
-必须是.war作为后缀名，如果是.zip，则手动修改
-![1](https://user-images.githubusercontent.com/19277908/51523333-6ca8a580-1e66-11e9-89df-f57973f836ce.png)
-可以指定一个配置文件，文件内容为：
+必须是.war作为后缀名，如果是.zip，则手动修改      
+![1](https://user-images.githubusercontent.com/19277908/51523333-6ca8a580-1e66-11e9-89df-f57973f836ce.png)    
+可以指定一个配置文件，文件内容为：     
 ```
 <Context reloadable="false"/>
 ```
-deploy的实质：将压缩文件.war解压到webapps文件下
-![2](https://user-images.githubusercontent.com/19277908/51523335-6ca8a580-1e66-11e9-8dae-c0d48c95830f.png)
-![3](https://user-images.githubusercontent.com/19277908/51523336-6d413c00-1e66-11e9-99a4-353f93a21fe4.png)
+deploy的实质：将压缩文件.war解压到webapps文件下     
+![2](https://user-images.githubusercontent.com/19277908/51523335-6ca8a580-1e66-11e9-8dae-c0d48c95830f.png)   
+![3](https://user-images.githubusercontent.com/19277908/51523336-6d413c00-1e66-11e9-99a4-353f93a21fe4.png)     
 
 ## 访问
 访问：http://localhost:8080/geoserver2
