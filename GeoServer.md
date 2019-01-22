@@ -12,7 +12,7 @@ OpenLayers是GIS的JS库，Web消费
 
 ## GeoServer下载
 官网：http://geoserver.org/download/    
-也可以去github  https://github.com/geoserver/geoserver/pulls      
+也可以去github  https://github.com/geoserver/geoserver         
 ![1](https://user-images.githubusercontent.com/19277908/51523200-19365780-1e66-11e9-97b5-29e09a7a795e.png)    
 一个版本有很多下载源：war,exe等            
 推荐下载war版（压缩文件），解压即可用，免安装（部署到服务器时，直接拷贝，并安装tomcat服务即可）     
