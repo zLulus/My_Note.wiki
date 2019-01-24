@@ -2,4 +2,5 @@
 之后一段时间内，用户们的请求，均在缓存中调用已生成的图     
 
 #### 参考资料
-http://support.supermap.com.cn/DataWarehouse/WebDocHelp/6.1.1/iServerJavaOnlineHelp/API/WMTS/wmts_introduce.htm
+http://support.supermap.com.cn/DataWarehouse/WebDocHelp/6.1.1/iServerJavaOnlineHelp/API/WMTS/wmts_introduce.htm    
+http://www.opengeospatial.org/standards/wmts    
