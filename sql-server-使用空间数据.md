@@ -21,6 +21,9 @@ geoJson序列化的库
 
 面
 
+## 计算
+#### 点是否包含在面以内
+
 #### 示例代码
 https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite/Controllers/SqlServerUseGeometryController.cs
 
