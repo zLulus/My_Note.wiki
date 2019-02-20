@@ -125,7 +125,14 @@ var s2 = writer.Write(country.Border);
 
 ## 计算
 #### 计算点与点之间的距离
+```C#
+var distance= NetTopologySuite.Operation.Distance.DistanceOp.Distance(point1, point2);
+```
 #### 点是否包含在面以内
+```C#
+var prepGeom = NetTopologySuite.Geometries.Prepared.PreparedGeometryFactory.Prepare(geom);
+var isContain = prepGeom.Contains(point);
+```
 
 #### 示例代码
 https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite/Controllers/SqlServerUseGeometryController.cs
