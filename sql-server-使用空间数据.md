@@ -70,6 +70,10 @@ var s = JsonConvert.SerializeObject(point);
 //Geometry to wkt
 var s2= NetTopologySuite.IO.WKTWriter.ToPoint(city.Location.Coordinate);
 ```
+结果
+```json
+"GeoJSON结果:{\"type\":\"Point\",\"coordinates\":[10.0,100.0]},WKT结果:POINT(100 10)"
+```
 #### 线
 ```C#
 //Geometry to GeoJSON
@@ -82,6 +86,10 @@ GeoJSON.Net.Geometry.LineString line = new GeoJSON.Net.Geometry.LineString(coord
 var s= JsonConvert.SerializeObject(line);
 //Geometry to wkt
 var s2 = NetTopologySuite.IO.WKTWriter.ToLineString(road.Line.CoordinateSequence);
+```
+结果
+```json
+"GeoJSON结果:{\"type\":\"LineString\",\"coordinates\":[[0.0,10.0,\"NaN\"],[10.0,10.0,\"NaN\"],[10.0,0.0,\"NaN\"],[0.0,0.0,\"NaN\"]]},WKT结果:LINESTRING(10 0, 10 10, 0 10, 0 0)"
 ```
 #### 面
 ```C#
@@ -109,6 +117,10 @@ var s = JsonConvert.SerializeObject(jsonPolygon);
 //点和线的是静态方法，面的是方法_(:з」∠)_
 var writer = new NetTopologySuite.IO.WKTWriter();
 var s2 = writer.Write(country.Border);
+```
+结果
+```json
+"GeoJSON结果:{\"type\":\"Polygon\",\"coordinates\":[[[0.0,10.0,\"NaN\"],[10.0,10.0,\"NaN\"],[10.0,0.0,\"NaN\"],[0.0,0.0,\"NaN\"],[0.0,10.0,\"NaN\"]]]},WKT结果:POLYGON ((10 0, 10 10, 0 10, 0 0, 10 0))"
 ```
 
 ## 计算
