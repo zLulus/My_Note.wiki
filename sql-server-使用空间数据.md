@@ -134,3 +134,4 @@ https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite/
 https://docs.microsoft.com/zh-cn/ef/core/modeling/spatial   
 https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/spatial-types-geometry-transact-sql?view=sql-server-2017  
 https://nettopologysuite.github.io      
+https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/spatial-data-sql-server?view=sql-server-2017     
