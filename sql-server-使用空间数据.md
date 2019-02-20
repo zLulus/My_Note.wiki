@@ -1,5 +1,5 @@
 ## 使用的库
-```
+```C#
 Microsoft.EntityFrameworkCore.SqlServer
 Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite
 ```
@@ -9,7 +9,7 @@ Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite
 public void ConfigureServices(IServiceCollection services)
 {
     services.AddEntityFrameworkSqlServer()
-             .AddDbContext<WebsiteDbContext>(options => options.UseSqlServer(_configuration.GetConnectionString("SqlServer"),
+             .AddDbContext<YourDbContext>(options => options.UseSqlServer(_configuration.GetConnectionString("SqlServer"),
               //映射到空间数据的数据库中的类型在模型中使用 NTS 类型
               x => x.UseNetTopologySuite()));
 }
