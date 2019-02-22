@@ -1,13 +1,5 @@
-#### 建表
-```C#
-public class City
-{
-    [Key]
-    public long Id { get; set; }
-    public string CityName { get; set; }
-    public Point Location { get; set; }
-}
-```
+这里主要讲遇到的一些报错      
+增删改查 && 计算部分基本和sql server的空间数据操作一毛一样，感谢微软大大的倾情支持，直接看demo即可(～￣▽￣)～     
 #### 迁库的时候报错
 ```
 could not open extension control file ".../PostgreSQL/version/share/extension/postgis.control": No such file or directory
@@ -21,17 +13,9 @@ could not load library ".../postgis-2.5.dll": %1 is not a valid Win32 applicatio
 参考资料    
 https://stackoverflow.com/questions/16828383/postgis-database-installation-of-functions-failed     
 https://blog.csdn.net/xinshijimanon/article/details/80521947         
-#### 增删改查
-```C#
-
-```
-#### 计算
-```C#
-
-```
 
 #### 示例代码
-
+https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UsePostgresql/PostgresqlUseGeometryDemo.cs
 
 #### 参考资料
 https://www.npgsql.org/efcore/mapping/nts.html
