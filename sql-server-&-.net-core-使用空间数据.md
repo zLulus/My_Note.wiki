@@ -54,7 +54,7 @@ geom.SRID = srid;
 
 ## 查询数据
 #### 概念
-GepJSON:一种地理数据的描述格式。GeoJSON可以描述的对象包括：几何体，要素和要素集。([相关资料](https://blog.csdn.net/zxc13552314286/article/details/79608133))   
+GeoJSON:一种地理数据的描述格式。GeoJSON可以描述的对象包括：几何体，要素和要素集。([相关资料](https://blog.csdn.net/zxc13552314286/article/details/79608133))   
 使用GepJSON需要引用一个新库
 ```
 GeoJSON.Net
