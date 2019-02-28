@@ -1,5 +1,10 @@
 这里主要讲遇到的一些报错      
 增删改查 && 计算部分基本和sql server的空间数据操作一毛一样，感谢微软大大的倾情支持，直接看demo即可(～￣▽￣)～     
+#### 引用库
+```
+Npgsql.EntityFrameworkCore.PostgreSQL
+Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite
+```
 #### 迁库的时候报错
 ```
 could not open extension control file ".../PostgreSQL/version/share/extension/postgis.control": No such file or directory
