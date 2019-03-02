@@ -2,7 +2,7 @@
 ```
 npm install -g nrm
 ```
-查询源
+查询源，注意前面带*的是当前使用的源
 ```
 nrm ls
 ```
@@ -27,6 +27,13 @@ nrm del test
 测试速度
 ```
 nrm test
+```
+如果有私有源，建议操作
+```
+先在package.json干掉特定源xxx
+then用npm源 npm i (此时使用官方源)
+then nrm use换私有源 npm i xxx --save
+finally 换回官方源
 ```
 #### 参考资料
 https://blog.csdn.net/anway12138/article/details/79455224
