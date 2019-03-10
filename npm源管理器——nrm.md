@@ -28,14 +28,15 @@ nrm del test
 ```
 nrm test
 ```
-如果有私有源，建议操作
+如果有私有源，建议操作    
 ```
 先在package.json干掉特定源xxx
 then用npm源 npm i (此时使用官方源)
 then nrm use换私有源 npm i xxx --save
 finally 换回官方源
 ```
-安装与卸载
+
+安装与卸载     
 ```
 npm i
 npm uninstall
