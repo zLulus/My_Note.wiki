@@ -28,4 +28,5 @@ res.menu[index].children.push({
 this.menuService.add(res.menu);
 ```
 
-[参考资料](https://github.com/NG-ZORRO/ng-zorro-antd/issues/364)
+[示例代码](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreNgAlain/src/app/core/startup/startup.service.ts)   
+[参考资料](https://github.com/NG-ZORRO/ng-zorro-antd/issues/364)   
