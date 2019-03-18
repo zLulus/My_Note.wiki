@@ -12,5 +12,4 @@ public override void PreInitialize()
     Configuration.Modules.AbpWebCommon().SendAllExceptionsToClients = true;
     #endif
 }
-
 ```
