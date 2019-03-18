@@ -15,6 +15,19 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
+## 建表需要注意:Geography or geometry    
+```
+By default, spatial properties are mapped to geography columns in SQL Server. To use geometry, configure the column type in your model.
+```
+默认的数据类型是geography，如果要使用geometry，需要声明   
+比如使用geoserver，不识别geography，则需要geometry    
+```
+[Column(TypeName = "geometry")]
+public Polygon Shape { get; set; }
+```
+[参考资料](https://docs.microsoft.com/en-us/ef/core/modeling/relational/data-types)   
+
+
 ## 新增/修改数据
 #### 点
 ```C#
