@@ -145,6 +145,16 @@ var prepGeom = NetTopologySuite.Geometries.Prepared.PreparedGeometryFactory.Prep
 var isContain = prepGeom.Contains(point);
 ```
 
+## 经纬度Longitude && Latitude
+#### sql server
+Coordinates in NTS are in terms of X and Y values. To represent longitude and latitude, use X for longitude and Y for latitude. Note that this is backwards from the latitude, longitude format in which you typically see these values.    
+简单来说，X是longitude（经度），Y是latitude（纬度）   
+#### geojson
+geojson则是相反的   
+```C#
+public Position(double latitude, double longitude, double? altitude = null)
+```
+
 #### 示例代码
 https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite/Controllers/SqlServerUseGeometryController.cs
 
