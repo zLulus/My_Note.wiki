@@ -52,7 +52,7 @@ public class SqlHelper
 	//简而言之，拿到数据库连接字符串
 	private static string GetConnectionString(SqlConnection conn)
 	{
-	    //这里需要拿到appsettings.json所在文件夹路径
+	        //这里需要拿到appsettings.json所在文件夹路径
 		var currentDirectoryPath = Directory.GetCurrentDirectory();
 		var configuration = AppConfigurations.Get(currentDirectoryPath);
 		//connectionStringName是数据库连接字符串在appsettings.json中的对应名称
