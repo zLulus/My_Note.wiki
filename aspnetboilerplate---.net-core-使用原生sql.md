@@ -17,13 +17,13 @@ public async Task Query()
 }
 ```
 #### 参考资料
-[Raw SQL Queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql)
-[How to execute a sql string in the application layer](https://github.com/aspnetboilerplate/aspnetboilerplate/issues/899)
+[Raw SQL Queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql)    
+[How to execute a sql string in the application layer](https://github.com/aspnetboilerplate/aspnetboilerplate/issues/899)    
 
 
 #### 比较原始 && 通用的方式
 ```C#
- public class SqlHelper
+public class SqlHelper
 {
 
 	public DataTable QueryForDatable(string sql)
