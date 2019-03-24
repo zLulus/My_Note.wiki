@@ -1,0 +1,14 @@
+```ts
+export class TimeHelper {
+    //获得目标时间的最后一秒
+    static getLastTimeOfDate(time) {
+        var timestamp = time.setHours(23,59,59,999);
+        // 根据时间戳timestamp计算time
+        time.setTime(timestamp);
+    }
+}
+```
+
+#### 参考资料
+[How to get start and end of day in Javascript?](https://stackoverflow.com/questions/8636617/how-to-get-start-and-end-of-day-in-javascript)
+[javascript时间戳和日期字符串相互转换](http://www.cnblogs.com/yjf512/p/3796229.html)
