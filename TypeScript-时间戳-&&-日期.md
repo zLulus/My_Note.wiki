@@ -14,6 +14,13 @@ export class TimeHelper {
 [moment().startOf('days').toDate(), 
 moment().endOf('days').toDate()]
 ```
+```ts
+defaultRanges = {
+  '今天': [moment().startOf('days').toDate(), moment().endOf('days').toDate()],
+  '上一周': [moment().subtract(7, 'days').startOf('days').toDate(), moment().endOf('days').toDate()],
+  '上一月': [moment().subtract(1, 'months').startOf('days').toDate(), moment().endOf('days').toDate()],
+};
+```
 
 #### 参考资料
 [How to get start and end of day in Javascript?](https://stackoverflow.com/questions/8636617/how-to-get-start-and-end-of-day-in-javascript)    
