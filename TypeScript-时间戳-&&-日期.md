@@ -1,3 +1,4 @@
+获得目标时间的最后一秒
 ```ts
 export class TimeHelper {
     //获得目标时间的最后一秒
@@ -8,6 +9,11 @@ export class TimeHelper {
     }
 }
 ```
+获得当天的起始时间和结束时间
+```ts
+[moment().startOf('days').toDate(), 
+moment().endOf('days').toDate()]
+```ts
 
 #### 参考资料
 [How to get start and end of day in Javascript?](https://stackoverflow.com/questions/8636617/how-to-get-start-and-end-of-day-in-javascript)
