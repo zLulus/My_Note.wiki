@@ -16,7 +16,7 @@ public async Task Query()
                              .ToList();
 }
 ```
-这里Class必须是Model，如果是连表查询，无法转Model，建议取出DataSet，再手动转Dto    
+这里Class必须是Model，如果是联表查询，无法转Model，建议取出DataSet，再手动转Dto    
 
 #### 参考资料
 [Raw SQL Queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql)    
