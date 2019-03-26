@@ -1,7 +1,7 @@
 #### 利用aspnetboilerplate提供的工具类IDbContextProvider
 ```C#
-private readonly IDbContextProvider<EMMSDbContext> _context;
-public XXXAppService(IDbContextProvider<EMMSDbContext> context)
+private readonly IDbContextProvider<XXXDbContext> _context;
+public XXXAppService(IDbContextProvider<XXXDbContext> context)
 {
     _context = context;
 }
