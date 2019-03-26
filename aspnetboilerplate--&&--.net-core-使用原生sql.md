@@ -16,6 +16,8 @@ public async Task Query()
                              .ToList();
 }
 ```
+这里Class必须是Model，如果是连表查询，无法转Model，建议取出DataSet，再手动转Dto    
+
 #### 参考资料
 [Raw SQL Queries](https://docs.microsoft.com/en-us/ef/core/querying/raw-sql)    
 [How to execute a sql string in the application layer](https://github.com/aspnetboilerplate/aspnetboilerplate/issues/899)    
