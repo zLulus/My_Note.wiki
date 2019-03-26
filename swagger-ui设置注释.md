@@ -1,12 +1,13 @@
-接口项目，右键属性，勾选生成xml文件
-设置xml文件路径
+接口项目，右键属性，勾选生成xml文件   
+设置xml文件路径      
 ```C#
 options.IncludeXmlComments(xmlFilePath);
 ```
 
-以ABP .net core项目举例
-.Application项目勾选生成xml文件
-在Startup.cs中配置xml文件
+以ABP for .net core项目举例
+.Application项目勾选生成xml文件     
+![1](https://user-images.githubusercontent.com/19277908/54965580-1a8e1880-4fac-11e9-9c42-a83a4ec483f9.png)    
+在Startup.cs中配置xml文件     
 ```
 public class Startup
 {
