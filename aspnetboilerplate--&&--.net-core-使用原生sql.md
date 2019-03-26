@@ -10,7 +10,7 @@ public XXXAppService(IDbContextProvider<XXXDbContext> provider)
 public async Task Query()
 {
     var sql="your sql";
-    var tableList = provider.GetDbContext().Query<Class>()
+    var tableList = _provider.GetDbContext().Query<Class>()
                              .FromSql(sql)
                              .AsNoTracking()
                              .ToList();
