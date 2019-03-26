@@ -6,7 +6,7 @@ options.IncludeXmlComments(xmlFilePath);
 
 以ABP for .net core项目举例
 .Application项目勾选生成xml文件     
-![1](https://user-images.githubusercontent.com/19277908/54965580-1a8e1880-4fac-11e9-9c42-a83a4ec483f9.png)    
+![1](https://user-images.githubusercontent.com/19277908/54965782-07c81380-4fad-11e9-9806-c1fb6108b7da.png)     
 在Startup.cs中配置xml文件     
 ```C#
 public class Startup
