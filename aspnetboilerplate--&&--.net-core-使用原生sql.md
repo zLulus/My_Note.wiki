@@ -1,16 +1,16 @@
 #### 利用aspnetboilerplate提供的工具类IDbContextProvider
 ```C#
-private readonly IDbContextProvider<XXXDbContext> _context;
-public XXXAppService(IDbContextProvider<XXXDbContext> context)
+private readonly IDbContextProvider<XXXDbContext> _provider;
+public XXXAppService(IDbContextProvider<XXXDbContext> provider)
 {
-    _context = context;
+    _provider = provider;
 }
 ```
 ```C#
 public async Task Query()
 {
     var sql="your sql";
-    var tableList = dbContext.Query<Class>()
+    var tableList = provider.GetDbContext().Query<Class>()
                              .FromSql(sql)
                              .AsNoTracking()
                              .ToList();
