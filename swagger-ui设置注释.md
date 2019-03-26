@@ -8,7 +8,7 @@ options.IncludeXmlComments(xmlFilePath);
 .Application项目勾选生成xml文件     
 ![1](https://user-images.githubusercontent.com/19277908/54965580-1a8e1880-4fac-11e9-9c42-a83a4ec483f9.png)    
 在Startup.cs中配置xml文件     
-```
+```C#
 public class Startup
 {
     public IServiceProvider ConfigureServices(IServiceCollection services)
@@ -18,11 +18,9 @@ public class Startup
 		//......
 		//设置xml注释文件
 		var baseDirectory = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().CodeBase); ;
-		var xmlFileName = "\\" + typeof(EMMSApplicationModule).Assembly.GetName().Name +
-							   ".XML";
+		var xmlFileName = "\\" + typeof(XXXApplicationModule).Assembly.GetName().Name + ".XML";
 		var xmlFilePath = $"{baseDirectory}{xmlFileName}";
 		options.IncludeXmlComments(xmlFilePath);
-		options.DocInclusionPredicate((docName, description) => true);
 		//......
 	});
     }
