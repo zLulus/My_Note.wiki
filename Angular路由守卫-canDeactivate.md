@@ -54,3 +54,4 @@ this.reuseTabService.excludes = excludes;
 
 #### 拓展阅读
 [Angular路由守卫](https://www.jianshu.com/p/8d468bafa2f4)
+[CanActivate](https://www.angular.cn/api/router/CanActivate)
