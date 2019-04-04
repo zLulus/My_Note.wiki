@@ -4,7 +4,8 @@ canActivate
 canActivateChild   
 等同 canActivate，只不过针对是所有子路由。    
 
-#### 创建路由守卫
+#### 关键代码
+创建路由守卫    
 ```ts
 import { Injectable } from '@angular/core';
 import {
@@ -48,9 +49,7 @@ export class CanActivateGuard implements CanActivate, CanActivateChild {
   }
 }
 ```
-
-
-#### 设置路由守卫
+设置路由守卫
 ```ts
 {
 	path: 'can-activate', 
@@ -63,6 +62,7 @@ export class CanActivateGuard implements CanActivate, CanActivateChild {
 ```
 
 #### 示例代码
+[示例代码]()
 
 #### 参考资料
 [Angular路由守卫](https://www.jianshu.com/p/8d468bafa2f4)    
