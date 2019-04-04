@@ -62,7 +62,7 @@ export class CanActivateGuard implements CanActivate, CanActivateChild {
 ```
 
 #### 示例代码
-[示例代码]()
+[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/can-activate)
 
 #### 参考资料
 [Angular路由守卫](https://www.jianshu.com/p/8d468bafa2f4)    
