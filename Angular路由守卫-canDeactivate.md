@@ -51,6 +51,6 @@ this.reuseTabService.excludes = excludes;
 [示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/can-deactivate)
 
 #### 参考资料
-[feat(abc: reuse-tab): new reuse-tab component plans!](https://github.com/cipchk/ng-alain/issues/101)
+[feat(abc: reuse-tab): new reuse-tab component plans!](https://github.com/cipchk/ng-alain/issues/101)     
 [Angular路由守卫](https://www.jianshu.com/p/8d468bafa2f4)    
 [CanDeactivate](https://www.angular.cn/api/router/CanDeactivate)     
