@@ -1,3 +1,9 @@
+#### 作用
+canActivate   
+控制是否允许进入路由。   
+canActivateChild   
+等同 canActivate，只不过针对是所有子路由。    
+
 #### 创建路由守卫
 ```ts
 import { Injectable } from '@angular/core';
@@ -56,3 +62,8 @@ export class CanActivateGuard implements CanActivate, CanActivateChild {
 }
 ```
 
+#### 示例代码
+
+#### 参考资料
+[Angular路由守卫](https://www.jianshu.com/p/8d468bafa2f4)    
+[CanActivate](https://www.angular.cn/api/router/CanActivate)     
