@@ -16,7 +16,7 @@ git reset --hard commit_id
 #### 保留本地修改，到达目标版本
 rebase会把你所有本地的commit叠加到你选定的版本之后    
 参考资料：    
-https://blog.csdn.net/hudashi/article/details/7664631   
+[git rebase简介(基本篇)](https://blog.csdn.net/hudashi/article/details/7664631)      
 
 #### 无校验提交
 带上--no-verify    
