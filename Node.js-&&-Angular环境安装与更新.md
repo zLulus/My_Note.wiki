@@ -1,7 +1,6 @@
 ## 安装
 #### Node.js
 下载并安装[Node.js](https://nodejs.org/en/)
-
 #### Angular
 执行命令
 ```cmd
@@ -9,7 +8,6 @@ npm install -g @angular/cli
 ```
 参考资料：
 [angular quickstart](https://angular.io/guide/quickstart)
-
 #### TypeScript
 ```cmd
 npm install -g typescript
@@ -30,6 +28,10 @@ npm update -g
 ```
 参考资料：
 [npm更新和nodejs更新](https://blog.csdn.net/cui_shuang_xi/article/details/72723282)
+#### TypeScript
+```cmd
+npm install -g typescript@latest
+```
 #### Angular
 下列命令行适用于angular项目
 ```cmd
@@ -44,4 +46,6 @@ ng update @angular/cli @angular/core
 node -v
 --angular版本
 ng -version
+--TypeScript版本
+tsc -v
 ```
