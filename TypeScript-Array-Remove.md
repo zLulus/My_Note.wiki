@@ -28,4 +28,5 @@ if (index > -1) {
 [示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/array-remove)
 
 #### 参考资料
-[How do I remove an array item in TypeScript?](https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript)
+[How do I remove an array item in TypeScript?](https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript)    
+[Deleting array elements in JavaScript - delete vs splice](https://stackoverflow.com/questions/500606/deleting-array-elements-in-javascript-delete-vs-splice)
