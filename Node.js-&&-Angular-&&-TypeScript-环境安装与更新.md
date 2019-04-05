@@ -14,7 +14,7 @@ npm install -g typescript
 ```
 
 ## 更新
-#### Node.js
+#### 更新Node.js
 未测试以下命令行
 ```cmd
 npm install -g n 
@@ -28,17 +28,19 @@ npm update -g
 ```
 参考资料：
 [npm更新和nodejs更新](https://blog.csdn.net/cui_shuang_xi/article/details/72723282)
-#### TypeScript
+#### 更新TypeScript
+也可以使用上面的"更新已安装的npm库"
 ```cmd
 npm install -g typescript@latest
 ```
 参考资料：
 [How to update TypeScript to latest version with npm?](https://stackoverflow.com/questions/39677437/how-to-update-typescript-to-latest-version-with-npm)   
-#### Angular
-下列命令行适用于angular项目
+#### 更新Angular
+下列命令行适用于angular项目     
 ```cmd
 ng update @angular/cli @angular/core
 ```
+下面是angular官方的更新指南     
 [ng update](https://angular.io/cli/update)    
 [Angular Update Guide](https://update.angular.io/)      
 
