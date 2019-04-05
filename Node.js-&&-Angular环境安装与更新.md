@@ -4,7 +4,7 @@
 
 #### Angular
 执行命令
-```
+```cmd
 npm install -g @angular/cli
 ```
 参考资料：
@@ -13,28 +13,28 @@ npm install -g @angular/cli
 #### 更新
 #### Node.js
 未测试以下命令行
-```
+```cmd
 npm install -g n 
 n latest
 ```
 我的做法是，去官网下载后直接覆盖安装，后面发现有问题，PC直接不识别npm了   
 所以在系统的程序管理中删除Node.js并删除相关文件夹，重新安装后正常     
 #### 更新已安装的npm库
-```
+```cmd
 npm update -g
 ```
 参考资料：
 [npm更新和nodejs更新](https://blog.csdn.net/cui_shuang_xi/article/details/72723282)
 #### Angular
 下列命令行适用于angular项目
-```
+```cmd
 ng update @angular/cli @angular/core
 ```
-[ng update](https://angular.io/cli/update)
-[Angular Update Guide](https://update.angular.io/)
+[ng update](https://angular.io/cli/update)    
+[Angular Update Guide](https://update.angular.io/)      
 
 #### 查看版本
-```
+```cmd
 --node.js版本
 node -v
 --angular版本
