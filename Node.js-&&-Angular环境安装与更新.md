@@ -32,6 +32,8 @@ npm update -g
 ```cmd
 npm install -g typescript@latest
 ```
+参考资料：
+[How to update TypeScript to latest version with npm?](https://stackoverflow.com/questions/39677437/how-to-update-typescript-to-latest-version-with-npm)   
 #### Angular
 下列命令行适用于angular项目
 ```cmd
