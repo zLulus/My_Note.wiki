@@ -10,7 +10,12 @@ npm install -g @angular/cli
 参考资料：
 [angular quickstart](https://angular.io/guide/quickstart)
 
-#### 更新
+#### TypeScript
+```cmd
+npm install -g typescript
+```
+
+## 更新
 #### Node.js
 未测试以下命令行
 ```cmd
