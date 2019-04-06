@@ -32,11 +32,63 @@ if (this.myChart == null || this.myChart == undefined) {
 
 #### 多折线图生成
 ```ts
+//绘制chart
+// 指定图表的配置项和数据
+var option = {
+	//标题
+	title: {
+	text: '监测数据统计图',
+	// left: 'center'
+	},
+	//图例
+	legend: {
+		data: this.legends
+	},
+	tooltip: {
+	trigger: 'axis',
+	grid: {
+	left: '3%',
+	right: '4%',
+	bottom: '3%',
+	containLabel: true
+	},
+	toolbox: {
+	feature: {
+		saveAsImage: {}
+	}
+	},
+	xAxis: {
+	type: 'time',
+	splitLine: {
+		show: false
+	}
+	},
+	yAxis: {
+	type: 'value',
+	splitLine: {
+		show: false
+	}
+	},
+	series: []
+};
+//循环录入数据
+this.eChartDatas.forEach(dataList => {
+	option.series.push({
+	name: dataList[0].tip,
+	type: 'line',
+	showSymbol: false,
+	hoverAnimation: false,
+	data: dataList
+	});
+});
 
+// 使用刚指定的配置项和数据显示图表。
+this.myChart.clear();
+this.myChart.setOption(option);
 ```
 
 #### 示例代码
-[示例代码]()
+[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/echarts-baidu)
 
 #### 参考资料
 [Is it possible to use ECharts Baidu with Angular 2 and TypeScript](https://stackoverflow.com/questions/38158318/is-it-possible-to-use-echarts-baidu-with-angular-2-and-typescript)    
