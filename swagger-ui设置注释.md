@@ -1,5 +1,11 @@
 #### 基本使用
 [.NET Core使用swagger进行API接口文档管理](https://www.cnblogs.com/OMango/p/8460092.html)
+#### 遇到500报错
+```
+Internal Server Error /swagger/v1/swagger.json
+```
+需要给所有controller/action做定义`[NoAction]` or `[HttpXXX]`     
+参考资料:[ASP.NET Core - Swashbuckle not creating swagger.json file](https://stackoverflow.com/questions/48450262/asp-net-core-swashbuckle-not-creating-swagger-json-file)   
 
 #### 设置注释
 接口项目，右键属性，勾选生成xml文件   
