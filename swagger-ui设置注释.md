@@ -1,3 +1,7 @@
+#### 基本使用
+[.NET Core使用swagger进行API接口文档管理](https://www.cnblogs.com/OMango/p/8460092.html)
+
+#### 设置注释
 接口项目，右键属性，勾选生成xml文件   
 设置xml文件路径      
 ```C#
