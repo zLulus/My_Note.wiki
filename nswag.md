@@ -1,6 +1,7 @@
 #### 作用
 根据api自动生成abp前端服务     
-每次接口有更改的时候运行一次即可     
+每次接口有更改的时候运行一次即可      
+[NSwag github link](https://github.com/RicoSuter/NSwag)     
 
 #### 目录
 /nswag    
