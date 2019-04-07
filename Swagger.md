@@ -38,5 +38,8 @@ public class Startup
 }
 ```
 
+#### 示例代码
+[示例代码](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite.Api/Startup.cs)
+
 #### 参考资料
 [webapi文档描述-swagger](https://www.cnblogs.com/yanweidie/p/5709113.html)
