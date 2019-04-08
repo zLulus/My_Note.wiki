@@ -1,5 +1,5 @@
-转载自:[10个小技巧助您写出高性能的ASP.NET Core代码](https://www.cnblogs.com/yilezhu/p/10507984.html)
-大部分内容翻译自：[10 Tips To Improve Performance Of ASP.NET Core Application](https://www.c-sharpcorner.com/article/10-tips-to-improve-performance-of-asp-net-core-application/)
+转载自:[10个小技巧助您写出高性能的ASP.NET Core代码](https://www.cnblogs.com/yilezhu/p/10507984.html)    
+大部分内容翻译自：[10 Tips To Improve Performance Of ASP.NET Core Application](https://www.c-sharpcorner.com/article/10-tips-to-improve-performance-of-asp-net-core-application/)    
 
 ## 尽量使用ASP .NET Core的最新版本
 ASP.NET Core的第一个版本是在2016年与VisualStudio 2015一起发布的，现在我们有了ASP.NET Core3.0，每一个新版本都越来越好。最新的ASP.NET Core 3.0的主要更新如下：    
@@ -185,18 +185,18 @@ public void ConfigureServices(IServiceCollection services)
 	  
 	services.Configure(options =>
 	{  
-	options.Level = CompressionLevel.Fastest;
+	        options.Level = CompressionLevel.Fastest;
 	});  
 }  
 ```
 
 ## 附加的建议(面向Client)
 我想分享一些面向客户端的提升性能的技巧。如果您正在使用ASP.NET Core MVC创建网站，下面是一些提示：    
-捆绑和小型化     
+#### 捆绑和小型化     
 使用捆绑和小型化可以减少服务器请求次数。尝试一次加载所有客户端资源，如样式、js/css。您可以首先使用小型化缩小文件，然后将这些文件打包到一个文件中，这将加快加载速度并减少HTTP请求的数量。     
-最后加载 JavaScript     
+#### 最后加载 JavaScript     
 您应该始终尝试在页面尾部加载JavaScript文件，除非在此之前需要使用它们。如果您这样做，您的网站将显示的更快，并且用户也不需要等待并看到这些内容。     
-压缩图像     
+#### 压缩图像     
 确保使用压缩技术缩小图像的大小。     
-使用 CDN     
+#### 使用 CDN     
 如果您只有几个样式和JS文件，那么可以从您的服务器加载。对于较大的静态文件，请尝试使用CDN。CDN通常可以在多个位置上使用，并且文件是从本地服务器提供的。从本地服务器加载文件可以提高网站性能。     
