@@ -38,7 +38,7 @@ File-Save，保存该配置文件为`service.config.nswag`
 import 'rxjs/add/operator/finally';
 ```
 `service.extensions.ts`相当于添加自定义引用     
-如果不设置`service.extensions.ts`，则生成的接口最后会有一行文件路径，不知道是不是个bug...   
+如果不设置`service.extensions.ts`，则需要删除extensionCode这行     
 2.再写一个refresh.bat用于执行命令刷新接口，功能是找到node_modules下的nswag，执行         
 ```cmd
 "..\node_modules\.bin\nswag" run
