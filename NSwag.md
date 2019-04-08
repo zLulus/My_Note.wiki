@@ -29,7 +29,11 @@ File-Save，保存该配置文件为`service.config.nswag`
 
 #### 建立前端更新
 这里参考了[52abp](https://www.52abp.com/)项目的代码    
-1.创建`service.extensions.ts`，写如下代码    
+1.在`service.config.nswag`中设置了extensionCode     
+```json
+"extensionCode": "service.extensions.ts"
+```
+所以创建`service.extensions.ts`文件，写如下代码    
 ```ts
 import 'rxjs/add/operator/finally';
 ```
