@@ -1,4 +1,14 @@
-#### 作用
+#### 4种代码生成方法
+Nswag提供4种代码生成方法
+1、使用 NSwagStudio，这是一款 Windows 桌面应用，用于在 C# 和 TypeScript 中为 API 生成客户端代码。    
+2、使用 NSwag.CodeGeneration.CSharp 或 NSwag.CodeGeneration.TypeScript NuGet 包在项目中执行代码生成。   
+3、使用命令行中的 NSwag。    
+4、使用 NSwag.MSBuild NuGet 包。   
+
+这里仅讨论通过命令行为webapi生成接口，提供给前端(ts)使用     
+更多内容访问  [NSwag](https://github.com/RicoSuter/NSwag) 和  [NSwag 和 ASP.NET Core 入门](https://docs.microsoft.com/zh-cn/aspnet/core/tutorials/getting-started-with-nswag?view=aspnetcore-2.2&tabs=visual-studio)  
+
+#### 通过命令行生成客户端代码
 根据api自动生成abp前端服务     
 每次接口有更改的时候运行一次即可      
 [NSwag github link](https://github.com/RicoSuter/NSwag)     
@@ -59,3 +69,7 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 
 }
 ```
+
+#### 参考资料
+[SwaggerToTypeScriptClientGenerator Angular](https://github.com/RicoSuter/NSwag/wiki/SwaggerToTypeScriptClientGenerator-Angular)    
+[NSwag Tutorial: Generate an Angular TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)   
