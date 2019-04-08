@@ -31,6 +31,8 @@ if (this.myChart == null || this.myChart == undefined) {
 ```
 
 #### 多折线图生成
+效果如图    
+![1](https://user-images.githubusercontent.com/19277908/55693655-bb37fb80-59e2-11e9-89d9-381ca4d78730.png)     
 ```ts
 //绘制chart
 // 指定图表的配置项和数据
