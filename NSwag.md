@@ -105,7 +105,8 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 ```
 
 #### 示例代码
-[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/nswag)   
+[示例代码1-NSwag](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/nswag)   
+[示例代码2-使用ServiceProxy](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/nswag-enum-test)   
 
 #### 参考资料
 [NSwag Tutorial: Generate an Angular TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)   
