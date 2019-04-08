@@ -1,12 +1,16 @@
-#### 4种代码生成方法
-Nswag提供4种代码生成方法
-1、使用 NSwagStudio，这是一款 Windows 桌面应用，用于在 C# 和 TypeScript 中为 API 生成客户端代码。    
-2、使用 NSwag.CodeGeneration.CSharp 或 NSwag.CodeGeneration.TypeScript NuGet 包在项目中执行代码生成。   
-3、使用命令行中的 NSwag。    
-4、使用 NSwag.MSBuild NuGet 包。   
+#### Nswag的作用
+NSwag是一个Swagger / OpenAPI 2.0和3.0工具链，用于.NET，.NET Core，Web API，ASP.NET Core，TypeScript（jQuery，AngularJS，Angular 2 +，Aurelia，KnockoutJS等）和其他平台，用C＃编写。 Swagger规范使用JSON和JSON Schema来描述RESTful Web API。 NSwag项目提供了从现有ASP.NET Web API控制器生成Swagger规范的工具以及来自这些Swagger规范的客户端代码。     
+该项目将Swashbuckle（Swagger生成）和AutoRest（客户端生成）的功能集成在一个工具链中。 这样可以避免许多不兼容的问题，并且Swagger规范或JSON模式没有很好地描述的功能得到更好的支持（例如继承，枚举和引用处理）。 NSwag项目大量使用NJsonSchema for .NET进行JSON Schema处理和C#/TypeScript类/接口生成。    
 
-这里仅讨论通过NSwagStudio，将swagger.json生成ts的接口，提供给前端使用    
-并建立.bat文件，每次接口有更改的时候运行一次即可       
+#### 4种代码生成方法
+Nswag提供4种代码生成方法    
+1、使用 NSwagStudio，这是一款 Windows 桌面应用，用于在 C# 和 TypeScript 中为 API 生成客户端代码。       
+2、使用 NSwag.CodeGeneration.CSharp 或 NSwag.CodeGeneration.TypeScript NuGet 包在项目中执行代码生成。     
+3、使用命令行中的 NSwag。      
+4、使用 NSwag.MSBuild NuGet 包。     
+
+这里仅讨论通过NSwagStudio，将swagger.json生成ts的接口，提供给前端使用      
+并建立批处理文件，每次接口有更改的时候运行一次即可       
 更多内容访问  [NSwag](https://github.com/RicoSuter/NSwag) 和  [NSwag 和 ASP.NET Core 入门](https://docs.microsoft.com/zh-cn/aspnet/core/tutorials/getting-started-with-nswag?view=aspnetcore-2.2&tabs=visual-studio)  
 
 #### 下载并使用NSwagStudio
@@ -14,12 +18,13 @@ Nswag提供4种代码生成方法
 NSwagStudio是独立软件，在菜单栏找到并打开     
 如图所示，设置好swagger.json的网址，生成哪种代码以及其他相关内容    
 ![3](https://user-images.githubusercontent.com/19277908/55693657-bbd09200-59e2-11e9-9bc6-d469df6d9e9d.png)    
-Settings的最后一栏为输出目录      
+Settings的最后一栏为输出目录Output      
 运行`Generrate Outputs`预览，运行`Generrate Files`生成文件     
+File-Save，保存该配置文件为`service.config.nswag`    
 
-#### 建立自动更新
+#### 建立前端更新
 这里参考了[52abp](https://www.52abp.com/)项目的代码    
-使用service.config.nswag(NSwagStudio的一个配置文件)生成service.extensions.ts，再写一个refresh.bat用于刷新接口    
+使用service.config.nswag生成service.extensions.ts，再写一个refresh.bat用于执行命令刷新接口    
 将其放在前端代码根目录的`/nswag`中    
 则共有三个文件    
 ```
@@ -31,23 +36,24 @@ refresh.bat执行命令如下，找到node_modules下的nswag，执行
 ```cmd
 "..\node_modules\.bin\nswag" run
 ```
-所以前端需要安装nswag[install相关内容](https://www.npmjs.com/package/nswag)        
+所以前端需要安装nswag([install相关内容](https://www.npmjs.com/package/nswag))        
 ```
 npm install nswag --save-dev
 ```
-执行refresh.bat后，根据Output的路径，生成对应ts文件`service-proxies\service-proxies.ts`
+执行refresh.bat后，根据Output的路径，生成对应ts文件`service-proxies.ts`
 ![1](https://user-images.githubusercontent.com/19277908/55694160-63e75a80-59e5-11e9-8c14-ffbed38de4b4.png)      
 ![2](https://user-images.githubusercontent.com/19277908/55694294-220ae400-59e6-11e9-90f1-9393ff9c134b.png)
 之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`
 
-#### 使用
+#### 使用前端更新
 1.启动swagger服务     
-2.配置service.config.nswag     
+2.配置service.config.nswag
+可以通过NSwagStudio或者文本文档配置         
 ```json
 "swaggerGenerator": {
     "fromSwagger": {
         //这里
-        "url": "http://localhost:2103/swagger/v1/swagger.json",
+        "url": "https://localhost:44399/swagger/v1/swagger.json",
         "output": null
     }
 },
@@ -87,6 +93,9 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 
 }
 ```
+
+#### 示例代码
+[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/nswag)   
 
 #### 参考资料
 [NSwag Tutorial: Generate an Angular TypeScript client from an existing ASP.NET Web API web assembly](https://blog.rsuter.com/nswag-tutorial-generate-an-angular-2-typescript-client-from-an-existing-asp-net-web-api-web-assembly/)   
