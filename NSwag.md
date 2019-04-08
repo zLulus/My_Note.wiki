@@ -12,19 +12,33 @@ Nswag提供4种代码生成方法
 #### 下载并使用NSwagStudio
 下载[NSwagStudio](https://github.com/RSuter/NSwag/wiki/NSwagStudio)    
 NSwagStudio是独立软件，在菜单栏找到并打开     
-如图所示，设置好swagger.json的网址，生成哪种代码以及其他相关内容   
-图！！！！！！
-Settings的最后一栏为输出目录     
-运行`Generrate Outputs`预览，运行`Generrate Files`生成文件    
+如图所示，设置好swagger.json的网址，生成哪种代码以及其他相关内容    
+![3](https://user-images.githubusercontent.com/19277908/55693657-bbd09200-59e2-11e9-9bc6-d469df6d9e9d.png)    
+Settings的最后一栏为输出目录      
+运行`Generrate Outputs`预览，运行`Generrate Files`生成文件     
 
-#### 设置refresh.bat
-/nswag    
-有三个文件    
+#### 建立自动更新
+这里参考了[52abp](https://www.52abp.com/)项目的代码    
+使用service.config.nswag(NSwagStudio的一个配置文件)生成service.extensions.ts，再写一个refresh.bat用于刷新接口    
+将其放在前端代码根目录的`/nswag`中    
+则共有三个文件    
 ```
 refresh.bat
 service.config.nswag
 service.extensions.ts
 ```
+refresh.bat执行命令如下，找到node_modules下的nswag，执行    
+```cmd
+"..\node_modules\.bin\nswag" run
+```
+所以前端需要安装nswag[install相关内容](https://www.npmjs.com/package/nswag)        
+```
+npm install nswag --save-dev
+```
+执行refresh.bat后，根据Output的路径，生成对应ts文件`service-proxies\service-proxies.ts`
+![1](https://user-images.githubusercontent.com/19277908/55694160-63e75a80-59e5-11e9-8c14-ffbed38de4b4.png)      
+![2](https://user-images.githubusercontent.com/19277908/55694294-220ae400-59e6-11e9-90f1-9393ff9c134b.png)
+之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`
 
 #### 使用
 1.启动swagger服务     
@@ -82,5 +96,4 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 [.NetCore2.1 WebAPI 根据swagger.json自动生成客户端代码](https://www.cnblogs.com/hunanzp/p/9297361.html)  
 [NSwagStudio](https://github.com/RicoSuter/NSwag/wiki/NSwagStudio)     
 [Infrastructure Angular NSwag](https://docs.aspnetzero.com/documents/aspnet-core-angular/latest/Infrastructure-Angular-NSwag)   
-[install相关内容](https://www.npmjs.com/package/nswag)    
 [SwaggerToTypeScriptClientCommand](https://github.com/RicoSuter/NSwag/wiki/SwaggerToTypeScriptClientCommand)     
