@@ -4,7 +4,8 @@
 ```
 Internal Server Error /swagger/v1/swagger.json
 ```
-需要给所有controller/action做定义`[NoAction]` or `[HttpXXX]`     
+![2](https://user-images.githubusercontent.com/19277908/55693656-bbd09200-59e2-11e9-8ad6-69144411dea1.png)      
+需要给所有controller/action做定义`[NoAction]` or `[HttpXXX]`       
 遇到这种情况，可以通过 `http://your host/swagger/v1/swagger.json` 查看详细报错信息      
 参考资料:[ASP.NET Core - Swashbuckle not creating swagger.json file](https://stackoverflow.com/questions/48450262/asp-net-core-swashbuckle-not-creating-swagger-json-file)   
 
