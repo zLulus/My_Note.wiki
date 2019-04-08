@@ -1,10 +1,8 @@
 #### Nswag的作用
 NSwag是一个Swagger / OpenAPI 2.0和3.0工具链，用于.NET，.NET Core，Web API，ASP.NET Core，TypeScript（jQuery，AngularJS，Angular 2 +，Aurelia，KnockoutJS等）等诸多平台。
- NSwag项目提供了以下工具：
-```
-1.支持从现有ASP.NET Web API控制器生成Swagger规范(Swagger规范使用JSON和JSON Schema来描述RESTful Web API。)
-2.支持从Swagger规范生成api客户端消费代码
-```     
+ NSwag项目提供了以下工具：     
+1.支持从现有ASP.NET Web API控制器生成Swagger规范(Swagger规范使用JSON和JSON Schema来描述RESTful Web API。)    
+2.支持从Swagger规范生成api客户端消费代码    
 该项目将Swashbuckle（Swagger生成）和AutoRest（客户端生成）的功能集成在一个工具链中。 这样可以避免许多不兼容的问题。  
 
 #### 4种代码生成方法
