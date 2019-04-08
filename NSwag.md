@@ -25,12 +25,12 @@ Settings的最后一栏为输出目录Output
 File-Save，保存该配置文件为`service.config.nswag`    
 
 #### 建立前端更新
-这里参考了[52abp](https://www.52abp.com/)项目的代码  
-1.创建`service.extensions.ts`，写如下代码
+这里参考了[52abp](https://www.52abp.com/)项目的代码    
+1.创建`service.extensions.ts`，写如下代码    
 ```ts
 import 'rxjs/add/operator/finally';
 ```
-2.再写一个refresh.bat用于执行命令刷新接口，功能是找到node_modules下的nswag，执行        
+2.再写一个refresh.bat用于执行命令刷新接口，功能是找到node_modules下的nswag，执行         
 ```cmd
 "..\node_modules\.bin\nswag" run
 ```
@@ -45,10 +45,10 @@ refresh.bat
 service.config.nswag
 service.extensions.ts
 ```
-4.执行refresh.bat后，根据Output的路径，生成对应ts文件`service-proxies.ts`
-![1](https://user-images.githubusercontent.com/19277908/55694160-63e75a80-59e5-11e9-8c14-ffbed38de4b4.png)      
-![2](https://user-images.githubusercontent.com/19277908/55694294-220ae400-59e6-11e9-90f1-9393ff9c134b.png)
-之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`
+4.执行refresh.bat后，根据Output的路径，生成对应ts文件`service-proxies.ts`    
+![1](https://user-images.githubusercontent.com/19277908/55694160-63e75a80-59e5-11e9-8c14-ffbed38de4b4.png)       
+![2](https://user-images.githubusercontent.com/19277908/55694294-220ae400-59e6-11e9-90f1-9393ff9c134b.png)     
+之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`     
 
 #### 使用前端更新
 1.启动swagger服务     
