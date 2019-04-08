@@ -30,6 +30,7 @@ File-Save，保存该配置文件为`service.config.nswag`
 ```ts
 import 'rxjs/add/operator/finally';
 ```
+`service.extensions.ts`相当于添加自定义引用     
 2.再写一个refresh.bat用于执行命令刷新接口，功能是找到node_modules下的nswag，执行         
 ```cmd
 "..\node_modules\.bin\nswag" run
