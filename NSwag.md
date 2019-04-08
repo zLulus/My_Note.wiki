@@ -16,8 +16,10 @@ Nswag提供4种代码生成方法
 #### 下载并使用NSwagStudio
 下载[NSwagStudio](https://github.com/RSuter/NSwag/wiki/NSwagStudio)    
 NSwagStudio是独立软件，在菜单栏找到并打开     
-如图所示，设置好swagger.json的网址，生成哪种代码以及其他相关内容    
+如图所示，设置好swagger.json的网址，生成哪几种代码以及其他相关内容    
 ![3](https://user-images.githubusercontent.com/19277908/55693657-bbd09200-59e2-11e9-9bc6-d469df6d9e9d.png)    
+注意根据自己的环境，设置好以下内容     
+![1](https://user-images.githubusercontent.com/19277908/55695669-381ba300-59ec-11e9-950a-2b4e22c5b122.png)     
 Settings的最后一栏为输出目录Output      
 运行`Generrate Outputs`预览，运行`Generrate Files`生成文件     
 File-Save，保存该配置文件为`service.config.nswag`    
