@@ -59,6 +59,26 @@ service.extensions.ts
 ![2](https://user-images.githubusercontent.com/19277908/55694294-220ae400-59e6-11e9-90f1-9393ff9c134b.png)     
 之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`     
 
+#### 设置API_BASE_URL
+生成的`service-proxies.ts`文件中，有一个`API_BASE_URL`变量，即请求基地址，需要进行设置     
+在Module的providers中注入
+```ts
+import { API_BASE_URL } from '../../shared/service-proxies/service-proxies';
+
+export function getApiBaseUrl(): string {
+  return 'your api base url';
+}
+
+@NgModule({
+  providers:[
+    { provide: API_BASE_URL, useFactory: getApiBaseUrl },
+  ]
+})
+```
+参考资料:    
+[Angular 2 Provider](https://segmentfault.com/a/1190000008626130)        
+[FactoryProvider](https://angular.io/api/core/FactoryProvider)     
+
 #### 使用前端更新
 1.启动swagger服务     
 2.配置service.config.nswag
