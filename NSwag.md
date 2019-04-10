@@ -60,8 +60,7 @@ service.extensions.ts
 之后就是angular+ts的问题了，为service-proxies.ts的服务写module注入`service-proxy.module.ts`     
 
 #### 设置API_BASE_URL
-生成的`service-proxies.ts`文件中，有一个`API_BASE_URL`变量，即请求基地址，需要进行设置     
-在Module的providers中注入
+生成的`service-proxies.ts`文件中，有一个`API_BASE_URL`变量，即请求基地址，需要进行设置，在Module的providers中设置          
 ```ts
 import { API_BASE_URL } from '../../shared/service-proxies/service-proxies';
 
