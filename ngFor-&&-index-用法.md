@@ -1,4 +1,4 @@
-```html
+```ts
 *ngFor="let item of data;let i = index"
 ```
 
