@@ -127,8 +127,13 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 }
 ```
 
-#### 前端请求401的问题 
-原因是ng-alain拦截器设置，原来默认的`SimpleInterceptor`和`DefaultInterceptor`与swagger不符，可以替代为`abpHttpInterceptor`         
+#### ng-alain框架前端请求401的问题 
+报错内容
+```
+401 from simple interceptor
+```
+原因是ng-alain拦截器，原来默认的`SimpleInterceptor`与swagger不符，可以替代为`abpHttpInterceptor`   
+或者简单一点，注释掉`SimpleInterceptor`，只使用`DefaultInterceptor`      
 [2. ng-alain 入门](https://www.bilibili.com/video/av30014276)    
 [angular HTTP拦截器 HttpInterceptor](https://www.cnblogs.com/stardee/p/9906317.html)   
 [abp-ng2-module](https://github.com/aspnetboilerplate/abp-ng2-module)    
