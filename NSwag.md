@@ -127,6 +127,12 @@ export class XXXComponent extends AppComponentBase implements OnInit {
 }
 ```
 
+#### 前端请求401的问题 
+原因是ng-alain拦截器设置     
+[2. ng-alain 入门](https://www.bilibili.com/video/av30014276)    
+[angular HTTP拦截器 HttpInterceptor](https://www.cnblogs.com/stardee/p/9906317.html)   
+[abp-ng2-module](https://github.com/aspnetboilerplate/abp-ng2-module)    
+
 #### 示例代码
 [示例代码1-NSwag](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/nswag)   
 [示例代码2-使用ServiceProxy](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreNgAlain/src/app/routes/nswag-enum-test)   
