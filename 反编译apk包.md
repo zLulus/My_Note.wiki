@@ -1,3 +1,8 @@
+# ApkToolPlus
+实测，棒棒哒    
+[github源代码](https://github.com/linchaolong/ApkToolPlus)   
+[相关介绍](https://blog.csdn.net/qq_30983519/article/details/78646749)     
+
 # classyshark
 https://github.com/google/android-classyshark/releases    
 下载下来之后是一个可执行的jar文件，在终端执行java -jar classyshark.jar即可打开图形化界面。在打开的图形操作界面中拖入待目标apk，即可展示出反编译之后的结果。   
