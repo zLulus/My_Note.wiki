@@ -46,7 +46,8 @@ docker container create mongo:4.1.12
 ```
 如果不太清楚使用，可以查看官方文档，或者使用help命令查看帮助    
 ![3](https://user-images.githubusercontent.com/19277908/58684327-6ae87480-8367-11e9-9daf-09b5c390aeee.png)   
-![4](https://user-images.githubusercontent.com/19277908/58684328-6b810b00-8367-11e9-9c2c-c86cfd0e5fbf.png)    
+![4](https://user-images.githubusercontent.com/19277908/58684328-6b810b00-8367-11e9-9c2c-c86cfd0e5fbf.png)  
+当然，这一步也可以直接通过Kitematic可视化操作     
 
 ## 将镜像映射到本机
 运行Docker Desktop,登录Docker上注册的账号   
