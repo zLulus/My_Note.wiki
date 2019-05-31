@@ -69,3 +69,5 @@ docker container exec -it mongo bash
 所以我们需要查看MongoDB的官方文档，完成自己的目标   
 ![10](https://user-images.githubusercontent.com/19277908/58685003-c582d000-8369-11e9-8328-14429c0875e1.png)   
 
+## 其他
+[一些常用指令](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md)
