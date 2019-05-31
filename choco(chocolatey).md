@@ -3,6 +3,7 @@ Windows的包管理器，软件管理自动化
 [官网](https://chocolatey.org/)
 
 #### 安装
+[install](https://chocolatey.org/install)
 
 #### 使用
 以docker为例，在官网搜索"docker"，搜索结果如下
