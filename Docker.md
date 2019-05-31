@@ -6,9 +6,23 @@ Docker Hub:下载镜像
 [Docker Hub](https://hub.docker.com/)
 
 ## 安装镜像
-以MongoDB Image为例，在Docker Hub中搜索
+以MongoDB Image为例，在Docker Hub中搜索[mongo](https://hub.docker.com/_/mongo)
+![2](https://user-images.githubusercontent.com/19277908/58684323-6a4fde00-8367-11e9-9224-1d4e541e2310.png)
+一个容器需要pull,create，所以直接执行create命令也是可以的（会自动pull）
+```
+docker container create mongo:4.1.12
+```
+如果不太清楚使用，可以查看官方文档，或者使用help命令查看帮助
+![3](https://user-images.githubusercontent.com/19277908/58684327-6ae87480-8367-11e9-9daf-09b5c390aeee.png)
+![4](https://user-images.githubusercontent.com/19277908/58684328-6b810b00-8367-11e9-9c2c-c86cfd0e5fbf.png)
 
 ## 将镜像映射到本机
-这里通过Kitematic完成（可以在powershell中通过命令行完成）
-
+运行Docker Desktop,登录Docker上注册的账号
+右键菜单栏中打开Kitematic
+通过Kitematic完成映射（可以在powershell中通过命令行完成）
+![5](https://user-images.githubusercontent.com/19277908/58684451-d0d4fc00-8367-11e9-9828-eb36c94933cd.png)
+![6](https://user-images.githubusercontent.com/19277908/58684452-d0d4fc00-8367-11e9-8360-d545a074d7bb.png)
 然后就可以像在本机一样访问镜像啦
+![7](https://user-images.githubusercontent.com/19277908/58684475-e3e7cc00-8367-11e9-91d7-79cfa4808c3d.png)
+
+## 连接
