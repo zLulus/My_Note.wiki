@@ -21,6 +21,7 @@ db.createUser({user: "mongo-root",pwd: "passw0rd",roles: [ { role: "root", db: "
 使用Navicat创建一个数据库`db`  
 为指定数据库db创建用户   
 ```cmd
+use db
 db.createUser({user: "my-user",pwd: "passw0rd",roles: [ { role: "readWrite", db: "db" } ]})
 ```
 
