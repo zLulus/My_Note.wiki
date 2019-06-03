@@ -5,7 +5,7 @@
 以管理员身份打开powershell   
 先切换到mongdo bash    
 ```cmd
-# 这里`mongo`是容器名
+# `docker exec -it mongo bash`中的`mongo`是容器名
 docker exec -it mongo bash
 mongo
 ```
