@@ -72,3 +72,10 @@ docker container exec -it mongo bash
 
 ## 其他
 [一些常用指令](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md)
+
+## Docker报错处理
+#### driver failed programming external connectivity on endpoint     
+容器映射到本机的端口被占用，或者docker服务启动时定义的自定义链DOCKER由于某种原因被清掉   
+被占用就处理占用端口的程序，被清掉就重启Docker及容器   
+[docker端口映射或启动容器时报错Error response from daemon: driver failed programming external connectivity on endpoint quirky_allen](https://www.cnblogs.com/hailun1987/p/7518306.html)    
+[docker 报错：driver failed programming external connectivity on endpoint lnmp (2f647b8aba729787bf34f6a8](https://blog.csdn.net/lingchen__/article/details/77862612)
