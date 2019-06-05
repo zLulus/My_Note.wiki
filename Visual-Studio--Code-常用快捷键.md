@@ -17,7 +17,7 @@
 移动到文件结尾： Ctrl+End    
 移动到文件开头： Ctrl+Home     
 移动到定义处： F12    
-定义处缩略图：只看一眼而不跳转过去 Alt+F12     
+定义处缩略图，只看一眼而不跳转过去：Alt+F12     
 选择从光标到行尾： Shift+End     
 选择从行首到光标处： Shift+Home     
 删除光标右侧的所有字： Ctrl+Delete     
