@@ -1,3 +1,14 @@
+#### 安装
+[git下载](https://git-scm.com/downloads)    
+[tortoisegit](https://tortoisegit.org/)
+安装完成后，在开始菜单里找到“Git”->“Git Bash”，蹦出一个类似命令行窗口的东西，就说明Git安装成功    
+安装完成后，还需要最后一步设置，在命令行输入：   
+```
+$ git config --global user.name "Your Name"
+$ git config --global user.email "email@example.com"
+```
+使用小乌龟，在拉代码（私有库）的时候会要求输入    
+
 #### 回滚到某一版本
 ```
 git checkout version
