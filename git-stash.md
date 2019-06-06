@@ -12,7 +12,7 @@ git stash
 ```
 或者添加一些信息       
 ```
-git stash save your-message
+git stash save "your-message"
 ```
 #### 恢复缓存的工作目录
 将缓存堆栈中的第一个stash删除，并将对应修改应用到当前的工作目录下    
@@ -35,12 +35,12 @@ stash@{2}: WIP on master: 21d80a5 added number to log
 ```
 #### 移除stash
 ```
-git stash drop stashName
+git stash drop "stashName"
 ```
 stashName:stash@{0}    
 #### 查看指定stash的diff
 ```
-git stash show stashName
+git stash show "stashName"
 ```
 
 ## 参考资料
