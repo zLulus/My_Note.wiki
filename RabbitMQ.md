@@ -18,9 +18,9 @@ RabbitMQ和邮局之间的主要区别在于它不处理纸张，而是接受，
 请注意，生产者，消费者和代理不必驻留在同一主机上; 实际上在大多数应用中他们没有。    
 应用程序也可以是生产者和消费者。     
 
-## 安装
+## 安装Server
 使用Docker安装RabbitMQ镜像（RabbitMQ Server）   
 [rabbitmq](https://hub.docker.com/_/rabbitmq/)    
 设置账号密码
 
-## 使用C#实现
+## 使用C#实现Client
