@@ -18,9 +18,22 @@ RabbitMQ中消息传递模型的核心思想是生产者永远不会将任何消
 一方面，它接收来自生产者的消息，另一方面将它们推送到队列     
 交易所必须确切知道如何处理它收到的消息：它应该附加到特定队列吗？它应该附加到许多队列吗？或者它应该被丢弃。其规则由交换类型定义    
 
-有几种交换类型可供选择：直接，主题，标题和扇出     
-我们将专注于最后一个 - 扇出。让我们创建一个这种类型的交换，并将其称为日志：   
+有几种交换类型(exchange types)可供选择：`direct`，`topic`，`headers`和`fanout`     
+我们将专注于最后一个 - fanout。让我们创建一个这种类型的交换，并将其称为日志：   
 ```C#
 channel.ExchangeDeclare（“logs”，“fanout”）;
 ```
-扇出交换非常简单。正如您可能从名称中猜到的那样，它只是将收到的所有消息广播到它知道的所有队列中。而这正是我们记录器所需要的。     
+fanout交换非常简单。正如您可能从名称中猜到的那样，它只是将收到的所有消息广播到它知道的所有队列中。而这正是我们记录器所需要的 
+
+## Bindings
+需要告诉交换机将消息发送到我们的队列     
+交换(exchange)和队列(queue)之间的关系称为绑定(binding)    
+![1](https://user-images.githubusercontent.com/19277908/59033354-09893f80-8858-11e9-9f0f-c02356156531.png)    
+我们需要在发送时提供routingKey，但是对于fanout交换，它的值会被忽略    
+
+## 效果  
+![20190606_203118](https://user-images.githubusercontent.com/19277908/59032976-10fc1900-8857-11e9-9292-20cf77087793.gif)   
+
+## 示例代码
+[EmitLog](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseRabbitMQ/EmitLog.cs)   
+[ReceiveLogs](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibrary/UseRabbitMQ/ReceiveLogs.cs)    
