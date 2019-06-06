@@ -32,4 +32,5 @@ Jenkins在本机映射了两个端口
 #### 参考资料
 [基于 Jenkins 快速搭建持续集成环境](https://www.ibm.com/developerworks/cn/java/j-lo-jenkins/)      
 [Jenkins Docker安装及Docker build step插件部署配置](https://www.cnblogs.com/soar1688/p/6833540.html)   
-[Jenkins用户手册](https://jenkins.io/zh/doc/)
+[Jenkins用户手册](https://jenkins.io/zh/doc/)    
+[nkins自动化测试](http://www.jenkins.org.cn/1055.html)     
