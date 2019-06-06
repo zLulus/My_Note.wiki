@@ -12,7 +12,7 @@ Jenkins 还提供了非常丰富的插件支持，这使得 Jenkins 变得越来
 Jenkins在本机映射了两个端口     
 ![1](https://user-images.githubusercontent.com/19277908/59003856-20537600-8807-11e9-9136-d4618fdbc059.png)    
 其中端口为32769为工作站点，32768是一些基本信息         
-访问http://localhost:32769，登录页面要求输入秘钥，输入之前在命令行中的秘钥    
+访问http://localhost:32769 ，登录页面要求输入秘钥，输入之前在命令行中的秘钥    
 登录成功，开始配置工作     
 这里我选择左边的推荐插件    
 ![3](https://user-images.githubusercontent.com/19277908/59004538-77f2e100-8809-11e9-9adf-1574ea7d43bf.png)  
