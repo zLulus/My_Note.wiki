@@ -1,6 +1,7 @@
 ## 简介
 MongoDB是一个文档数据库，旨在简化开发和扩展    
 MongoDB提供数据库的社区版和企业版    
+MongoDB将数据记录存储为BSON文档。 BSON是JSON文档的二进制表示，但它包含的数据类型多于JSON。 有关BSON规范，请参阅bsonspec.org    
 [官网入门](https://docs.mongodb.com/guides/)
 
 ## 文件数据库
