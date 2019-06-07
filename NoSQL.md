@@ -35,6 +35,23 @@ http://localhost:9200/newooo/_search/  【POST】
   }
 }
 ```
+
+# NoSQL的优点/缺点
+优点:
+```
+- 高可扩展性
+- 分布式计算
+- 低成本
+- 架构的灵活性，半结构化数据
+- 没有复杂的关系
+```
+缺点:
+```
+- 没有标准化
+- 有限的查询功能
+- 最终一致是不直观的程序
+```
+
 # 文档型管理（文档）
 文档不等于文件         
 存储是层状结构（类似树状结构）       
@@ -63,4 +80,4 @@ Key-Value数据库
 Elasticsearch中的分词      
 相当于百度一下，检索、或者智能提示（网络热词分析+用户搜索统计分析）        
 
-参考：http://yankaycom-wordpress.stor.sinaapp.com/NoSql_Database_Note.html?q=/wp-content/NoSql_Database_Note.html#Document_Store_448677452585955
+参考：http://yankaycom-wordpress.stor.sinaapp.com/NoSql_Database_Note.html?q=/wp-content/NoSql_Database_Note.html#Document_Store_448677452585955    
