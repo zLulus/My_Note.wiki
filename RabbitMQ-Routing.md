@@ -25,8 +25,8 @@ channel.QueueBind(queue: queueName,
 在这样的设置中，使用路由密钥`orange`发布到交换机的消息将被路由到队列Q1。 路由键为`black`或`green`的消息将转到Q2。 所有其他消息将被丢弃。     
 
 ## Multiple bindings
-![2](https://user-images.githubusercontent.com/19277908/59080359-cf5f8280-88d7-11e9-8d5f-11c1928e94e2.png)
-使用相同的绑定密钥绑定多个队列是完全合法的       
+![2](https://user-images.githubusercontent.com/19277908/59080359-cf5f8280-88d7-11e9-8d5f-11c1928e94e2.png)     
+使用相同的绑定密钥绑定多个队列是完全合法的        
 在我们的示例中，我们可以在X和Q1之间添加绑定key`black`的绑定      
 在这种情况下，直接交换将表现得像`fanout`一样，并将消息广播到所有匹配的队列。 路由键为`black`的消息将传送到Q1和Q2     
 ![3](https://user-images.githubusercontent.com/19277908/59080360-cff81900-88d7-11e9-862c-834620fb140a.png)     
