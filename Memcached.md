@@ -15,8 +15,5 @@ Memcached 的分布式多线程架构使其易于扩展。您可以将数据分�
 #### 社区
 Memcached 是一个成熟的开源项目，由充满活力的社区提供支持。WordPress 和 Django 等应用程序支持使用 Memcached 来提高性能。Memcached 基于开放标准，没有任何供应商或技术限制，支持开放的数据格式，并拥有大量客户    
 
-## Redis 与 Memcached
-Redis 和 Memcached 是两种最受欢迎的内存中键值数据存储服务。Memcached 的设计颇为简洁，而 Redis 具有多种功能，能够有效应用于各种使用案例    
-
 #### 参考资料
 [Memcached](https://aws.amazon.com/cn/memcached/)
