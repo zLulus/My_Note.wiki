@@ -56,7 +56,8 @@ http://localhost:9200/newooo/_search/  【POST】
 实时数据库      
 内存数据库        
 Key-Value数据库           
-…
+…     
+没有绝对划分，参考[NoSQL 简介](https://www.w3cschool.cn/mongodb/nosql.html)   
 
 # 例子    
 Elasticsearch中的分词      
