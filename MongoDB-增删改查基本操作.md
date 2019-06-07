@@ -2,7 +2,7 @@
 
 ## Insert
 #### insertMany()
-```
+```json
 db.inventory.insertMany([
    // MongoDB adds the _id field with an ObjectId if _id is not present
    { item: "journal", qty: 25, status: "A",
@@ -18,7 +18,7 @@ db.inventory.insertMany([
 ]);
 ```
 #### insertOne() 
-```
+```json
 db.inventory.insertOne(
    { item: "book", qty: 25, status: "C",
        size: { h: 16, w: 20, uom: "cm" }, tags: [ "blank", "red" ] }
@@ -27,22 +27,22 @@ db.inventory.insertOne(
 
 ## Query
 #### find()
-```
+```json
 # 查询全部
 db.inventory.find( {} )
 # 查询status="D"的
 db.inventory.find( { status: "D" } )
 # 查询同时符合下面三种条件的(匹配嵌入式文档)
 db.inventory.find( { size: { h: 14, w: 21, uom: "cm" } } )
-# 匹配嵌入文档中的字段
-db.inventory.find( { "size.uom": "in" } )
-# 匹配数组中的元素:只有tags中有"red"即可
-db.inventory.find( { tags: "red" } )
-# 完全匹配数组："red"有且仅有"red", "blank"
-db.inventory.find( { tags: ["red", "blank"] } )
-# 拥有任一
-db.inventory.find( { tags: "red" || "plain" } )   
-```
+# 匹配嵌入文档中的
 
-## 参考资料
-[Getting Started](https://docs.mongodb.com/manual/tutorial/getting-started/)
+## Update
+在MongoDB中，更新操作以单个集合为目标。 MongoDB中的所有写入操作都是单个文档级别的原子操作    
+可以指定标识要更新的文档的条件或过滤器。 这些过滤器使用与读取操作相同的语法      
+![2](https://user-images.githubusercontent.com/19277908/59083630-a810b180-88e7-11e9-9889-fe79bf6cdd19.png)   
+
+## Delete
+
+
+#### 参考资料
+[crud](https://docs.mongodb.com/manual/crud/)
