@@ -4,7 +4,7 @@ MongoDB提供数据库的社区版和企业版
 MongoDB将数据记录存储为BSON文档。 BSON是JSON文档的二进制表示，但它包含的数据类型多于JSON。 有关BSON规范，请参阅bsonspec.org    
 [官网入门](https://docs.mongodb.com/guides/)
 
-## 文件数据库
+## 文档数据库
 MongoDB中的记录是一个文档，它是由字段和值对组成的数据结构。 MongoDB文档类似于JSON对象。 字段的值可以包括其他文档，数组和文档数组     
 ![1](https://user-images.githubusercontent.com/19277908/59081853-d9857f00-88df-11e9-88c0-f51c9686cf9e.png)    
 使用文档的好处是：
@@ -13,6 +13,28 @@ MongoDB中的记录是一个文档，它是由字段和值对组成的数据结�
 嵌入式文档和数组减少了对昂贵连接的需求。
 动态模式支持流畅的多态性。
 ```
+
+## 文件结构
+MongoDB文档由字段和值对组成，具有以下结构： 
+```json
+{
+   field1: value1,
+   field2: value2,
+   field3: value3,
+   ...
+   fieldN: valueN
+}
+```
+#### 字段名称
+字段名称是字符串    
+文档对字段名称有以下限制：
+字段名称`_id`保留用作主键; 它的值在集合中必须是唯一的，是不可变的，并且可以是除数组之外的任何类型    
+字段名称不能包含空字符    
+顶级字段名称不能以美元符号（$）字符开头    
+从MongoDB 3.6开始，服务器允许存储包含点（即.）和美元符号（即$）的字段名称    
+字段值限制：对于索引集合，索引字段的值具有最大索引键长度限制，[更多详情](https://docs.mongodb.com/manual/reference/limits/#Index-Key-Limit)    
+#### 点符号
+MongoDB使用点表示法来访问数组的元素并访问嵌入文档的字段    
 
 ## 主要特点
 #### 高性能
@@ -43,3 +65,4 @@ MMAPv1存储引擎（在MongoDB 4.0中不推荐使用）
 
 #### 原文
 [Introduction to MongoDB](https://docs.mongodb.com/manual/introduction/)
+[Documents](https://docs.mongodb.com/manual/core/document/)
