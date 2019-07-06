@@ -61,3 +61,6 @@ using (var dbContext = new YourDbContext())
 }
 ```
 其他不再赘述
+
+#### 参考资料
+[Entity Framework 5.0 Code First全面学习](https://blog.csdn.net/gentle_wolf/article/details/14004345)
