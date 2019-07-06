@@ -4,7 +4,7 @@
 新建一个类库，名称为XXX.Database    
 管理nuget包，引入库EntityFramework 6.2.0    
 创建表    
-```
+```C#
 public class Student
 {
 	[Key]
@@ -29,14 +29,15 @@ public class YourDbContext: DbContext
 这里启动项为一个控制台程序，同样添加EntityFramework 6.2.0   
 在App.config文件中添加连接字符串，注意，名称为"YourDatabase"   
 这里是Sql Server数据库的连接字符串   
-```
+```xml
 <configuration>
   <connectionStrings>
     <add name="YourDatabase" providerName="System.Data.SqlClient" connectionString="Data Source=YourIp;Initial Catalog=XXXDb;User Id=userId;Password=password;"/>
   </connectionStrings>
 </configuration>
 ```
-至此，两个项目均可识别EntityFramework，添加了数据库上下文、数据库表、连接字符串，可以开始迁库   
+其中providerName的名称，和App.config中的provider对应     
+至此，两个项目均可识别EntityFramework，添加了数据库上下文、数据库表、连接字符串，可以开始迁库    
 
 #### 迁库
 打开包管理控制台(Package Manager Console)，设置默认程序(Default project)为XXX.Database    
