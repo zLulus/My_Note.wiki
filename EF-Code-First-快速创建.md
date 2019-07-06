@@ -36,7 +36,7 @@ public class YourDbContext: DbContext
   </connectionStrings>
 </configuration>
 ```
-其中providerName的名称，和App.config中的provider对应     
+其中providerName的名称，和App.config中的provider对应，后者是引入EntityFramework的时候自动添加的        
 至此，两个项目均可识别EntityFramework，添加了数据库上下文、数据库表、连接字符串，可以开始迁库    
 
 #### 迁库
