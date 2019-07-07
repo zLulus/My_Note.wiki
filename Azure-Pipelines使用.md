@@ -14,6 +14,6 @@ Azure Pipelines多用户协助及授权问题
 提交代码后再次自动化集成  
 ![5](https://user-images.githubusercontent.com/19277908/60769053-f8cc2380-a0ba-11e9-862f-6242f0beaf1d.png)    
 
-可以多次编辑yml文件，并且有模板    
+可以多次编辑[yml](https://docs.microsoft.com/en-us/azure/devops/pipelines/yaml-schema?view=azure-devops&tabs=schema)文件，并且有模板    
 ![6](https://user-images.githubusercontent.com/19277908/60769109-798b1f80-a0bb-11e9-9737-fd32990d409e.png)    
 
