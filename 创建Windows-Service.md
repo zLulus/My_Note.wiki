@@ -186,7 +186,9 @@ private void ServiceStop(string serviceName)
 ```xml
 <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
 ```
-重新生成MyWindowsService.Client，在\bin\Debug文件夹下打开MyWindowsService.Client.exe     
+以管理员身份启动程序的相关资料：     
+[How do I force my .NET application to run as administrator?](https://stackoverflow.com/questions/2818179/how-do-i-force-my-net-application-to-run-as-administrator)         
+之后重新生成MyWindowsService.Client，在\bin\Debug文件夹下打开MyWindowsService.Client.exe     
 使用MyWindowsService.Client.exe安装并启动MyWindowsService.exe     
 ![11](https://user-images.githubusercontent.com/19277908/60756951-9d832e00-9ff3-11e9-9430-7639f19ed826.png)    
 可以右键服务点击`属性`进行管理     
