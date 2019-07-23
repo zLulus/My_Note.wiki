@@ -40,7 +40,7 @@ public class YourDbContext: DbContext
 至此，两个项目均可识别EntityFramework，添加了数据库上下文、数据库表、连接字符串，可以开始迁库    
 
 #### 迁库
-打开包管理控制台(Package Manager Console)，设置默认程序(Default project)为XXX.Database    
+打开包管理控制台(Package Manager Console)，设置默认程序(Default project)为XXX.Database，启动项为上述的控制台程序        
 首先，允许迁库    
 ```
 Enable-Migrations
