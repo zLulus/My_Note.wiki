@@ -44,15 +44,18 @@ client.BeginConnect(ipe,async asyncResult =>
 ## 报错
 1.在其上下文中，该请求的地址无效     
 遇到这个问题是在正式服务器上，在测试服务器上运行良好，所以考虑是机器或者网络配置的问题，包括出入站规则、防火墙、端口映射、端口转向等   
-填写具体IP报这个错，所以改为IPAddress.Any的写法则正常     
+不是太懂运维的内容，所以对代码进行了修改       
+把具体的IP改为了IPAddress.Any的写法则运行正常     
 ```C#
+//报错
 IPEndPoint ipe = new IPEndPoint(IPAddress.Parse(ipaddress), port);
 ```
 ```C#
+//正确
 IPEndPoint ipe = new IPEndPoint(IPAddress.Any, port);
 ```
 #### 参考资料
-[在其上下文中,该请求的地址无效](http://blog.sina.com.cn/s/blog_5f2833390100m8id.html)
+[在其上下文中,该请求的地址无效](http://blog.sina.com.cn/s/blog_5f2833390100m8id.html)     
 
 #### 示例代码
-[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibraryForDotNetCore/UseTcpSocket)
+[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibraryForDotNetCore/UseTcpSocket)     
