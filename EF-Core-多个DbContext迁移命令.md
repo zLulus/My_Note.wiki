@@ -14,6 +14,12 @@ EntityFrameworkCore\Add-migration migration_name -Context TestDbContext1 -Output
 ```
 EntityFrameworkCore\update-database -Context TestDbContext1
 ```
+#### 其他
+存在多个DbContext的时候的报错内容    
+```
+More than one DbContext was found. Specify which one to use. Use the '-Context' parameter for PowerShell commands and the '--context' parameter for dotnet commands.
+```
+
 #### 参考资料
 https://www.tutorialspoint.com/entity_framework/entity_framework_multiple_dbcontext.htm   
 https://www.codeproject.com/tips/801628/code-first-migration-in-multiple-dbcontext  
