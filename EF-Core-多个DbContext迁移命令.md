@@ -9,7 +9,11 @@ EntityFrameworkCore\Enable-migrations –ContextTypeName:Namespace.TestDbContext
 ```
 EntityFrameworkCore\Add-migration migration_name -Context TestDbContext1 -OutputDir MigrationDirectory1
 ```
+必须指明-Context参数，参数为DbContext类名     
 3.update-database    
+```
+EntityFrameworkCore\update-database -Context TestDbContext1
+```
 #### 参考资料
 https://www.tutorialspoint.com/entity_framework/entity_framework_multiple_dbcontext.htm   
 https://www.codeproject.com/tips/801628/code-first-migration-in-multiple-dbcontext  
