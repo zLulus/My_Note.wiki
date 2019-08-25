@@ -15,7 +15,7 @@ EntityFrameworkCore\Add-migration migration_name -Context TestDbContext1 -Output
 EntityFrameworkCore\update-database -Context TestDbContext1
 ```
 #### 其他
-存在多个DbContext的时候的报错内容    
+存在多个DbContext的时候不指名Context的报错内容    
 ```
 More than one DbContext was found. Specify which one to use. Use the '-Context' parameter for PowerShell commands and the '--context' parameter for dotnet commands.
 ```
