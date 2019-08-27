@@ -6,7 +6,8 @@
 ```C#
 Debug.Log("玩家撞到了树");
 ```
-在Console窗口中查看    
+在Console窗口中查看     
+Console窗口在Windows->General->Console中打开    
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
