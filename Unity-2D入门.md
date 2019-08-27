@@ -16,7 +16,17 @@ Console窗口在Windows->General->Console中打开
 
 ## Layer
 不同的物体放入不同的层级，eg.人物、建筑物、npc等   
-在检测碰撞等方面要用        
+在检测碰撞等方面要用      
+
+## 打包游戏
+菜单栏File->Build Setting，设置好打包设置     
+修改Scene     
+选择平台等   
+![13](https://user-images.githubusercontent.com/19277908/63765348-55c4a880-c8b8-11e9-9c58-c85742c82637.png)    
+在Player Setting里面设置更多内容     
+![14](https://user-images.githubusercontent.com/19277908/63765303-42b1d880-c8b8-11e9-9309-bea4086b4528.png)      
+点击Build，选择文件夹，生成游戏     
+![15](https://user-images.githubusercontent.com/19277908/63765461-92909f80-c8b8-11e9-85f5-5a03b2282fc9.png)      
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
@@ -55,6 +65,9 @@ public class XXX : MonoBehaviour
 #### tip
 1.注意调整Tilemap的层级，调低(eg.-10)，否则会遮挡其他建筑物         
 2.同样的物体，直接复制粘贴，修改某项属性后,点击`Apply`则全部复制体都应用   
+#### 参考资料
+[绘制场景](https://www.bilibili.com/watchlater/#/av53844852/p4)    
+[丰富场景](https://www.bilibili.com/watchlater/#/av53844852/p5)    
 
 ## 对话框
 #### npc
@@ -68,6 +81,8 @@ Image新建Text，输入文字，设置样式
 #### 按键触发对话框
 玩家（发起触发者）按键设置脚本，确定在哪里发起触发     
 目标物体（被触发者）设置脚本，写具体的触发逻辑（显示时间、显示文字等），是被调用方法   
+#### 参考资料
+[npc对话框](https://www.bilibili.com/watchlater/#/av53844852/p19)    
     
 ## 音效播放
 #### 背景音乐
@@ -86,7 +101,9 @@ public class PlayerController : MonoBehaviour
 ![8](https://user-images.githubusercontent.com/19277908/63750470-12a90c00-c89d-11e9-9ede-771944fa90e7.png)     
 后台获得前端绑定的音效，并在采集物品/受到伤害/升级等方法中调用播放音效的统一方法        
 ![9](https://user-images.githubusercontent.com/19277908/63750579-3d936000-c89d-11e9-98d9-4517a64d468e.png)    
-![10](https://user-images.githubusercontent.com/19277908/63750580-3d936000-c89d-11e9-9ac9-457881b026c6.png)     
+![10](https://user-images.githubusercontent.com/19277908/63750580-3d936000-c89d-11e9-9ac9-457881b026c6.png)    
+#### 参考资料
+[音效播放](https://www.bilibili.com/watchlater/#/av53844852/p18) 
 
 ## 血条
 底层图片+满血条   
@@ -96,3 +113,5 @@ public class PlayerController : MonoBehaviour
 #### 基础脚本挂载
 Hierachy右键新建`Create Empty`，然后挂载      
 ![3](https://user-images.githubusercontent.com/19277908/63748279-96142e80-c898-11e9-9b1c-fda090b67200.png)    
+#### 参考资料
+[血条显示](https://www.bilibili.com/watchlater/#/av53844852/p17)
