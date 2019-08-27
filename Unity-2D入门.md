@@ -32,8 +32,11 @@ public class XXX : MonoBehaviour
 中央上方箭头运行测试     
 
 ## 场景
-菜单栏-Windows-Tile Palette(调色板)   
-然后铺地板   
+右边Hierachy中右键`2D Object`，选择新建Tilemap，生成网格+Tilemap       
+菜单栏-Windows-Tile Palette(调色板)    
+然后铺地板    
+#### tip
+注意调整Tilemap的层级，调低(eg.-10)，否则会遮挡其他建筑物         
 
 ## 对话框
 
