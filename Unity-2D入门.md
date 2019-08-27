@@ -52,3 +52,12 @@ public class XXX : MonoBehaviour
 ## 对话框
 
 ## 音效播放
+
+## 血条
+底层图片+满血条   
+满血条图片根据一定比例水平填充，则没有填充的部分显示底层图片（空血条）      
+![2](https://user-images.githubusercontent.com/19277908/63747484-ceb30880-c896-11e9-9e06-89b2174cedb6.png)    
+后端修改fillAmount属性，并将脚本挂载给前端Image(类似WPF/winform)     
+#### 基础脚本挂载
+Hierachy右键新建`Create Empty`，然后挂载      
+![3](https://user-images.githubusercontent.com/19277908/63748279-96142e80-c898-11e9-9b1c-fda090b67200.png)    
