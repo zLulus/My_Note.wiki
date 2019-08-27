@@ -26,7 +26,11 @@ Console窗口在Windows->General->Console中打开
 在Player Setting里面设置更多内容     
 ![14](https://user-images.githubusercontent.com/19277908/63765303-42b1d880-c8b8-11e9-9309-bea4086b4528.png)      
 点击Build，选择文件夹，生成游戏     
-![15](https://user-images.githubusercontent.com/19277908/63765461-92909f80-c8b8-11e9-85f5-5a03b2282fc9.png)      
+![15](https://user-images.githubusercontent.com/19277908/63765461-92909f80-c8b8-11e9-85f5-5a03b2282fc9.png)     
+
+## 包管理
+Windows->Package Manager，进行包管理         
+![16](https://user-images.githubusercontent.com/19277908/63766309-6e35c280-c8ba-11e9-9d94-5b4e00e90d43.png)     
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
