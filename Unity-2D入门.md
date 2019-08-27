@@ -52,6 +52,23 @@ public class XXX : MonoBehaviour
 ## 对话框
 
 ## 音效播放
+#### 背景音乐
+Hierachy右键新建`Create Empty`，挂载`Audio Source`，并设置Source   
+![5](https://user-images.githubusercontent.com/19277908/63749226-87c71200-c89a-11e9-9afa-1675eafd48fb.png)   
+![6](https://user-images.githubusercontent.com/19277908/63749227-87c71200-c89a-11e9-886d-ade3852ed54d.png)   
+#### 音效
+在人物（播放音效触发的物体）上绑定脚本文件
+在脚本文件中定义音效对象，设置好音效源     
+```C#
+public class PlayerController : MonoBehaviour
+{
+    public AudioClip testAudioClip;
+}
+```      
+![8](https://user-images.githubusercontent.com/19277908/63750470-12a90c00-c89d-11e9-9ede-771944fa90e7.png)     
+后台获得前端绑定的音效，并在采集物品/受到伤害/升级等方法中调用播放音效的统一方法        
+![9](https://user-images.githubusercontent.com/19277908/63750579-3d936000-c89d-11e9-98d9-4517a64d468e.png)    
+![10](https://user-images.githubusercontent.com/19277908/63750580-3d936000-c89d-11e9-9ac9-457881b026c6.png)     
 
 ## 血条
 底层图片+满血条   
