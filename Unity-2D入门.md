@@ -1,0 +1,40 @@
+## 资源导入
+菜单栏-Windows-Asset Store
+
+## 人物脚本
+新建Scripts文件夹，新建Script   
+写代码    
+```C#
+public class XXX : MonoBehaviour
+{
+    float speed = 5f;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        var moveX= Input.GetAxisRaw("Horizontal");  //水平方向移动: A=-1,D=1
+        var moveY = Input.GetAxisRaw("Vertical");  //垂直方向移动: S=-1,W=1
+
+        var position = transform.position;
+        //Time.deltaTime:1帧的时间
+        position.x = moveX * speed * Time.deltaTime;
+        position.y = moveY * speed * Time.deltaTime;
+        transform.position = position;
+    }
+}
+```
+在人物右边的Inspector中Add Component，加入Script     
+中央上方箭头运行测试     
+
+## 场景
+菜单栏-Windows-Tile Palette(调色板)   
+然后铺地板   
+
+## 对话框
+
+## 音效播放
