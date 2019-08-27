@@ -14,6 +14,10 @@ Debug.Log("玩家撞到了树");
 在Console窗口中查看     
 Console窗口在Windows->General->Console中打开    
 
+## Layer
+不同的物体放入不同的层级，eg.人物、建筑物、npc等   
+在检测碰撞等方面要用        
+
 ## 人物脚本
 新建Scripts文件夹，新建Script   
 写代码    
@@ -53,7 +57,18 @@ public class XXX : MonoBehaviour
 2.同样的物体，直接复制粘贴，修改某项属性后,点击`Apply`则全部复制体都应用   
 
 ## 对话框
-
+#### npc
+实际上是一组图片的动画叠加，将图片组拖动到Hierachy新建动画，并调整speed      
+![11](https://user-images.githubusercontent.com/19277908/63763214-cb7a4580-c8b3-11e9-85d6-f1946bc3c930.png)     
+#### 对话框前端组成
+在目标物体（显示对话框的物体）下新建Canvas（画布，如果需要，调高Sort Order）   
+Canvas下新建Image，确定对话框样式    
+Image新建Text，输入文字，设置样式     
+![12](https://user-images.githubusercontent.com/19277908/63764461-6411c500-c8b6-11e9-8dc0-730695ac9738.png)   
+#### 按键触发对话框
+玩家（发起触发者）按键设置脚本，确定在哪里发起触发     
+目标物体（被触发者）设置脚本，写具体的触发逻辑（显示时间、显示文字等），是被调用方法   
+    
 ## 音效播放
 #### 背景音乐
 Hierachy右键新建`Create Empty`，挂载`Audio Source`，并设置Source   
