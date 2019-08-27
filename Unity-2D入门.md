@@ -1,6 +1,13 @@
 ## 资源导入
 菜单栏-Windows-Asset Store
 
+## Debug
+打日志   
+```C#
+Debug.Log("玩家撞到了树");
+```
+在Console窗口中查看    
+
 ## 人物脚本
 新建Scripts文件夹，新建Script   
 写代码    
@@ -36,7 +43,8 @@ public class XXX : MonoBehaviour
 菜单栏-Windows-Tile Palette(调色板)    
 然后铺地板    
 #### tip
-注意调整Tilemap的层级，调低(eg.-10)，否则会遮挡其他建筑物         
+1.注意调整Tilemap的层级，调低(eg.-10)，否则会遮挡其他建筑物         
+2.同样的物体，直接复制粘贴，修改某项属性后,点击`Apply`则全部复制体都应用   
 
 ## 对话框
 
