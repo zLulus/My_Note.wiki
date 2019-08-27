@@ -7,7 +7,11 @@
 [Unity Store](https://store.unity.com/)     
 也可以在Unity IDE中使用
 #### 导入资源
-
+![1](https://user-images.githubusercontent.com/19277908/63738743-46266f00-c87a-11e9-8f26-fbbf6b8da527.png)    
+## 常见问题
+1.C#脚本需要打开VS写，如果在Unity中打开C#脚本没有打开sln，即只是单独打开文件（高版本VS支持问题）   
+可以在Unity项目根目录找到sln，手动打开   
+![2](https://user-images.githubusercontent.com/19277908/63738744-46266f00-c87a-11e9-872d-083f6f4c04c8.png)      
 
 ## Unity 2D教程
-[nity2D官方入门教程 Ruby' Adventure 完整版~](https://www.bilibili.com/video/av53844852)     
+[Unity2D官方入门教程 Ruby' Adventure 完整版~](https://www.bilibili.com/video/av53844852)     
