@@ -63,6 +63,7 @@ public class XXX : MonoBehaviour
 中央上方箭头运行测试     
 
 ## 场景
+##### 解法1:Tilemap
 右边Hierachy中右键`2D Object`，选择新建Tilemap，生成网格+Tilemap       
 菜单栏-Windows-Tile Palette(调色板)    
 然后铺地板    
@@ -72,6 +73,10 @@ public class XXX : MonoBehaviour
 #### 参考资料
 [绘制场景](https://www.bilibili.com/watchlater/#/av53844852/p4)    
 [丰富场景](https://www.bilibili.com/watchlater/#/av53844852/p5)    
+#### 解法2:Sprite
+右边Hierachy中右键`2D Object`，选择新建Sprite
+设置属性Source(Sprite),并设置Sort Layer（层级）   
+可以放多张图，也可以放一张图      
 
 ## 对话框
 #### npc
@@ -119,3 +124,13 @@ Hierachy右键新建`Create Empty`，然后挂载
 ![3](https://user-images.githubusercontent.com/19277908/63748279-96142e80-c898-11e9-9b1c-fda090b67200.png)    
 #### 参考资料
 [血条显示](https://www.bilibili.com/watchlater/#/av53844852/p17)
+
+## 跑酷类游戏
+[unity小项目——天天酷跑基本制作](https://www.bilibili.com/video/av64034749/p1)  
+这里指背景固定，人物从左到右跑酷的2D游戏
+#### 无限地图制作
+原理是人物位置不动，两张撑满游戏画面的图片从右到左移动，当第一张图片完全消失在屏幕中，清除第一张图片，在第二张图片的右边创建新的图片   
+![20190828_111416](https://user-images.githubusercontent.com/19277908/63823089-222e6080-c942-11e9-891d-e72bc7ebd776.gif)     
+预设几种图片，随机选择    
+#### 人物
+实际上是一个动画，多张图轮播    
