@@ -30,7 +30,20 @@ Console窗口在Windows->General->Console中打开
 
 ## 包管理
 Windows->Package Manager，进行包管理         
-![16](https://user-images.githubusercontent.com/19277908/63766309-6e35c280-c8ba-11e9-9d94-5b4e00e90d43.png)     
+![16](https://user-images.githubusercontent.com/19277908/63766309-6e35c280-c8ba-11e9-9d94-5b4e00e90d43.png)    
+
+## Layer
+1.Layer：32层，逻辑层
+2.Sorting Layer:渲染图层顺序
+Order in Layer:每个图层下的渲染顺序
+
+## 锚点
+目标与锚点保持相对静止，eg.靠左上角，靠右下角等     
+![16](https://user-images.githubusercontent.com/19277908/63922396-233fba80-ca34-11e9-84e0-84440564dafb.png)    
+
+## 按钮
+Image+Button组件       
+![17](https://user-images.githubusercontent.com/19277908/63922761-d4deeb80-ca34-11e9-9230-4a4b22801583.png)     
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
