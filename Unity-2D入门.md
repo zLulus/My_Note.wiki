@@ -5,6 +5,7 @@
 
 ## 本质
 C#脚本中的对象(可访问级别)和Unity Inspector中是相互对应的，后端定义对象，前端绑定相关资源，后端操作     
+类似winform和WPF，和WPF更类似     
 
 ## Debug
 打日志   
