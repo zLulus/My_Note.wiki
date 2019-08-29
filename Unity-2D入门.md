@@ -43,10 +43,19 @@ Order in Layer:每个图层下的渲染顺序
 ![16](https://user-images.githubusercontent.com/19277908/63922396-233fba80-ca34-11e9-84e0-84440564dafb.png)    
 
 ## 按钮
-Image+Button组件       
+Image+Button组件(也可以直接新建Button)       
 ![17](https://user-images.githubusercontent.com/19277908/63922761-d4deeb80-ca34-11e9-9230-4a4b22801583.png)     
 #### 按钮打开某界面（非跳转场景）
 界面Image的显示与隐藏    
+#### 按钮上的文字
+在按钮的子组件中添加Text    
+
+## 小技巧
+#### 看层级
+点击2D按钮切换     
+![18](https://user-images.githubusercontent.com/19277908/63929182-86cfe500-ca40-11e9-99ca-5ad244167cb2.png)    
+#### 旋转
+在Scene中选中物品，按E并用鼠标左键旋转    
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
@@ -93,6 +102,13 @@ public class XXX : MonoBehaviour
 右边Hierachy中右键`2D Object`，选择新建Sprite
 设置属性Source(Sprite),并设置Sort Layer（层级）   
 可以放多张图，也可以放一张图      
+#### 解法3：Image
+Canvas+Image，铺满整个Scene（按住Alt设置锚点为撑满父容器）       
+
+## 不同的场景管理
+在Project里面保存，拖拽到Hierachy中打开    
+#### 不同场景之间的切换
+[How to change scenes in 2D](https://www.reddit.com/r/Unity2D/comments/2isbp9/how_to_change_scenes_in_2d/)    
 
 ## 对话框
 #### npc
