@@ -44,6 +44,8 @@ Order in Layer:每个图层下的渲染顺序
 ## 按钮
 Image+Button组件       
 ![17](https://user-images.githubusercontent.com/19277908/63922761-d4deeb80-ca34-11e9-9230-4a4b22801583.png)     
+#### 按钮打开某界面（非跳转场景）
+界面Image的显示与隐藏    
 
 ## 人物脚本
 新建Scripts文件夹，新建Script   
@@ -147,3 +149,5 @@ Hierachy右键新建`Create Empty`，然后挂载
 预设几种图片，随机选择    
 #### 人物
 实际上是一个动画，多张图轮播    
+
+## Unity 3D可以通过设置改为Unity 2D项目
