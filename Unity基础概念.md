@@ -40,3 +40,40 @@ GameObject没有Mesh Filter或Mesh Render，无法显示在屏幕上
 ## 相互关系
 ![2](https://user-images.githubusercontent.com/19277908/64007738-3b7f0a80-cb04-11e9-9ff9-57739fb4c7f5.png)    
 
+## 材质
+[链接](https://www.bilibili.com/video/av28779788/?p=10)
+
+## 摄像机
+[链接](https://www.bilibili.com/video/av28779788/?p=12)
+
+## 渲染管线
+[链接](https://www.bilibili.com/video/av28779788/?p=15)
+图形数据在GPU（显卡）上经过运算处理，最后输出到屏幕的过程    
+![3](https://user-images.githubusercontent.com/19277908/64008304-6453cf80-cb05-11e9-815f-a3b62d6f1209.png)   
+#### 顶点处理
+接收模型顶点数据
+坐标系转换
+#### 图元装配
+组装面：连接相邻的顶点，绘制为三角形
+#### 光栅化
+计算三角面上的像素，并为后面着色阶段提供合理的差值参数
+#### 像素处理
+为每个像素区域进行着色
+写入到缓存中    
+#### 缓存 
+![4](https://user-images.githubusercontent.com/19277908/64008681-1b504b00-cb06-11e9-936b-eba1f92000d7.png)     
+深度缓存    
+![5](https://user-images.githubusercontent.com/19277908/64008958-8b5ed100-cb06-11e9-86b5-2e6fbc95375d.png)     
+
+## Occlusion Culling遮挡剔除/InstantOC即时遮挡剔除
+[链接](https://www.bilibili.com/video/av28779788/?p=16)
+
+## 光照系统
+[链接](https://www.bilibili.com/video/av28779788/?p=18)
+
+## Levels Of Details(LOD)
+多细节层次     
+LOD技术根据物体模型的节点在显示环境中所处的位置和重要度，决定物体渲染的资源分配，降低非重要物体的面数和细节，从而获得高效率的渲染运算   
+即近距离的物体高渲染，距离远的物体低渲染    
+
+
