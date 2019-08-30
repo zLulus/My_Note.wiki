@@ -28,6 +28,9 @@ Unity资源包文件，包含多种资源
 [官方文档](https://docs.unity3d.com/Manual/Unity2D.html)   
 [中文Unity3D](https://www.w3cschool.cn/unity3d/)     
 
+## 学习视频
+[史上最全Unity3D教程](https://www.bilibili.com/video/av28779788)
+
 ## 其他资源
 [素材](http://www.aigei.com/)    
 [字体](http://www.fonts.net.cn/)      
