@@ -24,22 +24,33 @@ Position：包含X、Y、Z三个轴向，单位为米
 操作游戏界面，做场景布局     
 ![4](https://user-images.githubusercontent.com/19277908/64000918-3915b400-caf6-11e9-843e-c0a3f58a4b5f.png)     
 从左到右依次是拖动场景、拖动物体、旋转物体、缩放物体    
+#### 视图
+![6](https://user-images.githubusercontent.com/19277908/64003511-e9d28200-cafb-11e9-89c4-db3c340dca13.png)     
+视图有两种模式，点击中间的正方形切换模式     
+ISO：平面、正交观察模式     
+![9](https://user-images.githubusercontent.com/19277908/64003801-8bf26a00-cafc-11e9-8c9c-6f3f7080d1af.png)      
+Persp：透视观察模式，有近大远小（3D视角）     
+![8](https://user-images.githubusercontent.com/19277908/64003756-767d4000-cafc-11e9-964c-255768dbdc07.png)     
 #### 常用操作
 1.物体显示居中：选择拖动物体按钮，选中物体，按F键    
 或者直接在Hirerarchy面板双击物体     
 2.围绕旋转：选择拖动物体按钮，选中物体，按住Alt键，鼠标左键旋转    
 3.放大缩小：选择拖动物体按钮，选中物体，按住Alt键，鼠标右键放大缩小     
 4.世界漫游：同时按住鼠标右键+QWEASD      
-5.切换选择的物体定点     
+5.切换选择的物体轴心点（1）     
 默认定点是立体的中心，选中物体后，按V，晃动鼠标左键可以选择新定点      
 ![4](https://user-images.githubusercontent.com/19277908/64002363-5ef08800-caf9-11e9-8736-c0dc3687b5f9.png)   
 ![5](https://user-images.githubusercontent.com/19277908/64002412-7cbded00-caf9-11e9-983a-ac1c4d99df46.png)    
 ![6](https://user-images.githubusercontent.com/19277908/64002413-7d568380-caf9-11e9-975c-375217ae3758.png)    
 定点吸附：在此基础上，拉拽该物体与另一物体的某顶点重合       
 ![7](https://user-images.githubusercontent.com/19277908/64002414-7d568380-caf9-11e9-853d-ad97a862bfd3.png)    
+6.切换选择物体的轴心点&&轴向       
+[链接](https://www.bilibili.com/video/av28779788/?p=7)       
+Pivot/Center，切换轴心点，默认Center，不同的模式，物体的旋转和缩放会受到影响（只在Scene中有效）      
+Global/Local，切换轴向     
 
 ## Game
 预览游戏    
-#### 运行
 ![3](https://user-images.githubusercontent.com/19277908/64000683-c1e02000-caf5-11e9-81bf-fb7d95c4d917.png)    
-
+从左到右三个按钮分别是预览游戏、暂停游戏、逐帧播放     
+Unity渲染时间大概为0.02s     
