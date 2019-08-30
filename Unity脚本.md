@@ -42,9 +42,33 @@ public class #SCRIPTNAME# : MonoBehaviour
 }
 ```
 
+## 脚本与Unity编辑器
+1.脚本里面的public变量会显示在编辑器里面      
+![1](https://user-images.githubusercontent.com/19277908/64014981-08904300-cb13-11e9-9caf-b7bcf035a2ed.png)    
+![2](https://user-images.githubusercontent.com/19277908/64014982-08904300-cb13-11e9-9c28-ffdc38604431.png)    
+tips：在类文件中设置Test=100;在Unity编辑器中设置Test=200,最终得到Test=200     
+因为Test是对象的字段，在Unity编辑器中操作的是对象        
+2.脚本中的private变量，可以通过[SerializeField]可以被Unity编辑器访问     
+即该变量希望被Unity编辑器访问，不希望被其他类访问          
+![6](https://user-images.githubusercontent.com/19277908/64015455-201bfb80-cb14-11e9-9b00-07109a717003.png)    
+![7](https://user-images.githubusercontent.com/19277908/64015458-201bfb80-cb14-11e9-8bcc-1781367ebeed.png)    
+3.希望脚本中的public变量不被编辑器访问      
+使用[HideInInspector]特性     
+4.希望给变量加范围
+```C#
+[Range(0,120)]
+public int Test4;
+```
+5.编辑器不区分首字母大小写，在编辑器中不显示属性            
+不建议使用私有字段和属性结合的方式写，直接写字段           
+6.不能在子线程中访问主线程成员->构造函数中不能访问Unity提供的功能->在脚本中通常不写构造函数        
+
+
 ## 脚本生命周期
 Unity脚本从唤醒到销毁的过程     
 消息（必然事件）：当满足某条件Unity引擎自动调用的函数     
 #### 初始阶段
+Awake 唤醒
+
 
 ## 调试
