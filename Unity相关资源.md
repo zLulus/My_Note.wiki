@@ -16,3 +16,7 @@
 ## 文档
 [官方文档](https://docs.unity3d.com/Manual/Unity2D.html)   
 [中文Unity3D](https://www.w3cschool.cn/unity3d/)     
+
+## 其他资源
+[素材](http://www.aigei.com/)    
+[字体](http://www.fonts.net.cn/)      
