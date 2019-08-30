@@ -8,3 +8,38 @@ Project的显示调整
 项目资源，模型、图片、音乐、代码等    
 
 ## Hirerarchy
+游戏对象(GameObject)的层级面板，显示当前场景中所有游戏对象的层级关系          
+资源放在Project中，只是“拥有资源”（游戏中看不见），放在Hirerarchy中，才是“使用资源”     
+
+## Inspector
+检视面板，检查、监视        
+显示当前选定游戏对象附加的组件及其属性信息     
+#### 组件
+一个对象有多个组件    
+必要的组件：Transform    
+包含Position（位置）、Rotation（旋转）、Scale（缩放比例）    
+Position：包含X、Y、Z三个轴向，单位为米     
+
+## Scene
+操作游戏界面，做场景布局     
+![4](https://user-images.githubusercontent.com/19277908/64000918-3915b400-caf6-11e9-843e-c0a3f58a4b5f.png)     
+从左到右依次是拖动场景、拖动物体、旋转物体、缩放物体    
+#### 常用操作
+1.物体显示居中：选择拖动物体按钮，选中物体，按F键    
+或者直接在Hirerarchy面板双击物体     
+2.围绕旋转：选择拖动物体按钮，选中物体，按住Alt键，鼠标左键旋转    
+3.放大缩小：选择拖动物体按钮，选中物体，按住Alt键，鼠标右键放大缩小     
+4.世界漫游：同时按住鼠标右键+QWEASD      
+5.切换选择的物体定点     
+默认定点是立体的中心，选中物体后，按V，晃动鼠标左键可以选择新定点      
+![4](https://user-images.githubusercontent.com/19277908/64002363-5ef08800-caf9-11e9-8736-c0dc3687b5f9.png)   
+![5](https://user-images.githubusercontent.com/19277908/64002412-7cbded00-caf9-11e9-983a-ac1c4d99df46.png)    
+![6](https://user-images.githubusercontent.com/19277908/64002413-7d568380-caf9-11e9-975c-375217ae3758.png)    
+定点吸附：在此基础上，拉拽该物体与另一物体的某顶点重合       
+![7](https://user-images.githubusercontent.com/19277908/64002414-7d568380-caf9-11e9-853d-ad97a862bfd3.png)    
+
+## Game
+预览游戏    
+#### 运行
+![3](https://user-images.githubusercontent.com/19277908/64000683-c1e02000-caf5-11e9-81bf-fb7d95c4d917.png)    
+
