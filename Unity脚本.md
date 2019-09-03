@@ -281,6 +281,16 @@ print("");
 2.定义共有变量（前端显示的变量），程序运行后在监测面板（Inspector）查看数据         
 适用于数据变化快的，想查看规律的变量    
 tips:最后发布游戏前，记住删除Debug.Log/Debug变量     
+3.创建按钮点击执行      
+```C#
+private void OnGUI()
+{
+    if (GUILayout.Button("按钮"))
+    {
+        //调用测试方法
+    }
+}
+```
 #### 使用VS
 [链接](https://www.bilibili.com/video/av28779788/?p=119)        
 准备工作      
