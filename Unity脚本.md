@@ -68,10 +68,14 @@ public int Test4;
 而且Unity会调用两次构造函数，不符合预期    
 
 ## 脚本生命周期
-[链接](https://www.bilibili.com/video/av28779788/?p=115)
 Unity脚本从唤醒到销毁的过程     
 消息/必然事件：当满足某条件Unity引擎自动调用的函数     
-生命周期=消息/必然事件     
+生命周期=消息/必然事件  
+[视频链接](https://www.bilibili.com/video/av28779788/?p=115)    
+完整的生命周期，看[官网](https://docs.unity3d.com/Manual/ExecutionOrder.html)       
+生命周期图     
+![20190427103124813](https://user-images.githubusercontent.com/19277908/64169290-fe38b680-ce3c-11e9-9b57-323a916c0322.png)   
+下面是比较重要的生命周期     
 #### 初始阶段
 初始化，用Awake和Start代替构造函数      
 1.Awake 唤醒
@@ -267,3 +271,22 @@ public class Lifecycle : MonoBehaviour
 ```
 
 ## 调试
+将程序投入实际运行中，通过开发工具进行测试，修正逻辑错误的过程    
+#### 使用Unity编辑器
+1.控制台调试     
+```C#
+Debug.Log("");
+print("");
+```
+2.定义共有变量（前端显示的变量），程序运行后在监测面板（Inspector）查看数据         
+适用于数据变化快的，想查看规律的变量    
+tips:最后发布游戏前，记住删除Debug.Log/Debug变量     
+#### 使用VS
+[链接](https://www.bilibili.com/video/av28779788/?p=119)     
+准备工作    
+1.安装VS,Unity
+2.在Unity项目面板中导入VS Tools
+调试步骤    
+1.打断点   
+2.启动调试     
+3.在Unity中Play场景    
