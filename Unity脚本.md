@@ -89,14 +89,14 @@ this.enabled = true;
 ```
 2.Start
 物体载入且脚本对象启用时被调用1次，常用于数据或者游戏逻辑初始化        
-执行时机：游戏物体创建->脚本启动->执行Start
-禁用物体时，不执行Start；不禁用物体，禁用脚本时，不执行Start
-tips:
-a.先执行Awake再执行Start      
+执行时机：游戏物体创建->脚本启动->执行Start     
+禁用物体时，不执行Start；不禁用物体，禁用脚本时，不执行Start     
+tips:     
+a.先执行Awake再执行Start       
 在所有物体的Awake执行完成后，再执行所有物体的Start     
 ->初始化游戏数据，可以通过Awake和Start方法来区分先后顺序    
 b.仅初始化的时候执行一次，脚本从禁用到启动不再执行Awake和Start  
-3.OnEnable
+3.OnEnable       
 执行时机：每当脚本对象启用时执行         
 #### 物理阶段
 1.FixedUpdate 固定更新     
@@ -105,10 +105,10 @@ b.仅初始化的时候执行一次，脚本从禁用到启动不再执行Awake�
 `不会受到渲染影响`（渲染时间不固定：每帧渲染工作量不同、机器性能不同）         
 设置更新频率：Edit->Project Setting->Time->Fixed Timespan    
 默认值为0.02s，不建议修改，改大了失真，改小了增大消耗  
-2.OnCollisionXXX 碰撞
-当满足碰撞条件时调用
-3.OnTriggerXXX 触发
-当满足触发条件时调用
+2.OnCollisionXXX 碰撞    
+当满足碰撞条件时调用   
+3.OnTriggerXXX 触发   
+当满足触发条件时调用     
 #### 游戏逻辑
 1.Update
 脚本启用后，每次渲染场景时调用，频率和设备性能与渲染量有关     
@@ -282,11 +282,11 @@ print("");
 适用于数据变化快的，想查看规律的变量    
 tips:最后发布游戏前，记住删除Debug.Log/Debug变量     
 #### 使用VS
-[链接](https://www.bilibili.com/video/av28779788/?p=119)     
-准备工作    
-1.安装VS,Unity
-2.在Unity项目面板中导入VS Tools
+[链接](https://www.bilibili.com/video/av28779788/?p=119)        
+准备工作      
+1.安装VS,Unity     
+2.在Unity项目面板中导入VS Tools    
 调试步骤    
 1.打断点   
-2.启动调试     
+2.VS中启动调试(Attach to Unity)     
 3.在Unity中Play场景    
