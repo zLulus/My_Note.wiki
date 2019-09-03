@@ -1,3 +1,8 @@
+## 本质
+C#脚本中的对象(可访问的)和Unity Inspector中是相互对应的，后端定义对象，前端绑定相关资源，后端操作     
+同样，后端也可以访问、修改Inspector中的对象      
+类似winform和WPF，和WPF更类似     
+
 ## 坐标
 ![1](https://user-images.githubusercontent.com/19277908/64005648-53ed2600-cb00-11e9-8187-d5b6f5d92eb3.png)     
 X：红色   
