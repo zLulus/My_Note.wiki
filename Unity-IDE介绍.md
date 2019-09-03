@@ -54,3 +54,12 @@ Global/Local，切换轴向
 ![3](https://user-images.githubusercontent.com/19277908/64000683-c1e02000-caf5-11e9-81bf-fb7d95c4d917.png)    
 从左到右三个按钮分别是预览游戏、暂停游戏、逐帧播放     
 Unity渲染时间大概为0.02s     
+
+## Console 控制台
+通过Window->Gernal->Console打开      
+![QQ图片20190903193147](https://user-images.githubusercontent.com/19277908/64169958-718ef800-ce3e-11e9-9d46-fe1718c3ae1c.png)       
+Clear:清除    
+Collapse:折叠相同项    
+Clear on Play:运行时清空   
+Clear on Build:生成时清空   
+Error Pause:遇到错误时暂停    
