@@ -76,7 +76,7 @@ Unity脚本从唤醒到销毁的过程
 初始化，用Awake和Start代替构造函数      
 1.Awake 唤醒
 当物体载入时立即调用1次，常用于在游戏开始前进行初始化     
-创建时机：游戏物体创建->立即执行Awake（早于Start）   
+执行时机：游戏物体创建->立即执行Awake（早于Start）   
 禁用物体时，不执行Awake；不禁用物体，禁用脚本时，会执行Awake
 可以判断当满足某条件时启动当前脚本
 ```C#
@@ -85,7 +85,7 @@ this.enabled = true;
 ```
 2.Start
 物体载入且脚本对象启用时被调用1次，常用于数据或者游戏逻辑初始化        
-创建时机：游戏物体创建->脚本启动->执行Start
+执行时机：游戏物体创建->脚本启动->执行Start
 禁用物体时，不执行Start；不禁用物体，禁用脚本时，不执行Start
 tips:
 a.先执行Awake再执行Start      
@@ -93,8 +93,177 @@ a.先执行Awake再执行Start
 ->初始化游戏数据，可以通过Awake和Start方法来区分先后顺序    
 b.仅初始化的时候执行一次，脚本从禁用到启动不再执行Awake和Start  
 3.OnEnable
-每当脚本对象启用时执行         
+执行时机：每当脚本对象启用时执行         
 #### 物理阶段
+1.FixedUpdate 固定更新     
+执行时机：脚本启用后，每隔固定时间被调用
+适用性：适用于对游戏对象做物理操作，比如移动等      
+`不会受到渲染影响`（渲染时间不固定：每帧渲染工作量不同、机器性能不同）         
+设置更新频率：Edit->Project Setting->Time->Fixed Timespan    
+默认值为0.02s，不建议修改，改大了失真，改小了增大消耗  
+2.OnCollisionXXX 碰撞
+当满足碰撞条件时调用
+3.OnTriggerXXX 触发
+当满足触发条件时调用
+#### 游戏逻辑
+1.Update
+脚本启用后，每次渲染场景时调用，频率和设备性能与渲染量有关     
+执行时机：渲染帧执行，执行间隔不固定      
+适用性：处理游戏逻辑（有些游戏也会把FixedUpdate的工作放到Update中执行）       
+tips：注意与FixedUpdate的区别   
+2.LateUpdate 延迟更新  
+在Update函数被调用后执行，适用于跟随逻辑     
+LateUpdate与Update在同一帧执行，在Update后面执行     
+eg.人物移动（Update），摄像机跟随（LateUpdate）    
+#### 输入事件
+注意物体必须有Collider（碰撞器）     
+1.OnMouseEnter 鼠标移入   
+鼠标`移入`当前`Collider`时调用   
+2.OnMouseOver 鼠标经过   
+鼠标`经过`当前`Collider`时调用  
+3.OnMouseExit 鼠标离开   
+鼠标`离开`当前`Collider`时调用   
+4.OnMouseDown 鼠标按下  
+鼠标`按下`当前`Collider`时调用   
+5.OnMouseUp 鼠标抬起   
+鼠标在当前`Collider`被`抬起`时调用     
+#### 场景渲染  
+前提是该物体必须有Mesh Render   
+1.OnBecameVisible 当可见   
+当Mesh Render在任何相机上可见时调用   
+2.OnBecameInvisible 当不可见  
+当Mesh Render在任何相机上不可见时调用    
+#### 结束阶段
+1.OnDisable 当不可用   
+对象变为不可用或者附属游戏对象非激活状态时此函数被调用   
+每次物体被禁用都会调用OnDisable   
+2.OnDestroy 当销毁  
+当脚本销毁或附属的游戏对象被销毁时被调用    
+3.OnApplicationQuit 当程序结束   
+应用程序退出时被调用    
+```C#
+/// <summary>
+/// 生命周期/消息/必然事件
+/// </summary>
+public class Lifecycle : MonoBehaviour
+{
+    /******************************************初始化阶段****************************************************/
+    //执行时机：游戏物体创建->立即执行Awake（早于Start）
+    //作用：初始化，代替构造函数 
+    //仅初始化的时候执行一次
+    private void Awake()
+    {
+        //可以判断当满足某条件时启动当前脚本
+        //关系是否启动该脚本，是否执行Start和OnEnable       
+        //this.enabled = true;
+        //Debug.Log($"Awake:{Time.time} {this.name}");
+    }
 
+    //执行时机：游戏物体创建->脚本启动->执行Start
+    //作用：初始化，代替构造函数 
+    //仅初始化的时候执行一次
+    private void Start()
+    {
+        Debug.Log($"Start:{Time.time} {this.name}");
+    }
+
+    //执行时机：每当脚本对象启用时执行  
+    private void OnEnable()
+    {
+        //Debug.Log($"OnEnable:{Time.time} {this.name}");
+    }
+
+    /******************************************************物理阶段*************************************************/
+    //执行时机：每隔固定时间执行一次（时间可修改）
+    //适用性：适合对物体做物理操作（移动、旋转等），不会受到渲染影响（渲染时间不固定：每帧渲染工作量不同、机器性能不同） 
+    private void FixedUpdate()
+    {
+        //Debug.Log($"FixedUpdate:{Time.time} {this.name}");
+    }
+
+    //碰撞事件
+    private void OnCollisionEnter(Collision collision)
+    {
+
+    }
+
+    //触发事件
+    private void OnTriggerEnter(Collider other)
+    {
+        
+    }
+
+    /******************************************************游戏逻辑阶段*************************************************/
+    //执行时机：渲染帧执行，执行间隔不固定
+    //适用性：处理游戏逻辑
+    private void Update()
+    {
+        
+    }
+
+    //在Update函数被调用后执行，适用于跟随逻辑
+    private void LateUpdate()
+    {
+        
+    }
+
+    /******************************************************输入阶段*************************************************/
+    //鼠标移入
+    private void OnMouseEnter()
+    {
+        
+    }
+    //鼠标经过
+    private void OnMouseOver()
+    {
+        
+    }
+    //鼠标离开
+    private void OnMouseExit()
+    {
+        
+    }
+    //鼠标按下
+    private void OnMouseDown()
+    {
+        Debug.Log("OnMouseDown");
+    }
+    //鼠标抬起
+    private void OnMouseUp()
+    {
+        
+    }
+
+    /******************************************************场景渲染阶段*************************************************/
+    //当Mesh Render在任何相机上可见时调用
+    private void OnBecameVisible()
+    {
+        
+    }
+    //当Mesh Render在任何相机上不可见时调用
+    private void OnBecameInvisible()
+    {
+        
+    }
+
+    /******************************************************结束阶段*************************************************/
+    //对象变为不可用或者附属游戏对象非激活状态时此函数被调用
+    //每次物体被禁用都会调用OnDisable
+    private void OnDisable()
+    {
+        
+    }
+    //当脚本销毁或附属的游戏对象被销毁时被调用
+    private void OnDestroy()
+    {
+        
+    }
+    //应用程序退出时被调用
+    private void OnApplicationQuit()
+    {
+        
+    }
+}
+```
 
 ## 调试
