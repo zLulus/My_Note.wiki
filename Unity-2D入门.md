@@ -3,18 +3,6 @@
 ## 资源导入
 菜单栏-Windows-Asset Store
 
-## 本质
-C#脚本中的对象(可访问级别)和Unity Inspector中是相互对应的，后端定义对象，前端绑定相关资源，后端操作     
-类似winform和WPF，和WPF更类似     
-
-## Debug
-打日志   
-```C#
-Debug.Log("玩家撞到了树");
-```
-在Console窗口中查看     
-Console窗口在Windows->General->Console中打开    
-
 ## Layer
 不同的物体放入不同的层级，eg.人物、建筑物、npc等   
 在检测碰撞等方面要用      
