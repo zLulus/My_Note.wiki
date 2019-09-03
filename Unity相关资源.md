@@ -25,6 +25,9 @@ Unity资源包文件，包含多种资源
 没脾气┭┮﹏┭┮     
 你要相信这种重要功能是不会出问题的，出问题的一定是你，看看licence，看看版本更新     
 然后发现你果然没有许可，微笑(*￣︶￣)      
+3.`每个组件后面都有一个小书问号，点击跳转官方文档`       
+![QQ图片20190903192428](https://user-images.githubusercontent.com/19277908/64169462-6b4c4c00-ce3d-11e9-89d3-701f7814ce40.png)      
+善用官方文档     
 
 ## 文档
 [官方文档](https://docs.unity3d.com/Manual/Unity2D.html)   
