@@ -19,6 +19,9 @@ Project的显示调整
 必要的组件：Transform    
 包含Position（位置）、Rotation（旋转）、Scale（缩放比例）    
 Position：包含X、Y、Z三个轴向，单位为米     
+#### tip
+默认查看模式是`Normal`，修改为`Debug`模式，可以查看当前组件的私有变量     
+![QQ图片20190903211901](https://user-images.githubusercontent.com/19277908/64176653-6d1e0b80-ce4d-11e9-8575-3e425071d89b.png)      
 
 ## Scene
 操作游戏界面，做场景布局     
