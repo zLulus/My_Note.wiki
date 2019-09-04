@@ -11,6 +11,26 @@ Project的显示调整
 游戏对象(GameObject)的层级面板，显示当前场景中所有游戏对象的层级关系          
 资源放在Project中，只是“拥有资源”（游戏中看不见），放在Hirerarchy中，才是“使用资源”     
 
+## 预制件 Prefab\*
+一种资源类型，可以多次在场景中进行实例化       
+对于预制件的修改，可以同步到所有实例，提高开发效率      
+对于在多个场景重复使用的物体，可以将其从Hirerarchy面板拖拽至Project，会生成一个预制件，然后再利用该预制件拖拽（复制粘贴）到Hirerarchy面板       
+之后修改Project面板的预制件，对应的Hirerarchy面板物体也会修改     
+![QQ图片20190904151635](https://user-images.githubusercontent.com/19277908/64233713-570f5a00-cee4-11e9-942b-681a3c0f1f92.png)     
+![QQ图片20190904151733](https://user-images.githubusercontent.com/19277908/64233714-57a7f080-cee4-11e9-98e8-dca9dd4bd91f.png)     
+![QQ图片20190904151825](https://user-images.githubusercontent.com/19277908/64233715-57a7f080-cee4-11e9-8ab4-409bfb303d94.png)   
+![QQ图片20190904151903](https://user-images.githubusercontent.com/19277908/64233718-58408700-cee4-11e9-8ed7-c6cfc185ddb6.png)   
+![QQ图片20190904151918](https://user-images.githubusercontent.com/19277908/64233719-58408700-cee4-11e9-8b96-d185fb91359f.png)     
+也可以在Hirerarchy面板物体中修改后，通过`Prefab`进行全局修改     
+![QQ图片20190904152211](https://user-images.githubusercontent.com/19277908/64233904-bb321e00-cee4-11e9-8474-35c5eebb2d76.png)      
+Open:打开当前物体       
+Select:通过预制件实例选择预制件     
+Revert All:恢复/取消修改      
+Apply All:应用/保存修改到预制件，到其他物体     
+tips:      
+如果单独修改实例的属性值，则该值不再随预制件变化               
+需要用代码创建的物体，可以通过预制件在代码中创建物体，运行效率、开发效率更高      
+
 ## Inspector
 检视面板，检查、监视        
 显示当前选定游戏对象附加的组件及其属性信息     
