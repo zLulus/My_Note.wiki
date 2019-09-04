@@ -138,6 +138,7 @@ public static GameObject FindGameObjectWithTag(string tag);
 ```
 
 ## Object\*
+[链接](https://www.bilibili.com/video/av28779788/?p=125)
 ```C#
 //游戏物体的名称
 public string name { get; set; }
