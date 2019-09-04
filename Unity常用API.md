@@ -72,17 +72,34 @@ transform.Find("子物体名称/子物体的子物体名称/.....（写路径）
 public Transform GetChild(int index);
 public int GetChildCount();
 
+//循环子物体
+foreach(Transform child in transform)
+{
+    child.position += Vector3.up * 10.0f;
+}
+
 //在层级未知的情况下查找子物体：递归
+
+//获得该物体的同级索引
+public int GetSiblingIndex();
+//修改该物体在同级的索引
+public void SetAsFirstSibling();
+public void SetAsLastSibling();
+public void SetSiblingIndex(int index);
 
 //解除当前对象的所有子对象与之的关系
 public void DetachChildren();
 //解除父级与之的关系
 transform.SetParent(null);
+
+//Rotates the transform so the forward vector points at target's current position.
+public void LookAt(Transform target, [DefaultValue("Vector3.up")] Vector3 worldUp);
 ```
 
 ## GameObject
 [链接](https://www.bilibili.com/video/av28779788/?p=123)      
 Unity场景中所有实体的基类(Hierarchy面板所有实体)     
+提供禁用、启用、添加、查询游戏物体的功能      
 #### 激活状态
 激活状态：Unity Inspector中打勾/不打勾     
 ![QQ图片20190904105433](https://user-images.githubusercontent.com/19277908/64222469-b5761180-cebf-11e9-9459-7b9071f66be9.png)      
@@ -142,19 +159,28 @@ public static GameObject FindGameObjectWithTag(string tag);
 ## Object\*
 [链接](https://www.bilibili.com/video/av28779788/?p=125)
 ```C#
-//游戏物体的名称
+//资源、游戏对象、组件等的名称
 public string name { get; set; }
+
 //销毁对象、组件、资源
 public static void Destroy(Object obj);
 Object.Destroy(obj);
+//t秒后销毁（延迟销毁）
+public static void Destroy(Object obj, [DefaultValue("0.0F")] float t);
+
 //加载新场景时，使目标物体不被自动销毁    
 //Do not destroy the target Object when loading a new Scene.
 public static void DontDestroyOnLoad(Object target);
+
 //在场景中，根据Type找第一个/所有激活的加载对象
 //Returns the first active loaded object of Type type.
 public static T FindObjectOfType<T>() where T : Object;
 //Returns a list of all active loaded objects of Type type.
 public static T[] FindObjectsOfType<T>() where T : Object;
+
+//克隆（多重重载）
+public static Object Instantiate(Object original, Vector3 position, Quaternion rotation);
+public static T Instantiate<T>(T original, Transform parent, bool worldPositionStays) where T : Object;
 ```
 
 ## Time
