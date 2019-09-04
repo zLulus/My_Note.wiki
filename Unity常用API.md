@@ -187,9 +187,18 @@ public static T Instantiate<T>(T original, Transform parent, bool worldPositionS
 ## Time\*
 [链接](https://www.bilibili.com/video/av28779788/?p=128)     
 获取时间信息的接口      
+#### Time.time
 ```C#
-//以秒计算，从游戏开始所消耗的时间（只读）
+//以秒计算，从游戏开始所消耗的时间（只读）-受时间缩放影响
 Time.time
+//游戏时间（只读）-不受时间缩放影响
+Time.unscaledTime
+//实际游戏运行时间（只读）-不受时间缩放影响
+Time.realtimeSinceStartup
+```
+Time.unscaledTime、Time.realtimeSinceStartup基本是一样的       
+#### Time.deltaTime
+```C#
 //以秒计算，完成最后一帧的时间（只读）=帧与帧之间的消耗时间
 Time.deltaTime
 ```
@@ -211,4 +220,22 @@ this.transform.Rotate(0, 1*Time.deltaTime, 0);
 小结：     
 `移动/旋转速度*每帧消耗时间，可以保证移动/旋转速度不受机器性能(渲染)影响`     
 `在Update()中，每帧持续操作物体，必须*Time.deltaTime`   
-`在FixedUpdate()中操作物体，不加*Time.deltaTime（时间固定）`      
+`在FixedUpdate()中操作物体，不加*Time.deltaTime（时间固定）`
+#### Time.timeScale     
+```C#
+//时间缩放
+//默认Time.timeScale=1
+//慢镜头Time.timeScale<1
+//Time.timeScale=0，游戏暂停(FixedUpdate也不再执行)
+Time.timeScale
+```
+小结    
+`FixedUpdate()受Time.timeScale的影响`         
+`Update()只和渲染有关，不受Time.timeScale的影响`->只是在Update()使用Time.deltaTime后，设置Time.timeScale=0，所以Time.deltaTime=0，所以看起来像是对Update()造成了影响      
+游戏暂停，部分物体不受影响->不能在FixedUpdate()中执行->在Update()中执行，并且不*Time.deltaTime，使用*`Time.unscaledDeltaTime`         
+#### Time.unscaledDeltaTime
+```C#
+//游戏暂停  物体不受影响
+//不受时间缩放影响的每帧间隔
+Time.unscaledDeltaTime
+```
