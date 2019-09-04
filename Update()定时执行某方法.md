@@ -1,7 +1,8 @@
 在Update()每帧执行方法中，个别语句多帧执行一次    
 eg.倒计时      
-## 方法1
-计时不精准
+## 方法1：Time.time
+计时不精准     
+执行间隔可以修改      
 ```C#
 //下次修改时间
 private float nextTime = 0;
@@ -15,8 +16,9 @@ private void Update()
     }
 }
 ```
-## 方法2
-计时不精准
+## 方法2：Time.deltaTime
+计时不精准     
+执行间隔可以修改      
 ```C#
 //累计时间
 private float totalTime = 0;
@@ -31,7 +33,8 @@ private void Update()
     }
 }
 ```
-## 方法3
+## 方法3：InvokeRepeating
+适合每隔固定时间（repeatRate不修改）重复执行的任务     
 ```C#
 //重复调用
 //(方法名,第一次执行时间,执行时间间隔)
