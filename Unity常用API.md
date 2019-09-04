@@ -14,6 +14,9 @@ public T[] GetComponentsInParent<T>(bool includeInactive);
 
 //功能等于==，性能更佳
 public bool CompareTag(string tag);   
+
+//对应的游戏物体
+this.gameObject
 ```
 
 ## Transform
