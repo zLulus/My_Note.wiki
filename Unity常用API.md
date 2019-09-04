@@ -207,5 +207,8 @@ private void Update()
 ```C#
 this.transform.Rotate(0, 1*Time.deltaTime, 0);
 ```
-小结：`移动/旋转速度*每帧消耗时间，可以保证移动/旋转速度不受机器性能(渲染)影响`     
 类似于高个和矮个子走路，高个步伐小点，矮个子步伐大点      
+小结：     
+`移动/旋转速度*每帧消耗时间，可以保证移动/旋转速度不受机器性能(渲染)影响`     
+`在Update()中，每帧持续操作物体，必须*Time.deltaTime`   
+`在FixedUpdate()中操作物体，不加*Time.deltaTime（时间固定）`      
