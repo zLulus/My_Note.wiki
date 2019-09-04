@@ -82,27 +82,73 @@ Unity场景中所有实体的基类(Hierarchy面板所有实体)
 激活状态：Unity Inspector中打勾/不打勾     
 ![QQ图片20190904105433](https://user-images.githubusercontent.com/19277908/64222469-b5761180-cebf-11e9-9459-7b9071f66be9.png)      
 ```C#
-//物体实际的激活状态
+//物体实际的激活状态(在场景中物体的激活状态)
 gameObject.activeInHierarchy
-//物体local的激活状态（只读），也是该物体打勾的直接状态
+//物体local的/自身的激活状态（只读），也是该物体在Inspector面板打勾的直接状态
 gameObject.activeSelf
-eg.物体X1是物体X2的父级，X1是未激活状态，X2是激活状态
-则X2的activeInHierarchy=false，activeSelf=true
+eg.物体Cube1是物体Cube2的父级，Cube1是未激活状态，Cube2是激活状态
+则Cube2的activeInHierarchy=false，activeSelf=true
 同样适用于物体的各组件
 
-//设置激活状态
+//设置物体的激活状态
 public void SetActive(bool value);
 ```
 ![QQ图片20190904105448](https://user-images.githubusercontent.com/19277908/64222471-b5761180-cebf-11e9-9c51-d9258853cd42.png)    
 ![QQ图片20190904105505](https://user-images.githubusercontent.com/19277908/64222473-b60ea800-cebf-11e9-86e3-06f85a2abaec.png)     
+#### 常用属性
 ```C#
 //是否静态
 gameObject.isStatic
 //所在图层
 gameObject.layer
+//当前物体所在场景
+gameObject.scene
+//tag
+gameObject.tag
+//变换组件
+gameObject.transform
 ```
-![QQ图片20190904105706](https://user-images.githubusercontent.com/19277908/64222474-b6a73e80-cebf-11e9-851d-87ced5f5e723.png)      
+![QQ图片20190904105706](https://user-images.githubusercontent.com/19277908/64222474-b6a73e80-cebf-11e9-851d-87ced5f5e723.png)   
+#### 添加组件\*   
+```C#
+//添加组件
+public T AddComponent<T>() where T : Component;
+//不能直接new组件!!!
+//创建物体
+GameObject lightGo = new GameObject();
+//添加并获得组件
+var light= lightGo.AddComponent<Light>();
+//编辑组件
+light.color = Color.blue;
+light.type = LightType.Point;
+```
+小结:`物体找组件GetComponent/AddComponent，组件找物体this.gameObject`    
+#### 静态方法\*
+```C#
+//在场景中根据名称查找物体（不建议使用->效率低）
+public static GameObject Find(string name);
+var go= GameObject.Find("游戏对象名称");
+//根据标签查询所有/一个使用这个tag的物体
+//适用于脚本所在物体与目标操作物体没有直接关系（不是父子关系），性能比Find高
+public static GameObject[] FindGameObjectsWithTag(string tag);
+public static GameObject FindGameObjectWithTag(string tag);
+```
 
-## Object
+## Object\*
+```C#
+//游戏物体的名称
+public string name { get; set; }
+//销毁对象、组件、资源
+public static void Destroy(Object obj);
+Object.Destroy(obj);
+//加载新场景时，使目标物体不被自动销毁    
+//Do not destroy the target Object when loading a new Scene.
+public static void DontDestroyOnLoad(Object target);
+//在场景中，根据Type找第一个/所有激活的加载对象
+//Returns the first active loaded object of Type type.
+public static T FindObjectOfType<T>() where T : Object;
+//Returns a list of all active loaded objects of Type type.
+public static T[] FindObjectsOfType<T>() where T : Object;
+```
 
 ## Time
