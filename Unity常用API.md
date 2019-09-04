@@ -79,6 +79,7 @@ foreach(Transform child in transform)
 }
 
 //在层级未知的情况下查找子物体：递归
+//https://www.bilibili.com/video/av28779788/?p=127
 
 //获得该物体的同级索引
 public int GetSiblingIndex();
