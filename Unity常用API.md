@@ -184,4 +184,28 @@ public static Object Instantiate(Object original, Vector3 position, Quaternion r
 public static T Instantiate<T>(T original, Transform parent, bool worldPositionStays) where T : Object;
 ```
 
-## Time
+## Time\*
+[链接](https://www.bilibili.com/video/av28779788/?p=128)     
+获取时间信息的接口      
+```C#
+//以秒计算，从游戏开始所消耗的时间（只读）
+Time.time
+//以秒计算，完成最后一帧的时间（只读）=帧与帧之间的消耗时间
+Time.deltaTime
+```
+eg.在Update()中让速度恒定（射击类游戏、赛车类游戏）      
+原来的代码     
+```C#
+private void Update()
+{
+    this.transform.Rotate(0, 1, 0);
+}
+```
+上面代码的现象是，好的电脑旋转速度快，差的电脑旋转速度慢     
+电脑性能好，帧多，渲染帧多->1秒旋转速度快->希望1帧旋转量小(Time.deltaTime小)   
+电脑性能差，帧少，渲染帧少->1秒旋转速度慢->希望1帧旋转量大(Time.deltaTime大)     
+```C#
+this.transform.Rotate(0, 1*Time.deltaTime, 0);
+```
+`旋转速度*每帧消耗时间，可以保证旋转速度不受机器性能以及渲染影响`     
+类似于高个和矮个子走路，高个步伐小点，矮个子步伐大点      
