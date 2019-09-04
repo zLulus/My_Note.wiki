@@ -56,6 +56,8 @@ public void Translate(float x, float y, float z, [DefaultValue("Space.Self")] Sp
 transform.Translate(0, 0, 1);
 //根据世界坐标系移动
 transform.Translate(0, 0, 1, Space.World);
+//根据其他Transform为坐标系移动
+public void Translate(Vector3 translation, Transform relativeTo);
 
 //旋转（类似移动）
 public void Rotate(Vector3 eulers, [DefaultValue("Space.Self")] Space relativeTo);
