@@ -179,7 +179,7 @@ public static T FindObjectOfType<T>() where T : Object;
 //Returns a list of all active loaded objects of Type type.
 public static T[] FindObjectsOfType<T>() where T : Object;
 
-//克隆（多重重载）
+//克隆（多重重载）->刷怪使用
 public static Object Instantiate(Object original, Vector3 position, Quaternion rotation);
 public static T Instantiate<T>(T original, Transform parent, bool worldPositionStays) where T : Object;
 ```
