@@ -241,8 +241,9 @@ Time.unscaledDeltaTime
 ```
 
 ## Mathf
-[链接](https://www.bilibili.com/video/av28779788/?p=151)      
+[链接](https://www.bilibili.com/video/av28779788/?p=150)      
 ```C#
+//Lerp(起点,终点,比例)
 //线性插值:变化从大到小
 public static float Lerp(float a, float b, float t);
 ```
