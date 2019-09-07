@@ -16,3 +16,4 @@ now.position == target.position
 ```C#
 Vector3.Distance(now.position,target.position)<0.1f
 ```
+[链接](https://www.bilibili.com/video/av28779788/?p=143)     
