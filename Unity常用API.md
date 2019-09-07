@@ -239,3 +239,10 @@ Time.timeScale
 //不受时间缩放影响的每帧间隔
 Time.unscaledDeltaTime
 ```
+
+## Mathf
+[链接](https://www.bilibili.com/video/av28779788/?p=151)      
+```C#
+//线性插值:变化从大到小
+public static float Lerp(float a, float b, float t);
+```
