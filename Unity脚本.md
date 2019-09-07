@@ -67,6 +67,15 @@ public int Test4;
 2.不能在子线程中访问主线程成员->构造函数中不能访问Unity提供的功能->在脚本中通常不写构造函数        
 而且Unity会调用两次构造函数，不符合预期    
 
+## 挂载多个脚本
+当挂载多个脚本，且脚本之间有依赖关系，使用[RequireComponent]       
+```C#
+public RequireComponent(Type requiredComponent);
+```
+![QQ图片20190907091330](https://user-images.githubusercontent.com/19277908/64467875-21998500-d10d-11e9-9e68-eb6323fc3f16.png)      
+这样在Inspector里面只用挂载最后一个依赖脚本，其他的自动挂载        
+[链接](https://www.bilibili.com/video/av28779788/?p=145)      
+
 ## 脚本生命周期
 Unity脚本从唤醒到销毁的过程     
 消息/必然事件：当满足某条件Unity引擎自动调用的函数     
