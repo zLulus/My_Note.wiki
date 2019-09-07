@@ -73,7 +73,7 @@ public int Test4;
 public RequireComponent(Type requiredComponent);
 ```
 ![QQ图片20190907091330](https://user-images.githubusercontent.com/19277908/64467875-21998500-d10d-11e9-9e68-eb6323fc3f16.png)      
-这样在Inspector里面只用挂载最后一个依赖脚本，其他的自动挂载        
+这样在Inspector里面只用挂载最后一个依赖脚本，其他的脚本自动挂载        
 [链接](https://www.bilibili.com/video/av28779788/?p=145)      
 
 ## 脚本生命周期
