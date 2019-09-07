@@ -130,16 +130,51 @@ LateUpdate与Update在同一帧执行，在Update后面执行
 eg.人物移动（Update），摄像机跟随（LateUpdate）    
 #### 输入事件
 注意物体必须有Collider（碰撞器）     
-1.OnMouseEnter 鼠标移入   
+###### OnMouseEnter 鼠标移入   
 鼠标`移入`当前`Collider`时调用   
-2.OnMouseOver 鼠标经过   
+###### OnMouseOver 鼠标经过   
 鼠标`经过`当前`Collider`时调用  
-3.OnMouseExit 鼠标离开   
+###### OnMouseExit 鼠标离开   
 鼠标`离开`当前`Collider`时调用   
-4.OnMouseDown 鼠标按下  
+###### OnMouseDown 鼠标按下  
 鼠标`按下`当前`Collider`时调用   
-5.OnMouseUp 鼠标抬起   
+###### OnMouseUp 鼠标抬起   
 鼠标在当前`Collider`被`抬起`时调用     
+###### Input类      
+[链接](https://www.bilibili.com/video/av28779788/?p=149)     
+包装了输入功能的类，可以读取输入管理器中设置的按键，以及访问移动设备的多点触控或加速感应数据         
+建议在Update()中监控用户的输入     
+1.获得键盘输入
+```C#
+//button:0-左键，1-右键，2-中键
+
+//指定的鼠标按钮被按下时返回true(持续)
+public static bool GetMouseButton(int button);
+//用户按下指定鼠标按钮的第一帧返回true
+public static bool GetMouseButtonDown(int button);
+//用户释放指定鼠标按钮的第一帧返回true
+public static bool GetMouseButtonUp(int button);
+
+//eg.
+bool result= Input.GetMouseButton(0);
+```
+2.获得键盘输入
+```C#
+//类似GetMouseButton/GetMouseButtonDown/GetMouseButtonUp
+public static bool GetKey(KeyCode key);
+public static bool GetKeyDown(KeyCode key);
+public static bool GetKeyUp(KeyCode key);
+public static bool GetKey(string name);
+public static bool GetKeyDown(string name);
+public static bool GetKeyUp(string name);
+```
+注意键盘左右两边的重复按键在KeyCode中有区分    
+```
+KeyCode.LeftControl
+KeyCode.RightControl
+```
+两个按键同时检测，取&&     
+
 #### 场景渲染  
 前提是该物体必须有Mesh Render   
 1.OnBecameVisible 当可见   
