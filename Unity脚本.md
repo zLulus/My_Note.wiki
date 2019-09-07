@@ -169,7 +169,7 @@ public static bool GetKeyDown(string name);
 public static bool GetKeyUp(string name);
 ```
 注意键盘左右两边的重复按键在KeyCode中有区分    
-```
+```C#
 KeyCode.LeftControl
 KeyCode.RightControl
 ```
