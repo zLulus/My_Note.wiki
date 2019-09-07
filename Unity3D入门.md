@@ -12,6 +12,6 @@ now.position == target.position
 ```
 即使到达目标点，可能位置也不完全相等    
 使用Vector3.Distance()，也不能判定==0，小于某个标准（根据实际情况写）即可    
-```
+```C#
 Vector3.Distance(now.position,target.position)<0.1f
 ```
