@@ -30,6 +30,15 @@ Apply All:应用/保存修改到预制件，到其他物体
 tips:      
 如果单独修改实例的属性值，则该值不再随预制件变化               
 需要用代码创建的物体，可以通过预制件在代码中创建物体，运行效率、开发效率更高      
+#### 预制件设置到脚本代码
+方法1      
+脚本定义GameObject      
+```C#
+public GameObject[] PrefabList;
+```
+在Inspector页面绑定脚本，找到PrefabList，填写Size         
+拖动预制件到PrefabList        
+![QQ图片20190907082014](https://user-images.githubusercontent.com/19277908/64467158-776a2f00-d105-11e9-85b5-49a41764e46f.png)      
 
 ## Inspector
 检视面板，检查、监视        
