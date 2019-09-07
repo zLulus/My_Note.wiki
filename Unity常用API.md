@@ -241,6 +241,7 @@ Time.unscaledDeltaTime
 ```
 
 ## Mathf
+#### Lerp
 [链接](https://www.bilibili.com/video/av28779788/?p=150)      
 ```C#
 //Lerp(起点,终点,比例)
