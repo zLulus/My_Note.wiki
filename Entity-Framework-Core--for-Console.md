@@ -32,3 +32,6 @@ using (var context = new WebCrawlerDbContext())
     context.SaveChanges();
 }
 ```
+
+#### 参考资料
+[Getting Started With Entity Framework Core - Console](https://www.learnentityframeworkcore.com/walkthroughs/console-application)
