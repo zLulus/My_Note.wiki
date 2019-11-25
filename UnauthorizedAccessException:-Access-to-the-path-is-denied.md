@@ -27,8 +27,7 @@ private void CheckAppPermissions()
 	}
 }
 ```
-也可以使用支持库来执行此操作，该库更简单，并且无需检查Android版本。 有关更多信息，请查阅[Google文档]
- (https://developer.android.com/training/permissions/requesting.html)    
+也可以使用支持库来执行此操作，该库更简单，并且无需检查Android版本。 有关更多信息，请查阅[Google文档](https://developer.android.com/training/permissions/requesting.html)    
 
 #### 参考资料
 [Xamarin-System.UnauthorizedAccessException: Access to the path is denied](https://stackoverflow.com/questions/46911486/xamarin-system-unauthorizedaccessexception-access-to-the-path-is-denied)     
