@@ -1,5 +1,5 @@
 分区并不影响Linq,sql查询         
-在MSSQK中，选中目标表，右键-存储-创建分区      
+在MSSQL中，选中目标表，右键-存储-创建分区      
 根据提示完成分区，存储成sql    
 这里展示如何根据Id的数据范围分区    
 在执行前，可能需要设置日志文件大小为“无限制”，否则执行过程中可能出现`事务日志已满，原因为“LOG_BACKUP”`的报错      
@@ -35,3 +35,4 @@ CREATE PARTITION SCHEME [fenqufangan] AS PARTITION [fenqu] TO (
 
 ## 资料
 [CREATE PARTITION FUNCTION (Transact-SQL)](https://docs.microsoft.com/zh-cn/sql/t-sql/statements/create-partition-function-transact-sql?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)       
+官方资料展示了根据数量、根据时间段分区的示例     
