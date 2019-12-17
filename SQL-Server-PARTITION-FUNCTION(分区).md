@@ -5,15 +5,16 @@
 在执行前，可能需要设置日志文件大小为“无限制”，否则执行过程中可能出现`事务日志已满，原因为“LOG_BACKUP”`的报错      
 ```sql
 --其实就是写个生成字符串列表（数据范围）的函数
+--这里将数据以500000为一组分区，一直分到50000000条，50000000之后的数据则在一个区内   
 DECLARE @fenqu nvarchar(max) = 
 N'CREATE PARTITION FUNCTION [fenqu](bigint) AS RANGE RIGHT FOR VALUES (';  
-DECLARE @i int = 0;  
+DECLARE @i int=0;  
 WHILE @i < 50000000  
 BEGIN  
-SET @fenqu += '''' + CAST(@i as nvarchar(10)) + '''' + N', ';  
+SET @fenqu += '''' + convert(varchar,@i) + '''' + N', ';  
 SET @i = @i+500000;  
 END  
-SET @fenqu += '''' + CAST(@i as nvarchar(10))+ '''' + N'); ';  
+SET @fenqu += '''' + convert(varchar,@i)+ '''' + N'); ';  
 EXEC sp_executesql @fenqu;  
 
 --数量和上面分区的数量对应
