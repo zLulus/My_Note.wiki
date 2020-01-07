@@ -2,8 +2,8 @@
 机械M由多个零件C组成     
 不同的零件有不同的属性，所以有C1，C2等等    
 由于零件的差异化，导致C1、C2不能通过统一的表C来表示   
-同时设计接口InterfaceC作为零件表的接口    
-综上所述，有表M，C1，C2和接口InterfaceC，C1、C2实现InterfaceC
+同时设计接口InterfaceC作为零件表的接口，整合一些统一的内容    
+综上所述，有表M，C1，C2和接口InterfaceC，C1、C2实现InterfaceC     
 
 ## 遇到的问题
 在M表中，定义
@@ -26,23 +26,24 @@ The specified type 'InterfaceC'must be a non-interface reference type to be used
 即ef core不能接受接口引用类型作为实体类型     
 
 ## 解决方式-TPT
-TPT=每个实际对象一个表
-在M表中定义两个集合, 两个集合对应C1、C2表的两个外键
+TPT=每个实际对象一个表    
+在M表中定义两个集合, 两个集合对应C1、C2表的两个外键      
 ```C#
 public virtual ICollection<C1> C1List { get; set; }
 public virtual ICollection<C2> C2List { get; set; }
 ```
-在C1、C2中分别配置
+在C1、C2中分别配置     
 ```C#
-builder.HasOne(x => x.M)
+modelBuilder.Entity<C1>().HasOne(x => x.M)
     .WithMany(x => x.C1List)
     .HasForeignKey(x => x.MId);
 ```
 ```C#
-builder.HasOne(x => x.M)
+modelBuilder.Entity<C2>().HasOne(x => x.M)
     .WithMany(x => x.C2List)
     .HasForeignKey(x => x.MId);
 ```
+就ok啦
 
 ## 题外话
 当然这种数据结构还是推荐使用nosql,mongo的方式     
