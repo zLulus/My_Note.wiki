@@ -26,7 +26,6 @@ The specified type 'InterfaceC'must be a non-interface reference type to be used
 即ef core不能接受接口引用类型作为实体类型     
 
 ## 解决方式-TPT
-TPT=每个实际对象一个表    
 在M表中定义两个集合, 两个集合对应C1、C2表的两个外键      
 ```C#
 public virtual ICollection<C1> C1List { get; set; }
