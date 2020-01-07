@@ -25,7 +25,7 @@ modelBuilder.Entity<M>().HasMany(x => x.CList)
 The specified type 'InterfaceC'must be a non-interface reference type to be used as an entity type .   
 即ef core不能接受接口引用类型作为实体类型     
 
-## 解决方式-TPT
+## 解决方式
 在M表中定义两个集合, 两个集合对应C1、C2表的两个外键      
 ```C#
 public virtual ICollection<C1> C1List { get; set; }
