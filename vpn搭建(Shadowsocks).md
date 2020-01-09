@@ -7,7 +7,7 @@ Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/b
 
 ## vpn搭建方法1
 在虚拟机中执行如下命令(在云平台使用运行脚本的功能即可)
-```
+```cmd
 #!binsh
 
 
