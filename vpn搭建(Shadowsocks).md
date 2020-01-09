@@ -5,7 +5,47 @@ Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/b
 [ssr_install](https://github.com/huanghuixin1/ssr_install)      
 [ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
 
-## vpn 
+## vpn搭建方法1
+在虚拟机中执行如下命令(在云平台使用运行脚本的功能即可)
+```
+#!binsh
+
+
+# NOTE This is an example that sets up SSH authorization. To use it, you'd need to replace ssh-rsa AA... youremail@example.com with your SSH public.
+# You can replace this entire script with anything you'd like, there is no need to keep it
+
+sudo ufw allow 22
+
+# 安装python
+apt install python-pip -y
+# 没有setuptools会导致ss安装失败
+pip install setuptools
+# 安装最新版本的ss, 旧版和1.02以后版本的openssl存在兼容性问题
+pip install -U https://github.com/shadowsocks/shadowsocks.git
+cat~hello.pyEOF
+from flask import Flask, redirect
+app = Flask(__name__)
+@app.route('')
+def index()
+    redirect(httpscn.bing.comensearch=1&FORM=BEHPTB)
+if __name__ == '__main__'
+    app.run(host=0.0.0.0, port=80)
+EOF
+catetcrc.localEOF
+# 启动ssserver到80端口
+# -k后面填写密码,-p设置端口号
+nohup ssserver -p 443 -k password -m aes-256-cfb --user nobody -d start &
+# 80端口重定向到百度, 躲gfw封杀
+nohup python ~hello.py &
+EOF
+# 启动ssserver到80端口
+# -k后面填写密码,-p设置端口号
+nohup ssserver -p 443 -k password -m aes-256-cfb --user nobody -d start &
+# 80端口重定向到百度, 躲gfw封杀
+nohup python ~hello.py &
+``` 
+
+## vpn搭建方法2 
 #### 服务器
 准备有一台非大陆的vps     
 root 登陆    
