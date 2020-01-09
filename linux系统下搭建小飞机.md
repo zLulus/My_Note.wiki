@@ -4,6 +4,7 @@
 
 一切的前提都是你有一台非大陆的vps     
 1.进入你的控制台页面， `root`登陆    
+先使用创建虚拟机时设置的用户（非root用户）登录    
 使用ssh连接（Windows在命令行中执行）
 ```
 ssh username@linuxIP
@@ -13,7 +14,18 @@ ssh root@xxx.xxx.xxx
 然后输入密码      
 ![1](https://user-images.githubusercontent.com/19277908/72039107-b8cd3f80-329b-11ea-91bb-1e4561e71197.png)     
 ![2](https://user-images.githubusercontent.com/19277908/72039108-b8cd3f80-329b-11ea-9e0a-c2cd599cbb28.png)    
-这样就是连接成功，接下来执行下面的命令         
+这样就是连接成功         
+接下来重置密码    
+```
+sudo passwd
+```
+输入新密码     
+使用root登录   
+```
+su root
+```
+输入刚刚设置的密码     
+接下来执行下面的命令         
 ```
 wget --no-check-certificate https://raw.githubusercontent.com/huanghuixin1/ssr_install/master/install.sh && chmod +x install.sh && ./install.sh
 ```
@@ -55,3 +67,4 @@ python ./get-pip.pyrm get-pip.py
 
 #### 参考资料
 [Conoha搭建Shadowsocks教程](https://www.cnblogs.com/cobcmw/p/9937422.html)        
+[UBUNTU的默认root密码是多少，修改root密码](https://jingyan.baidu.com/article/5225f26b0ac250e6fb09084e.html)    
