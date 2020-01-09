@@ -7,6 +7,10 @@
 ```
 wget --no-check-certificate https://raw.githubusercontent.com/huanghuixin1/ssr_install/master/install.sh && chmod +x install.sh && ./install.sh
 ```
+这里修改为自己的.sh文件(.sh内部也修改了链接)     
+```
+wget --no-check-certificate https://github.com/zLulus/ssr_install/blob/master/install.sh && chmod +x install.sh && ./install.sh
+```
 2.见到这个地方表示安装完成， 会占用本地的 8899端口     
 ![d40f4730bb2311e792a2e1e2966d1ccd](https://user-images.githubusercontent.com/19277908/72038097-34c58880-3298-11ea-8f72-c31c86271d68.jpg)      
 启动命令是      
