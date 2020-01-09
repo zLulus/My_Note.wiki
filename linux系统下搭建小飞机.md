@@ -2,6 +2,7 @@
 [ssr_install](https://github.com/huanghuixin1/ssr_install)      
 [ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)        
 
+一切的前提都是你有一台非大陆的vps     
 1.进入你的控制台页面， `root`登陆    
 使用ssh连接（Windows在命令行中执行）
 ```
