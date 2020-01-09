@@ -1,7 +1,7 @@
 Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
     
 以下讲的是ubuntu系统搭建vpn    
-大部分内容来自
+大部分内容来自      
 [ssr_install](https://github.com/huanghuixin1/ssr_install)      
 [ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
 
