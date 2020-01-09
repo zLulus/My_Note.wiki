@@ -1,6 +1,9 @@
 Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
     
 以下讲的是ubuntu系统搭建vpn    
+大部分内容来自
+[ssr_install](https://github.com/huanghuixin1/ssr_install)      
+[ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
 
 ## vpn 
 #### 服务器
@@ -53,6 +56,4 @@ python ./get-pip.pyrm get-pip.py
 新建服务器，填写IP地址、密码、端口号、加密方式即可        
 ![2](https://user-images.githubusercontent.com/19277908/36073292-145eba7a-0f69-11e8-9ab6-804fb4b0a617.png)    
 #### 参考资料
-[ssr_install](https://github.com/huanghuixin1/ssr_install)      
-[ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
 [Conoha搭建Shadowsocks教程](https://www.cnblogs.com/cobcmw/p/9937422.html)        
