@@ -1,31 +1,58 @@
-Windows系统搭建vpn参见：    
-https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server    
- 
+Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
+    
 以下讲的是ubuntu系统搭建vpn    
-
 
 ## vpn 
 #### 服务器
-root 登陆
+准备有一台非大陆的vps     
+root 登陆    
+参考资料:[ubuntu常识](https://github.com/zLulus/My_Note/wiki/ubuntu%E5%B8%B8%E8%AF%86)      
 ```
 wget --no-check-certificate https://raw.githubusercontent.com/huanghuixin1/ssr_install/master/install.sh && chmod +x install.sh && ./install.sh
 ```
+这里修改为自己的.sh文件(.sh内部也修改了链接)     
 ```
-python /usr/local/ssr_hhx/shadowsocksr/shadowsocks/server.py -p 端口号 -k 密码 -m none -O auth_chain_a -o tls1.2_ticket_auth_compatible &
+wget --no-check-certificate https://github.com/zLulus/ssr_install/blob/master/install.sh && chmod +x install.sh && ./install.sh
 ```
-参数说明：
+见到这个地方表示安装完成， 会占用本地的 8899端口     
+![d40f4730bb2311e792a2e1e2966d1ccd](https://user-images.githubusercontent.com/19277908/72038097-34c58880-3298-11ea-8f72-c31c86271d68.jpg)      
+启动命令是      
+```
+python /usr/local/ssr_hhx/shadowsocksr/shadowsocks/server.py -p 8899 -k 52hhx.com -m none -O auth_chain_a -o tls1.2_ticket_auth_compatible &
+```
+这里略改一下命令     
+Encryption改为aes-256-cfb    
+密码修改bb123456    
+端口号为8899    
+```
+python /usr/local/ssr_hhx/shadowsocksr/shadowsocks/server.py -p 8899 -k bb123456 -m aes-256-cfb -O auth_chain_a -o tls1.2_ticket_auth_compatible &
+```
+脚本会把启动命令放到 /etc/rc.local 开启会自动启动     
+#### 参数说明
 ```
 -m 加密方式
 -O 协议(大写)
 -o 混淆(小写)
 ```
-协议参考文档：   
-https://github.com/shadowsocksr-backup/shadowsocks-rss/blob/master/ssr.md    
+如果你要修改协议和加密方式  请参考如下链接       
+[ShadowsocksR 协议插件文档](https://github.com/shadowsocksr-backup/shadowsocks-rss/blob/master/ssr.md)     
 #### Tips
 azure服务器，需要开启8899端口的访问   
-![1](https://user-images.githubusercontent.com/19277908/36073287-f4f90fe6-0f68-11e8-9ca9-7e93048debd2.png)       
+![1](https://user-images.githubusercontent.com/19277908/36073287-f4f90fe6-0f68-11e8-9ca9-7e93048debd2.png)   
+修复缺少PIP    
+Ubuntu      
+```
+apt-get install python-pip
+``` 
+centos        
+```
+wget https://bootstrap.pypa.io/get-pip.py(sudo) \
+python ./get-pip.pyrm get-pip.py
+```    
 #### 客户端
-新建服务器，填写IP地址、密码、端口号即可        
+新建服务器，填写IP地址、密码、端口号、加密方式即可        
 ![2](https://user-images.githubusercontent.com/19277908/36073292-145eba7a-0f69-11e8-9ab6-804fb4b0a617.png)    
 #### 参考资料
-http://www.52hhx.com/index/articleDetail/74      
+[ssr_install](https://github.com/huanghuixin1/ssr_install)      
+[ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
+[Conoha搭建Shadowsocks教程](https://www.cnblogs.com/cobcmw/p/9937422.html)        
