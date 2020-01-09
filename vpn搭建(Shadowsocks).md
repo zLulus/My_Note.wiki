@@ -5,6 +5,9 @@ Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/b
 [ssr_install](https://github.com/huanghuixin1/ssr_install)      
 [ssr（shadowsocksr）安装教程](https://www.52hhx.com/index/articleDetail/74)    
 
+## 现成工具 algo
+[algo](https://github.com/trailofbits/algo)
+
 ## vpn搭建方法1
 在虚拟机中执行如下命令(在云平台使用运行脚本的功能即可)
 ```cmd
