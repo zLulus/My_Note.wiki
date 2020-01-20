@@ -21,6 +21,7 @@
 //Label 设置名称,设置Theme 
 //不能设置MainLauncher=true（不是启动的Activity）
 [Activity(Label = "LoadImageActivity",Theme = "@android:style/Theme.NoTitleBar.Fullscreen")]
+//注意新建的Activity默认继承的是Activity，根据需要修改
 public class LoadImageActivity : Activity
 {
     ImageView imageView;
