@@ -26,6 +26,8 @@ socket.Listen(10);
 //连接客户端
 await AsyncAccept(socket);
 ```
+Tips:在站点中启动TCP服务，除了确保TCP服务Keep alive，也需要保证站点keep alive（IIS默认使用时才启动）     
+[IIS keep alive](https://github.com/zLulus/My_Note/wiki/IIS-keep-alive)     
 
 ## client
 ```C#
