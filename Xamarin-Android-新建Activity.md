@@ -1,7 +1,7 @@
 ## xml
 在项目中新建xml文件即可，放置到/Resources/layout文件夹
 这里新建activity_load_image.xml文件，添加ImageView控件
-```C#
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
