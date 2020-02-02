@@ -1,5 +1,5 @@
 ## Dotfuscator简介
-Dotfuscator的`适用范围`是所有.net应用     
+Dotfuscator的`适用范围`是.net应用，包括桌面程序，Xamarin等          
 Dotfuscator Community 中包含的 .NET 模糊处理和其他应用程序保护功能的示例有：     
 重命名 标识符，增加对已编译程序集实施反向工程的难度。    
 防篡改 ：检测已遭篡改的应用程序的执行，并终止或响应已遭篡改的会话。   
@@ -48,9 +48,6 @@ VS2019是C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\I
 
 ## 反编译查看
 [反编译apk包](https://github.com/zLulus/My_Note/wiki/%E5%8F%8D%E7%BC%96%E8%AF%91apk%E5%8C%85)
-查看未混淆的代码
-
-查看混淆后的代码
   
 #### 相关资料
 [C#使用Xamarin开发可移植移动应用进阶篇(9.混淆代码,防止反编译)](https://www.cnblogs.com/GuZhenYin/p/7463286.html)     
