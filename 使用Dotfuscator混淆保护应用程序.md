@@ -13,11 +13,14 @@ Dotfuscator Community 中包含的 .NET 模糊处理和其他应用程序保护�
 [Xamarin相关](https://www.preemptive.com/dotfuscator/ce/docs/help/getting_started_xamarin.html)      
 
 ## 安装Dotfuscator
-在VS 2019 Installer里面，在右侧`.net桌面`中可以找到`PreEmptive Protection - Dotfuscator`，安装
+在VS 2019 Installer里面，在右侧`.net桌面`中可以找到`PreEmptive Protection - Dotfuscator`，安装      
+打开VS 2019，在菜单栏`Tool`中找到`PreEmptive Protection - Dotfuscator Community`    
+完成注册流程    
+![1](https://user-images.githubusercontent.com/19277908/73607331-a26d8780-45ac-11ea-9a3f-df43a4a17366.png)    
+![2](https://user-images.githubusercontent.com/19277908/73607332-a3061e00-45ac-11ea-8218-a783369840ca.png)    
+
 
 ## 混淆
-打开VS 2019，在菜单栏`Tool`中找到`PreEmptive Protection - Dotfuscator Community`
-完成注册流程
 
 
 ## 反编译查看
