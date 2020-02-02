@@ -45,6 +45,7 @@ VS2019是C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\Common7\I
 具体设置:    
 [Dotfuscator 使用图解教程](https://www.cnblogs.com/xiezunxu/articles/7228741.html)     
 4.在项目根目录添加`DotfuscatorConfig.xml`的引用     
+5.正常发布apk即可
 
 ## 反编译查看
 [反编译apk包](https://github.com/zLulus/My_Note/wiki/%E5%8F%8D%E7%BC%96%E8%AF%91apk%E5%8C%85)
