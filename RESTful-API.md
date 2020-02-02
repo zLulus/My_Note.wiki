@@ -149,6 +149,6 @@ Hypermedia API的设计被称为HATEOAS。Github的API就是这种设计，访�
 上面代码表示，服务器给出了提示信息，以及文档的网址。
 
 ## 其他
-（1）API的身份认证应该使用OAuth 2.0框架。
+（1）API的身份认证应该使用(OAuth 2.0)[http://www.ruanyifeng.com/blog/2014/05/oauth_2_0.html]框架。
 
 （2）服务器返回的数据格式，应该尽量使用JSON，避免使用XML。
