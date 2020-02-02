@@ -1,6 +1,6 @@
 摘抄自[理解OAuth 2.0](http://www.ruanyifeng.com/blog/2014/05/oauth_2_0.html)、[OAuth 2.0 的一个简单解释](http://www.ruanyifeng.com/blog/2019/04/oauth_design.html)、[OAuth 2.0 的四种方式](http://www.ruanyifeng.com/blog/2019/04/oauth-grant-types.html)
 
-(OAuth)[http://en.wikipedia.org/wiki/OAuth]是一个关于授权（authorization）的开放网络标准，在全世界得到广泛应用，目前的版本是2.0版。
+[OAuth](http://en.wikipedia.org/wiki/OAuth)是一个关于授权（authorization）的开放网络标准，在全世界得到广泛应用，目前的版本是2.0版。
 
 ## 快递员问题
 我住在一个大型的居民小区。
