@@ -1,5 +1,10 @@
 # ApkToolPlus
 实测，棒棒哒    
+下载[ApkToolPlus_1.0.jar](https://github.com/linchaolong/ApkToolPlus/tree/master/release)      
+在cmd执行下面命令打开GUI     
+```
+java -jar ApkToolPlus_1.0.jar
+```
 [github源代码](https://github.com/linchaolong/ApkToolPlus)   
 [相关介绍](https://blog.csdn.net/qq_30983519/article/details/78646749)     
 
