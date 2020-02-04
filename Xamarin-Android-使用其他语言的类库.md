@@ -1,5 +1,6 @@
 ## 思路
 #### 1.找胶水项目     
+即该目标库针对.net的“翻译”项目     
 比如：     
 [Xamarin.Android.OpenCV](https://github.com/jeremy-ellis-tech/Xamarin.Android.OpenCV)    
 [opencvsharp](https://github.com/shimat/opencvsharp)    
@@ -16,4 +17,4 @@ Binding项目会生成.dll文件，就可以被Xamarin.Android项目引用了
 比如：    
 [MixedProcessing](https://github.com/jeremy-ellis-tech/Xamarin.Android.OpenCV/blob/master/src/OpenCV.SDKDemo/MixedProcessing)    
 [FaceDetect](https://github.com/jeremy-ellis-tech/Xamarin.Android.OpenCV/tree/master/src/OpenCV.SDKDemo/FaceDetect/)    
-#### 4.源代码编译成.net standard
+#### 4.源代码编译成.net standard项目
