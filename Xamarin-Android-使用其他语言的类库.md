@@ -19,4 +19,4 @@ Binding项目会生成.dll文件，就可以被Xamarin.Android项目引用了
 [MixedProcessing](https://github.com/jeremy-ellis-tech/Xamarin.Android.OpenCV/blob/master/src/OpenCV.SDKDemo/MixedProcessing)    
 [FaceDetect](https://github.com/jeremy-ellis-tech/Xamarin.Android.OpenCV/tree/master/src/OpenCV.SDKDemo/FaceDetect/)    
 #### 4..net framework/.net core
-将项目编译成.net standard项目      
+找到源代码，右键属性，将项目编译成.net standard项目      
