@@ -1,3 +1,4 @@
+以MainActivity 为例，其他Activity是一样的     
 在 MainActivity 中设置Theme为`@android:style/Theme.NoTitleBar.Fullscreen`     
 ```
 [Activity(Label = "@string/app_name", Theme = "@android:style/Theme.NoTitleBar.Fullscreen", MainLauncher = true)]
