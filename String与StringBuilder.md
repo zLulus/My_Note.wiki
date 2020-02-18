@@ -10,3 +10,36 @@ StringBuilder sb = new StringBuilder(20);　　//指定分配大小
 sb.Append('abc');　　//分配到堆区
 sb.Append('def');　　//不会被销毁，而是直接追加到后面。
 ```     
+
+做了一个测试
+```C#
+var count = 100000;
+var addStr = "1234567890";
+Stopwatch stopwatch = new Stopwatch();
+
+stopwatch.Start();
+StringBuilder stringBuilder = new StringBuilder();
+for (int i = 0; i < count; i++)
+{
+	stringBuilder.Append(addStr);
+}
+var a = stringBuilder.ToString();
+stopwatch.Stop();
+var t1= stopwatch.ElapsedMilliseconds;
+Console.WriteLine($"StringBuilder耗时:{t1}");
+
+stopwatch.Restart();
+var s = "";
+for (int i = 0; i < count; i++)
+{
+	s += addStr;
+}
+stopwatch.Stop();
+var t2 = stopwatch.ElapsedMilliseconds;
+Console.WriteLine($"String耗时:{t2}");
+```
+结果差距非常大，StringBuilder耗时为2，String耗时32784左右    
+
+
+#### 示例代码
+[UseStringDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseString/UseStringDemo.cs)
