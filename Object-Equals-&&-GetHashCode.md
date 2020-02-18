@@ -17,6 +17,9 @@ If you override the GetHashCode method, you should also override Equals, and vic
 .NET Framework不保证GetHashCode方法的默认实现，并且此方法返回的值在.NET Framework版本和平台（例如32位和64位平台）之间可能有所不同。     
 哈希码不是永久值，因此请勿序列化，将哈希值存储在数据库中等。     
 
+#### 示例代码
+[UseEqualsAndHashCodesDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseEqualsAndHashCodes/UseEqualsAndHashCodesDemo.cs)
+
 #### 参考资料
 [Object.GetHashCode 方法](https://docs.microsoft.com/zh-cn/dotnet/api/system.object.gethashcode?view=netframework-4.8&WT.mc_id=DT-MVP-5003010)    
 [GetHashCode 要你到底何用](https://blog.csdn.net/xiaof_90/article/details/52037462)     
