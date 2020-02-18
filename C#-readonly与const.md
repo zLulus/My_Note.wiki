@@ -11,7 +11,7 @@ readonly：
 static 定义的是静态变量.可以在外部改变它的值。   
 #### const和static readonly
 const和static readonly的确非常像：通过类名而不是对象名进行访问，在函数中只读等等。在多数情况下能混用。    
-二者本质的差别在于，const的值是在编译期间确定的，因此只能在声明时通过常量表达式指定其值。而static，readonly是在运行时计算出其值的，所以还能通过静态构造函数来赋值。      
+二者本质的差别在于，const的值是在编译期间确定的，因此只能在声明时通过常量表达式指定其值。而static readonly是在运行时计算出其值的，所以还能通过静态构造函数来赋值。      
 
 #### 参考资料
 [Const vs Readonly in C#](https://www.c-sharpcorner.com/UploadFile/b1df45/const-vs-readonly-in-C-Sharp/)     
