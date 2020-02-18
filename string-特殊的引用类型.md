@@ -17,8 +17,10 @@ Console.WriteLine("after str1 changed... str2 = " + str2);//I am a number
 string str3 = "I am a number";
 bool r = str2 == str3;
 bool r2 = str2.Equals(str3);
+bool r3 = Object.ReferenceEquals(str2, str3);
 Console.WriteLine(r);//true
 Console.WriteLine(r2);//true
+Console.WriteLine(r3);//true
 ```
 
 #### 示例代码
