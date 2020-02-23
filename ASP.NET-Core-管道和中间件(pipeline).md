@@ -88,7 +88,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 执行情况如下：    
 ![485374-20190419114423096-1026323478](https://user-images.githubusercontent.com/19277908/74697972-328a0e80-51f4-11ea-8726-45f2abfde522.png)        
 
-
+#### 实现记录方法
 
 #### 参考资料
 [官方资料](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/middleware/?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)                     
