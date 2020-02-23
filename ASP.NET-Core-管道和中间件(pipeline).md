@@ -89,6 +89,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 ![485374-20190419114423096-1026323478](https://user-images.githubusercontent.com/19277908/74697972-328a0e80-51f4-11ea-8726-45f2abfde522.png)        
 
 #### 实现：记录方法的执行时间等信息
+.net core有实现好的方法[.NET Core 和 ASP.NET Core 中的日志记录](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/logging/?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)     
 原理：     
 1.自定义计时中间件，在进入管道时（next()方法之前）开始计时，在离开管道时（next()之后）停止计时     
 2.自定义豁免Attribute，以[AOP](https://github.com/zLulus/My_Note/wiki/AOP-Aspect-oriented-programming(%E9%9D%A2%E5%90%91%E5%88%87%E9%9D%A2%E7%BC%96%E7%A8%8B))的方式，豁免不需要计时中间件的方法     
