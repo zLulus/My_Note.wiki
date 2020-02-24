@@ -60,14 +60,14 @@ var _logService = serviceProvider.GetService<ILogService>();
 _logService.Log(context);
 ```
 #### 如何替换其他容器
-根据第三方的说明文档修改，不同的.net core版本方式不同    
-#### 参考资料
-[在 ASP.NET Core 依赖注入](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)     
+根据第三方的说明文档修改，不同的.net core版本方式不同      
 #### 示例代码
 [asp .net core依赖注入-Services](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNetCore/CoreWebsite.Api/Services)   
 [asp .net core依赖注入-Startup](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite.Api/Startup.cs)    
 [asp .net core依赖注入-LogController](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite.Api/Controllers/LogController.cs)    
 [.net core console依赖注入](https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibraryForDotNetCore/UseDependencyInjection)    
+#### 参考资料
+[在 ASP.NET Core 依赖注入](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)   
 
 ## Castle Windsor
 依赖注入可以有很多种实现，Castle Windsor是依赖注入的其中一种实现    
