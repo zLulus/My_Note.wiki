@@ -1,4 +1,5 @@
 ## .net core 自带的依赖注入 
+实际上依赖注入可用于 .NET Core 的 Console app/asp .net core...
 #### 注册
 在.Net Core里提供了默认的依赖注入容器IServiceCollection，它是一个轻量级容器。核心组件为两个`IServiceCollection`和`IServiceProvider`，IServiceCollection负责注册，IServiceProvider负责提供实例      
 使用两个核心组件前导入命名空间Microsoft.Extensions.DependencyInjection      
