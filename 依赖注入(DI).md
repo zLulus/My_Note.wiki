@@ -10,8 +10,17 @@
 #### 容器
 容器是一个依赖反转工厂，管理所有的依赖     
 容器的主要职责有两个：绑定服务与实例之间的关系（控制生命周期）。获取实例并对实例进行管理（创建和销毁）     
+## 生命周期
+依赖注入框架（DI）支持三种生命周期管理模式
+1.Singleton    
+单例模式，服务在第一次请求时被创建，其后的每次请求都沿用这个已创建的服务。我们不用再自己写单例了。   
+2.Scoped  
+作用域模式，服务在每次请求时被创建，整个请求过程中都贯穿使用这个创建的服务。比如Web页面的一次请求。   
+3.Transient    
+瞬态模式，服务在每次请求时被创建，它最好被用于轻量级无状态服务。    
 
 #### 参考资料
 [Inversion of Control Containers and the Dependency Injection pattern](https://martinfowler.com/articles/injection.html)     
 [IOC是什么意思！？](https://www.zhihu.com/question/335362570)    
-[深入理解ASP.NET Core依赖注入](https://mp.weixin.qq.com/s/1BNbfuIk9uXkoP-bLpcL-A)
+[07、NetCore2.0依赖注入（DI）之生命周期](https://www.cnblogs.com/netcore2/p/7419045.html)    
+[Console app 里的依赖注入及其实例生命周期](https://www.cnblogs.com/Ricky81317/p/6119918.html)    
