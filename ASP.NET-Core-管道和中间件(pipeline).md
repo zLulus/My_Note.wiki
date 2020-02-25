@@ -93,7 +93,8 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 原理：     
 1.自定义计时中间件，在进入管道时（next()方法之前）开始计时，在离开管道时（next()之后）停止计时     
 2.自定义豁免Attribute，以[AOP](https://github.com/zLulus/My_Note/wiki/AOP-Aspect-oriented-programming(%E9%9D%A2%E5%90%91%E5%88%87%E9%9D%A2%E7%BC%96%E7%A8%8B))的方式，豁免不需要计时中间件的方法     
-豁免Attribute的实现，是在管道计时中间件里面，查询当前方法的Attribute列表中是否存在豁免Attribute，如果是，则不进行计时操作          
+豁免Attribute的实现，是在管道计时中间件里面，查询当前方法的Attribute列表中是否存在豁免Attribute，如果是，则不进行计时操作    
+[示例代码](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore/CoreWebsite.Api/Startup.cs)         
 
 #### 参考资料
 [官方资料](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/middleware/?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)                     
