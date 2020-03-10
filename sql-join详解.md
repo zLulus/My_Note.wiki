@@ -33,14 +33,39 @@ select Article.Id,Article.Name,ArticleComment.Id as 'ArticleCommentId',ArticleCo
 from Article
 join ArticleComment on Article.Id=ArticleComment.ArticleId
 ```
+结果：
 
 #### left join(左连接) 
+```sql
+select Article.Id,Article.Name,ArticleComment.Id as 'ArticleCommentId',ArticleComment.[Content],ArticleComment.ArticleId 
+from Article
+left join ArticleComment on Article.Id=ArticleComment.ArticleId
+```
+结果：
 
 #### right join(右连接)
+```sql
+select Article.Id,Article.Name,ArticleComment.Id as 'ArticleCommentId',ArticleComment.[Content],ArticleComment.ArticleId 
+from Article
+right join ArticleComment on Article.Id=ArticleComment.ArticleId
+```
+结果：
 
 #### full join(全连接)
+```sql
+select Article.Id,Article.Name,ArticleComment.Id as 'ArticleCommentId',ArticleComment.[Content],ArticleComment.ArticleId 
+from Article
+full join ArticleComment on Article.Id=ArticleComment.ArticleId
+```
+结果：
 
 #### 非等连接
+```sql
+select Article.Id,Article.Name,ArticleComment.Id as 'ArticleCommentId',ArticleComment.[Content],ArticleComment.ArticleId 
+from Article
+join ArticleComment on Article.Id!=ArticleComment.ArticleId
+```
+结果：
 
 ## 技巧
 [sql Left right join 多表 注意表的连接顺序](https://github.com/zLulus/My_Note/wiki/sql-Left-right-join-%E5%A4%9A%E8%A1%A8-%E6%B3%A8%E6%84%8F%E8%A1%A8%E7%9A%84%E8%BF%9E%E6%8E%A5%E9%A1%BA%E5%BA%8F)
