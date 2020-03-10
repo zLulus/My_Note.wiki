@@ -1,5 +1,30 @@
+## Windows系统搭建vpn
+国外服务器下载Shadowsocks Server:    
+链接：https://pan.baidu.com/s/1zf-q6KRutbkF7lclGOEGGg    
+提取码：ykdb      
+编辑config.json这个文件     
+```json
+{
+ "server":"localhost",
+ "server_port":1125,//你的端口
+ "local_address":"::",
+ "local_port":1080,
+ "password":"xixihaha^_^",//你的密码
+ "timeout":600,
+ "method":"chacha20",//加密方式
+ "http_proxy": false,
+ "auth": false
+}
+```
+编辑好了就保存，之后`运行shadowsocks-server.bat`这个文件     
+服务器配置：   
+1.云平台配置对应端口：网络安全组-安全规则    
+2.设置防火墙：[操作链接](http://www.xitongcheng.com/jiaocheng/win10_article_12908.html)      
+
+#### 其他
 Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
-    
+
+## ubuntu系统搭建vpn    
 以下讲的是ubuntu系统搭建vpn    
 大部分内容来自      
 [ssr_install](https://github.com/huanghuixin1/ssr_install)      
