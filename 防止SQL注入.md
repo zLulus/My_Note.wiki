@@ -28,5 +28,6 @@ reader.Close();
 （4）正则表达式验证、对字符串进行过滤    
 
 #### 参考资料
+[使用StringBuilder与SqlParameter](https://www.cnblogs.com/Lulus/p/7874190.html)    
 [如何从根本上防止 SQL 注入？](https://www.zhihu.com/question/22953267)    
 [SQL参数化查询](https://blog.csdn.net/zyw_anquan/article/details/22178821)     
