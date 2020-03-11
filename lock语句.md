@@ -13,7 +13,7 @@ Parallel.For(0, customerCount, (i) =>
 	TryToBuyGoods(customerCount);
 });
 ```
-加lock的写法：    
+加lock的写法：(实际上转为单线程)    
 ```C#
 Parallel.For(0, customerCount, (i) =>
 {
@@ -23,7 +23,7 @@ Parallel.For(0, customerCount, (i) =>
 	}
 });
 ```
-加Monitor的写法：    
+加Monitor的写法：(实际上转为单线程)    
 ```C#
 Parallel.For(0, customerCount, (i) =>
 {
@@ -39,6 +39,23 @@ Parallel.For(0, customerCount, (i) =>
 			System.Threading.Monitor.Exit(inStockLock);
 	}
 });
+```
+```C#
+private void TryToBuyGoods(int customerCount)
+{
+	var buyCustomer = Customers[random.Next(0, customerCount)];
+	var sleepTime = random.Next(1000, 10000);
+	if (inStock > 0)
+	{
+		//模拟购物业务逻辑处理时间(占用资源)
+		Thread.Sleep(sleepTime);
+		inStock--;
+		//上述流程是先处理一系列业务逻辑，后减库存，在不加lock的情况下会出现超卖现象
+		//建议的逻辑是，先减库存-处理业务逻辑-后续库存不足，恢复库存，并提示用户“购买失败”
+		Console.WriteLine($"顾客{buyCustomer.Name}购买了一件商品");
+	}
+	//Console.WriteLine($"当前库存:{inStock}");
+}
 ```
 结果如下：    
 ![1](https://user-images.githubusercontent.com/19277908/76388551-50651200-6361-11ea-8472-13121540b14d.png)    
