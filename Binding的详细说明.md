@@ -1,3 +1,24 @@
+## 绑定目标
+#### 后台属性
+```C#
+Text="{Binding Name}"
+```
+Name为后台的属性   
+
+#### 控件属性
+```C#
+Text="{Binding ElementName=XXX,Path=A.B.C.D….}"
+```
+ElementName选择控件名称    
+Path是控件的属性（可以一直“点”，直到目标属性）    
+
+#### 资源
+```C#
+Template="{StaticResource CheckBoxControlTemplate}"
+```
+CheckBoxControlTemplate为静态资源   
+
+## 绑定模式
 ```C#
 <DataGridTextColumn Width="*" Header=" 组合规则名称 " Binding="{Binding ComRuleNameBinding,Mode=TwoWay,UpdateSourceTrigger =PropertyChanged}"/>    
 ```
@@ -18,7 +39,7 @@ Explicit：源不会更新除非你手动来操作
 LostFocus：一旦目标控件失去焦点，源就会被更新    
 PropertyChanged：一旦绑定的属性值改变，源会立即更新    
 
-#### 分清概念
+## 分清概念
 绑定可以绑定属性/字段    
 是否绑定成功，是否显示，由访问权限（public,protected,private,internal）等决定   
 
