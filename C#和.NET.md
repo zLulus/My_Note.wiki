@@ -2,22 +2,20 @@
 
 1、.net(dot net)
 
-　　.net是一个平台，抽象的平台概念。
+.net是一个平台，抽象的平台概念。
 
-　　实现形式是库：①定义了基本的类型(通用类型系统CTS，common type system)。
+实现形式是库：
 
-　　　　　　　　   ②包含.net公共语言运行库(CLR，common language runtime，负责管理用.net库开发的所有应用程序的运行)。
+①定义了基本的类型(通用类型系统CTS，common type system)。
 
-　　核心是.net framework
+ ②包含.net公共语言运行库(CLR，common language runtime，负责管理用.net库开发的所有应用程序的运行)。
 
-　　　　NET Framework包括两个关键组成元素：
+核心是.net framework，NET Framework包括两个关键组成元素：
 
-                   a.Common Language Runtime，公共语言运行时（CLR）-提供内在管理，代码安全性检测等功能。
+a.Common Language Runtime，公共语言运行时（CLR）-提供内在管理，代码安全性检测等功能。
 
-                   b..NET Framework Class Library，.NET框架类库（FLC）-提供大量应用类库，提高开发效率　。
-
+b..NET Framework Class Library，.NET框架类库（FLC）-提供大量应用类库，提高开发效率　。
  
-
 2、C#(C sharp)
 
 　　C#是一个程序设计语言，仅仅是一个语言，是运行在.net CLR上的，用于创建应用程序的高级语言。
