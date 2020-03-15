@@ -6,7 +6,7 @@
 
 　　实现形式是库：①定义了基本的类型(通用类型系统CTS，common type system)。
 
-　　　　　　　　   ②包含.net公共语言运行库(CLK，common language runtime，负责管理用.net库开发的所有应用程序的运行)。
+　　　　　　　　   ②包含.net公共语言运行库(CLR，common language runtime，负责管理用.net库开发的所有应用程序的运行)。
 
 　　核心是.net framework
 
