@@ -1,4 +1,4 @@
-Equals:值类型比较数值。引用类型比较地址。String是特殊的引用类型，比较数值。      
+Equals:值类型比较数值。引用类型比较地址。String是特殊的引用类型，比较数值。（值类型的基类ValueType 重写了Equals方法，实现了内容的比较。）      
 GetHashCode:获得当前对象的哈希代码。    
 
 #### GetHashCode有什么用    
