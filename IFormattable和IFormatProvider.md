@@ -1,4 +1,4 @@
-IFormattable和IFormatProvider用于`格式化输出`，比如日期格式（2020/3/18 19:56:29、2020年3月18日）、数字格式（小数位）、其他需要规范输出的应用场景。        
+IFormattable和IFormatProvider用于`格式化输出`，比如日期格式（2020/3/18 19:56:29、2020年3月18日）、数字格式（小数位、数值类型decimal/float/double）、其他需要规范输出的应用场景。        
 IFormattable 接口将对象的值格式化为字符串表示形式。    
 IFormatProvider 接口检索对象以控制格式化。    
 
@@ -16,8 +16,7 @@ public class Temperature : IFormattable
 	public Temperature(decimal temperature)
 	{
 		if (temperature < -273.15m)
-			throw new ArgumentOutOfRangeException(String.Format("{0}低于绝对零度",
-												  temperature));
+			throw new ArgumentOutOfRangeException(String.Format("{0}低于绝对零度",temperature));
 		this.temp = temperature;
 	}
 
@@ -93,8 +92,7 @@ public class Temperature
 	public Temperature(decimal temperature)
 	{
 		if (temperature < -273.15m)
-			throw new ArgumentOutOfRangeException(String.Format("{0}低于绝对零度.",
-												  temperature));
+			throw new ArgumentOutOfRangeException(String.Format("{0}低于绝对零度.",temperature));
 		this.temp = temperature;
 	}
 }
