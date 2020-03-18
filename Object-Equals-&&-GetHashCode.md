@@ -18,7 +18,7 @@ If you override the GetHashCode method, you should also override Equals, and vic
 哈希码不是永久值，因此请勿序列化，将哈希值存储在数据库中等。     
 
 #### Object.ReferenceEquals静态方法
-Object.ReferenceEquals静态方法比较的是引用地址    
+Object.ReferenceEquals静态方法比较的是引用地址，是高效调用实例Equals方法    
 
 #### 示例代码
 [UseEqualsAndHashCodesDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseEqualsAndHashCodes/UseEqualsAndHashCodesDemo.cs)
