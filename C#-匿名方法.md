@@ -2,19 +2,19 @@
 在匿名方法中，不需要指定返回类型，它是从方法主体内的 return 语句推断的。    
 
 ```C#
-delegate void NumberChanger(int n);
+delegate void WriteResult(string str);
 
 public static void Run1()
 {
 	Console.WriteLine("Run1");
 	// 使用匿名方法创建委托实例
-	NumberChanger nc = delegate (int x)
+	WriteResult nc = delegate (string str)
 	{
-		Console.WriteLine("Anonymous Method: {0}", x);
+		Console.WriteLine("Anonymous Method Write Result: {0}", str);
 	};
 
 	// 使用匿名方法调用委托
-	nc(10);
+	nc("Test Anonymous Method");
 }
 ```
 
