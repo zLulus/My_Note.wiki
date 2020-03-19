@@ -137,3 +137,6 @@ private View comAdapter_OnGetView(int position, View convertView, ViewGroup pare
 }
 
 ```
+
+#### 参考资料 
+[C# 泛型（Generic）](https://www.w3cschool.cn/csharp/csharp-generic.html)    
