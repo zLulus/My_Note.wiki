@@ -1,4 +1,4 @@
-摘抄自[C# 动态绑定](https://www.w3cschool.cn/csharp/csharp-dynamic-binding.html)
+摘抄自[C# 动态绑定](https://www.w3cschool.cn/csharp/csharp-dynamic-binding.html)、[C# var](https://www.w3cschool.cn/csharp/csharp-var.html)
 
 `动态绑定会将类型，成员和操作的解析过程从编译时延迟到运行时`    
 使用上下文关键字 `dynamic` 声明动态类型   
@@ -19,7 +19,7 @@ short j = d; // throws RuntimeBinderException
 ```
 
 #### var vs dynamic
-`var 使编译器找出类型，本身类型是确定的`    
+`var 使编译器找出类型，本身类型是确定的`，编译器可以从初始化表达式推断类型     
 `dynamic使运行时确定类型`     
 ```C#
 dynamic x = "hello"; // Static type is dynamic, runtime type is string
