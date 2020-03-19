@@ -29,6 +29,8 @@ private dynamic CaculateByDynamic(int number)
     };
 }
 ```
+#### 参考资料
+[C# 匿名类型](https://www.w3cschool.cn/csharp/csharp-anonymous-types.html)   
 
 ### ref&out
 ##### ref
