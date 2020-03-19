@@ -30,3 +30,7 @@ private static void Parse(object obj, IEnumerable<PropertyInfo> properties, Data
     }
 }
 ```
+
+#### 参考资料
+[C# 反射（Reflection）](https://www.w3cschool.cn/csharp/csharp-reflection.html)   
+[C# 泛型（Generic）](https://www.w3cschool.cn/csharp/csharp-generic.html)    
