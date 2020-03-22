@@ -60,6 +60,8 @@ EventTrigger
 	</CheckBox.Resources>
 </CheckBox>
 ```
+#### 效果
+![20200322_205256](https://user-images.githubusercontent.com/19277908/77249899-328a8d80-6c3c-11ea-8b92-373e568ea63c.gif)       
 
 ## DataTrigger
 根据值，设置对应的效果    
@@ -139,7 +141,7 @@ MultiTrigger是在满足一组条件时应用属性值或执行操作的触发�
 	<CheckBox Content="欲辨已忘言。"/>
 </StackPanel>
 ```
-实现效果    
+#### 效果  
 ![20200322_204159](https://user-images.githubusercontent.com/19277908/77249665-a7f55e80-6c3a-11ea-8a50-9fe7231ad2d9.gif)    
 #### 参考资料
 [MultiTrigger 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.windows.multitrigger?view=netframework-4.8&WT.mc_id=DT-MVP-5003010)    
