@@ -5,6 +5,23 @@ DataTrigger
 MultiDataTrigger   
 EventTrigger   
 
+## Trigger
+```C#
+<Grid>
+	<Grid.Resources>
+		<Style x:Key="ButtonStyle" TargetType="Button">
+			<Setter Property="Foreground" Value="DarkOrange"></Setter>
+			<Style.Triggers>
+				<Trigger Property="IsMouseOver" Value="True">
+					<Setter Property="Foreground" Value="DarkRed"></Setter>
+				</Trigger>
+			</Style.Triggers>
+		</Style>
+	</Grid.Resources>
+	<Button Content="鼠标滑过时，修改字体颜色" Style="{StaticResource ButtonStyle}"></Button>
+</Grid>
+```
+
 ## EventTrigger
 指定触发的事件，触发事件之后执行的内容，这里写了两个动画效果   
 ```C# 
@@ -42,23 +59,6 @@ EventTrigger
 		</Style>
 	</CheckBox.Resources>
 </CheckBox>
-```
-
-## Trigger
-```C#
-<Grid>
-	<Grid.Resources>
-		<Style x:Key="ButtonStyle" TargetType="Button">
-			<Setter Property="Foreground" Value="DarkOrange"></Setter>
-			<Style.Triggers>
-				<Trigger Property="IsMouseOver" Value="True">
-					<Setter Property="Foreground" Value="DarkRed"></Setter>
-				</Trigger>
-			</Style.Triggers>
-		</Style>
-	</Grid.Resources>
-	<Button Content="鼠标滑过时，修改字体颜色" Style="{StaticResource ButtonStyle}"></Button>
-</Grid>
 ```
 
 ## DataTrigger
@@ -109,5 +109,40 @@ EventTrigger
 #### 效果
 ![1](https://user-images.githubusercontent.com/19277908/34460116-548c1754-ee40-11e7-877c-3249d125c84c.png)     
 
+## MultiTrigger
+MultiTrigger是在满足一组条件时应用属性值或执行操作的触发器     
+在`MultiTrigger.Conditions`中填写`多个`触发条件，触发条件`同时满足`时，执行`MultiTrigger.Setters`中的内容   
+```C#
+<Style TargetType="CheckBox" >
+	<Style.Triggers>
+		<MultiTrigger >
+			<MultiTrigger.Conditions>
+				<Condition Property="IsChecked"
+						   Value="true" />
+				<Condition Property="Content" 
+						   Value="飞鸟相与还。"/>
+			</MultiTrigger.Conditions>
+
+			<MultiTrigger.Setters>
+				<Setter Property="FontSize" Value="20" />
+				<Setter Property="Foreground" Value="Blue" />
+			</MultiTrigger.Setters>
+		</MultiTrigger>
+	</Style.Triggers>
+</Style>
+```
+```C#
+<StackPanel Grid.Row="1">
+	<CheckBox Content="山气日夕佳，"/>
+	<CheckBox Content="飞鸟相与还。"/>
+	<CheckBox Content="此中有真意，"/>
+	<CheckBox Content="欲辨已忘言。"/>
+</StackPanel>
+```
+实现效果    
+![20200322_204159](https://user-images.githubusercontent.com/19277908/77249665-a7f55e80-6c3a-11ea-8a50-9fe7231ad2d9.gif)    
+#### 参考资料
+[MultiTrigger 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.windows.multitrigger?view=netframework-4.8&WT.mc_id=DT-MVP-5003010)    
+
 #### 示例代码
-https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Trigger  
+[Trigger](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Trigger)  
