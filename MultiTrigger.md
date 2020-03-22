@@ -1,6 +1,7 @@
-在满足一组条件时应用属性值或执行操作的触发器     
-在`MultiTrigger.Conditions`中填写多个触发条件，触发条件`同时满足`时，执行`MultiTrigger.Setters`中的内容   
+MultiTrigger是在满足一组条件时应用属性值或执行操作的触发器     
+在`MultiTrigger.Conditions`中填写`多个`触发条件，触发条件`同时满足`时，执行`MultiTrigger.Setters`中的内容   
 
+举个栗子：    
 ```C#
 <Style TargetType="CheckBox" >
 	<Style.Triggers>
