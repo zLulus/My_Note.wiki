@@ -107,7 +107,7 @@ EventTrigger
 </Grid>
 ```
 #### 效果
-![1](https://user-images.githubusercontent.com/19277908/34460116-548c1754-ee40-11e7-877c-3249d125c84c.png)     
+![QQ图片20200322204957](https://user-images.githubusercontent.com/19277908/77249825-aa0bed00-6c3b-11ea-9d1a-70044058fddc.png)       
 
 ## MultiTrigger
 MultiTrigger是在满足一组条件时应用属性值或执行操作的触发器     
