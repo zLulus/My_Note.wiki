@@ -4,7 +4,7 @@
 数字化测绘数据  
 实验观测数据   
 社会经济数据   
-社会经济数据  
+各种文字报告和立法文件    
 #### 参考资料
 [GIS数据来源](https://www.jianshu.com/p/6cee8c11f014)  
 [GIS数据源](https://malagis.com/gis-data-sources.html)    
