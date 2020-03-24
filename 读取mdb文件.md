@@ -1,6 +1,7 @@
 OdbcConnection、OleDbConnection均可读取mdb文件   
 
 ## OleDbConnection
+```C#
 private static void UseOleDbConnection(string filePath,string sql)
 {
 	var myConnectionString = @"Provider=Microsoft.Jet.OLEDB.4.0;" +
@@ -45,8 +46,8 @@ private static void UseOdbcConnection(string filePath, string sql)
 ```
 
 ## ODBC & Ole Db
-OleDbConnection类的对象连接支持OLE DB的数据库，如Access；而OdbcConnection类的对象连接任何支持ODBC的数据库
-
+OleDbConnection类的对象连接支持OLE DB的数据库，如Access；而OdbcConnection类的对象连接任何支持ODBC的数据库     
+二者的区别和联系：[ODBC、OLEDB和ADO之间的关系 ，以及性能比较](https://www.cnblogs.com/dachuang/p/8615754.html)    
 
 #### 示例代码
 [ReadMdbFileDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibrary/ReadMdbFiles/ReadMdbFileDemo.cs)   
