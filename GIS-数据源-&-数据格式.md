@@ -14,7 +14,7 @@
 
 有意思的是这种格式间的壁垒，却让有心之人嗅到了商机，从而很多格式转换工具被开发出来，比如著名的 `FME(Feature Manipulate Engine)`，支持`100多种不同 GIS 空间数据格式之间的转换`     
 
-![v2-8d67300dcc36b8a1c3f6a711037b5fc6_720w](https://user-images.githubusercontent.com/19277908/77379873-b2664400-6d71-11ea-80df-b3826b159532.jpg)    
+![1](https://user-images.githubusercontent.com/19277908/77380182-67006580-6d72-11ea-80ca-defa3da26846.png)     
 
 #### 本质
 透过现象看本质，`数据模型决定数据结构，数据格式又是根据数据结构设计的。`   
