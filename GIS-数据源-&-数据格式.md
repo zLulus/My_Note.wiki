@@ -11,7 +11,8 @@
 
 ## GIS数据格式
 #### 文件型数据源
-
+![QQ图片20200324092748](https://user-images.githubusercontent.com/19277908/77379292-40412f80-6d70-11ea-903a-f6f8fad4141a.png)    
+![QQ图片20200324092821](https://user-images.githubusercontent.com/19277908/77379295-420af300-6d70-11ea-9a3b-1b6d9bbbf20e.png)   
 #### 数据库型数据源
 Oracle   
 Sql Server  
