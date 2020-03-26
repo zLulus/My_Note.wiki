@@ -32,15 +32,19 @@ select max(id) from tableName
 
 #### 获取表的字段列表
 ```C#
-var lst = new List<string>();
-var sql = "select * from " + tableName + " where 1<0";
-using (var cmd = new MySqlCommand(sql, _con))
+string conn= "Server=address;Database=dataBaseName;Uid=username;Pwd=password;";
+using(var _con= new MySqlConnection(conn))
 {
-	using (var r = cmd.ExecuteReader())
+	var lst = new List<string>();
+	var sql = "select * from " + tableName + " where 1<0";
+	using (var cmd = new MySqlCommand(sql, _con))
 	{
-		for (int i = 0; i < r.FieldCount; ++i)
+		using (var r = cmd.ExecuteReader())
 		{
-			lst.Add(r.GetName(i));
+			for (int i = 0; i < r.FieldCount; ++i)
+			{
+				lst.Add(r.GetName(i));
+			}
 		}
 	}
 }
