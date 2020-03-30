@@ -31,5 +31,5 @@ hostMapControl.Child = showMapControl;
 ```
 
 ## 示例代码
-[LoadMap]()    
+[LoadMap](https://github.com/zLulus/NotePractice/blob/dev3/WPF/SuperMapWpfDemo/LoadMapWindow.xaml.cs)    
 官方示例在`\SampleCode\Constrols\ControlsInteractionWPF\ControlsInteractionWPF.csproj`    
