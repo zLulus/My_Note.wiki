@@ -129,7 +129,22 @@ private static int ExecuteNonQuery(string sql, IEnumerable<MySqlParameter> param
 #### 通过生成文件导入数据库
 mysql支持把csv文件倒入到数据库      
 生成csv文件的时候，不需要特别生成一行头文件，每行生成的数据直接用 ',' 分隔就行，一行代表数据库的一条记录，所以生成csv文件时候，注意`数据的顺序`     
+```C#
+MySqlBulkLoader bulk = new MySqlBulkLoader(connection)
+{
+	FieldTerminator = ",",//这个地方字段间的间隔方式，为逗号
+	FieldQuotationCharacter = '"',
+	EscapeCharacter = '"',
+	LineTerminator = "\r\n",//每行
+	FileName = filePath,//文件地址
+	NumberOfLinesToSkip = 0,
+	TableName = tableName,
+};
+bulk.Load();
+```
 
 #### 参考资料
 [MySQL高效的批插入 BULK INSERT](https://blog.csdn.net/atgc/article/details/2039672)    
 [MySql大批量插入数据的方法](https://www.jianshu.com/p/63bd412cb030)    
+[5.12 Using the MySqlBulkLoader Class](https://dev.mysql.com/doc/connector-net/en/connector-net-programming-bulk-loader.html)     
+[MySqlBulkLoader Class](https://dev.mysql.com/doc/dev/connector-net/8.0/html/T_MySql_Data_MySqlClient_MySqlBulkLoader.htm)      
