@@ -121,3 +121,6 @@ private static int ExecuteNonQuery(string sql, IEnumerable<MySqlParameter> param
 	return n;
 }
 ```
+
+#### 参考资料
+[MySQL高效的批插入 BULK INSERT](https://blog.csdn.net/atgc/article/details/2039672)    
