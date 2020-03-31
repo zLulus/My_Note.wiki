@@ -150,4 +150,5 @@ bulk.Load();
 [MySQL高效的批插入 BULK INSERT](https://blog.csdn.net/atgc/article/details/2039672)    
 [MySql大批量插入数据的方法](https://www.jianshu.com/p/63bd412cb030)    
 [5.12 Using the MySqlBulkLoader Class](https://dev.mysql.com/doc/connector-net/en/connector-net-programming-bulk-loader.html)     
-[MySqlBulkLoader Class](https://dev.mysql.com/doc/dev/connector-net/8.0/html/T_MySql_Data_MySqlClient_MySqlBulkLoader.htm)      
+[MySqlBulkLoader Class](https://dev.mysql.com/doc/dev/connector-net/8.0/html/T_MySql_Data_MySqlClient_MySqlBulkLoader.htm)        
+[SqlCommand对象-Transaction事务的使用](https://www.cnblogs.com/lhyqzx/p/6440959.html)    
