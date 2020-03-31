@@ -143,6 +143,9 @@ MySqlBulkLoader bulk = new MySqlBulkLoader(connection)
 bulk.Load();
 ```
 
+#### 示例代码
+[MysqlUseEFDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseEF/MysqlUseEFDemo.cs)
+
 #### 参考资料
 [MySQL高效的批插入 BULK INSERT](https://blog.csdn.net/atgc/article/details/2039672)    
 [MySql大批量插入数据的方法](https://www.jianshu.com/p/63bd412cb030)    
