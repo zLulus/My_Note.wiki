@@ -1,3 +1,4 @@
+#### 逐条录入数据
 ```C#
 /// <summary>
 /// 一条条进行数据录入
@@ -32,7 +33,9 @@ private static int InsertDataTable(string tableName, DataTable dt)
 
 	return totalCount;
 }
-
+```
+#### 拼接sql录入
+```C#
 /// <summary>
 /// 批量数据录入
 /// </summary>
@@ -89,7 +92,9 @@ public static void SqlBulkCopyByDatatable(string tableName, DataTable dt)
 		throw ex;
 	}
 }
-
+```
+公共方法
+```C#
 private static int ExecuteNonQuery(string sql, IEnumerable<MySqlParameter> parameters = null)
 {
 	int n = 0;
@@ -121,6 +126,10 @@ private static int ExecuteNonQuery(string sql, IEnumerable<MySqlParameter> param
 	return n;
 }
 ```
+#### 通过生成文件导入数据库
+mysql支持把csv文件倒入到数据库      
+生成csv文件的时候，不需要特别生成一行头文件，每行生成的数据直接用 ',' 分隔就行，一行代表数据库的一条记录，所以生成csv文件时候，注意`数据的顺序`     
 
 #### 参考资料
 [MySQL高效的批插入 BULK INSERT](https://blog.csdn.net/atgc/article/details/2039672)    
+[MySql大批量插入数据的方法](https://www.jianshu.com/p/63bd412cb030)    
