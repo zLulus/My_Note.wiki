@@ -5,6 +5,10 @@
 [调试](#调试)   
 [示例代码](#示例代码)      
 
+## 概念
+Windows服务是运行在windows后台指定用户下（默认System）的应用程序，它没有标准的UI界面    
+可以设置服务是否与操作系统一起启动，一起关闭。支持三种方式：１)`自动启动`2)`手动启动`３)`禁用`     
+
 ## 创建Windows Service
 选择C#标签的Windows Service项目，并创建     
 ![1](https://user-images.githubusercontent.com/19277908/60756580-84c44980-9fee-11e9-9439-ee925ef8883e.png)   
