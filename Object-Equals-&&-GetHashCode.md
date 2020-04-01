@@ -18,9 +18,9 @@ If you override the GetHashCode method, you should also override Equals, and vic
 哈希码不是永久值，因此请勿序列化，将哈希值存储在数据库中等。     
 
 #### 在 System.Object 中定义的三个比较方法有何异同 
-静态方法 ReferenceEquals 实现了引用比较    
 Object.ReferenceEquals静态方法比较的是引用地址，是高效调用实例Equals方法    
 实例Equals 方法是一个虚方法，默认的实现是引用比较，类型可以根据需要重写实例 Equals方法（值类型的基类ValueType 重写了Equals方法，实现了内容的比较）         
+静态 Equals 方法实现了比较高效地调用实例 Equals 方法的功能     
 
 #### 示例代码
 [UseEqualsAndHashCodesDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseEqualsAndHashCodes/UseEqualsAndHashCodesDemo.cs)
