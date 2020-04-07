@@ -2,6 +2,7 @@
 官网注册、登录，获得下载链接      
 #### 授权
 个人账户/企业账号授权    
+许可授权   
 
 ## ArcGIS Pro SDK
 [ProGuide Installation and Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade)    
