@@ -21,7 +21,14 @@ FROM information_schema.tables
 WHERE (TABLE_SCHEMA = 'your_db_name') AND (TABLE_NAME = 'name_of_table')
 ```
 参考资料：    
-[Check if table exists without using “select from”](https://stackoverflow.com/questions/8829102/check-if-table-exists-without-using-select-from)      
+[Check if table exists without using “select from”](https://stackoverflow.com/questions/8829102/check-if-table-exists-without-using-select-from) 
+
+#### 存在表则删除
+```sql
+drop table if exists tableXXX 
+```     
+参考资料：    
+[如果存在表则删除表然后创建Mysql](https://blog.csdn.net/u014470581/article/details/53763248)    
 
 #### 获得表的自增长id当前最大值
 ```sql
@@ -61,3 +68,15 @@ SELECT ST_AsBinary(g) FROM geom;
 ```
 参考资料:    
 [11.4.8 Fetching Spatial Data](https://dev.mysql.com/doc/refman/8.0/en/fetching-spatial-data.html)
+
+#### 批量更新数据
+```sql
+update targetTableXXX ,(select * from tempTableXXX ) b set BM=b.BM where b.TEMP_ID=targetTableXXX.ID
+```
+```sql
+--子查询Table2和Table3的数据，以更新Table1
+UPDATE Table1 , 
+(  select Table2.MainPro, sum(Table3.Pro1) Pro1Sum, count(Table3.Pro2) Pro2Count from Table2 LEFT JOIN Table3 on Table2.MainPro like CONCAT(Table3.Pro3,'%') GROUP BY Table3.Pro3  ) b 
+set Table1.Pro1 = ..., Table1.Pro2 = ...
+where  Table1.MainPro=b.MainPro
+```
