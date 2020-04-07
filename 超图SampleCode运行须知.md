@@ -2,6 +2,7 @@
 
 #### 设置环境变量
 `系统环境变量`-`Path`    
+注意路径不能有中文    
 ![1](https://user-images.githubusercontent.com/19277908/77498590-eb70e800-6e47-11ea-853e-3aa4f23ed548.png)   
 包含`Bin`(32位)和`Bin_x64`(64位)，截图还包含了SuperMap iDesktop的Bin文件夹   
 ![2](https://user-images.githubusercontent.com/19277908/77498591-ed3aab80-6e47-11ea-9b68-d64710cf6cb8.png)   
