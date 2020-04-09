@@ -7,6 +7,7 @@
 ![4](https://user-images.githubusercontent.com/19277908/78862757-a0e69280-7a27-11ea-8013-daaf82abc0ed.png)   
 右键数据库，`Enable Geodatabase`   
 ![5](https://user-images.githubusercontent.com/19277908/78862765-a217bf80-7a27-11ea-8c51-b6c2facba0af.png)   
+弹窗，选择授权文件`sever10.1.ecp`，完成空间数据库的创建    
 
 ## 创建空间数据表
 1.注册成空间数据表   
@@ -28,3 +29,4 @@
 ![11](https://user-images.githubusercontent.com/19277908/78862794-b0fe7200-7a27-11ea-981f-5cdbf80fe9e1.png)   
 查看数据库，生成了arcgis的系统表   
 ![12](https://user-images.githubusercontent.com/19277908/78862797-b22f9f00-7a27-11ea-941e-c3c54f1861f1.png)   
+至此，可以录入空间数据了    
