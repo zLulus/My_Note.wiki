@@ -1,0 +1,30 @@
+## 创建空间数据库
+打开ArcMap 10.1   
+![1](https://user-images.githubusercontent.com/19277908/78862726-91ffe000-7a27-11ea-8b4e-c9e35fe751c5.png)   
+连接数据库   
+![2](https://user-images.githubusercontent.com/19277908/78862730-94fad080-7a27-11ea-8119-2ff7254c0a52.png)   
+![3](https://user-images.githubusercontent.com/19277908/78862734-962bfd80-7a27-11ea-8b5e-e3b2da558676.png)  
+![4](https://user-images.githubusercontent.com/19277908/78862757-a0e69280-7a27-11ea-8013-daaf82abc0ed.png)   
+右键数据库，`Enable Geodatabase`   
+![5](https://user-images.githubusercontent.com/19277908/78862765-a217bf80-7a27-11ea-8c51-b6c2facba0af.png)   
+
+## 创建空间数据表
+1.注册成空间数据表   
+打开数据库的表列表，右键需要改为空间数据表的表  
+选择`Manage`-`Register with Geodatabase`   
+![6](https://user-images.githubusercontent.com/19277908/78862766-a2b05600-7a27-11ea-8d52-582d6dd8900b.png)   
+选择arcgis的唯一标志，必须为数字型自增长id，可以不为主键   
+![7](https://user-images.githubusercontent.com/19277908/78862767-a348ec80-7a27-11ea-8ec8-9a7d890779eb.png)   
+2.设置坐标系  
+右键，`Properties`   
+![8](https://user-images.githubusercontent.com/19277908/78862768-a3e18300-7a27-11ea-89d6-9dd53eab7389.png)  
+设置坐标系   
+![9](https://user-images.githubusercontent.com/19277908/78862786-ae038180-7a27-11ea-88f4-535ec854aab9.png)   
+3.设置几何类型   
+![10](https://user-images.githubusercontent.com/19277908/78862791-b065db80-7a27-11ea-860f-c6fca1ea4966.png)   
+
+## 查看
+查看空间数据表   
+![11](https://user-images.githubusercontent.com/19277908/78862794-b0fe7200-7a27-11ea-981f-5cdbf80fe9e1.png)   
+查看数据库，生成了arcgis的系统表   
+![12](https://user-images.githubusercontent.com/19277908/78862797-b22f9f00-7a27-11ea-941e-c3c54f1861f1.png)   
