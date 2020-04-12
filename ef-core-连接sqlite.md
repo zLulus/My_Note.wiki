@@ -39,5 +39,8 @@ public void Query()
 }
 ```
 
+#### 示例代码
+[QueryTree](https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibraryForDotNetCore/QueryTree)
+
 #### 参考资料
 [.Net Core EF Core之Sqlite使用及部署](https://www.cnblogs.com/anech/p/6873385.html)    
