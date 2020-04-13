@@ -35,6 +35,7 @@ service mysql restart
 ```
 
 [在Ubuntu16.04下安装mysql](https://blog.csdn.net/xiangwanpeng/article/details/54562362)
+[Ubuntu16.04上安装MySQL（详细过程）](https://blog.csdn.net/weixin_42209572/article/details/98983741)
 编辑文件参考：[linux 用vi命令的使用以及vi编辑后的后续保存退出等相关命令的使用](https://blog.csdn.net/lv_shijun/article/details/70258554)
 
 #### 谷歌云上面的操作
