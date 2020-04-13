@@ -10,10 +10,14 @@ sudo apt install libmysqlclient-dev
 ```
 sudo netstat -tap | grep mysql
 ```
-设置mysql允许远程访问，首先编辑文件/etc/mysql/mysql.conf.d/mysqld.cnf
+编辑文件/etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
+设置mysql允许远程访问
+修改编码方式
+在[mysqld]下添加一行character_set_server=utf8
+
 进入mysql服务，执行授权命令
 ```
 mysql -uroot -p 
