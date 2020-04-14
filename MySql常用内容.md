@@ -71,7 +71,7 @@ SELECT ST_AsBinary(g) FROM geom;
 
 #### 批量更新数据
 ```sql
-update targetTableXXX ,(select * from tempTableXXX ) b set BM=b.BM where b.TEMP_ID=targetTableXXX.ID
+update targetTableXXX ,(select * from tempTableXXX ) b set targetTableXXX.BM=b.BM where b.TEMP_ID=targetTableXXX.ID
 ```
 ```sql
 --子查询Table2和Table3的数据，以更新Table1
