@@ -61,13 +61,14 @@ public class Student : INotifyPropertyChanged
 }
 
 private string name; 
-public string Name; 
+public string Name 
 { 
     get { return name; } 
-    set { 
+    set 
+    { 
            name = value; 
            OnPropertyChanged(new PropertyChangedEventArgs("Name")); 
-        } 
+    } 
 } 
 ```
 
