@@ -23,3 +23,6 @@ menu.Click += (s, e) =>
 myBorder2.ContextMenu = new ContextMenu();
 myBorder2.ContextMenu.Items.Add(menu);
 ```
+
+#### 参考资料
+[ContextMenus](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/ContextMenus)
