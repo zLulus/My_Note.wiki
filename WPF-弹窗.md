@@ -1,7 +1,7 @@
 效果：     
 ![20200417_100025](https://user-images.githubusercontent.com/19277908/79524178-68336280-8092-11ea-8d84-8c28698937ae.gif)    
 
-主窗体打开弹窗
+主窗体打开弹窗ModifyTextDialog   
 ```C#
 private void ModifyTextClick(object sender, RoutedEventArgs e)
 {
