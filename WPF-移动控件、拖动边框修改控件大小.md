@@ -31,6 +31,7 @@
 
 ```C#
 private Element current = new Element();
+
 protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
 {
 	base.OnMouseLeftButtonDown(e);
@@ -43,6 +44,7 @@ protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
 	if (!this.current.IsStretching)
 		this.current.IsDragging = true;
 }
+
 protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
 {
 	base.OnMouseLeftButtonUp(e);
@@ -60,11 +62,14 @@ private void Canvas_MouseMove(object sender, MouseEventArgs e)
 	{
 		//increment z-Order and pass it to the current element, 
 		//so that it stays on top of all other elements
+		//递增z-Order并将其传递给当前元素，以使其停留在所有其他元素的顶部
 		((Border)this.current.InputElement).SetValue(Canvas.ZIndexProperty, this.current.ZIndex++);
 
+		//判断操作类型为拖拽移动
 		if (this.current.IsDragging)
 			Drag(sender);
 
+		//缩放大小
 		if (this.current.IsStretching)
 			Stretch(sender);
 	}
@@ -73,56 +78,72 @@ private void Canvas_MouseMove(object sender, MouseEventArgs e)
 private void border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
 {
 	//capture the last highest z index before pointing to new current element
+	//在指向新的当前元素之前捕获最后的最高z索引
 	int newZIndex = (int)((Border)sender).GetValue(Canvas.ZIndexProperty);
 	this.current.ZIndex = newZIndex > this.current.ZIndex ? newZIndex : this.current.ZIndex;
 
 	//capture the new current element
+	//捕获新的当前元素
 	this.current.InputElement = (IInputElement)sender;
 }
+
 private void border_MouseLeave(object sender, MouseEventArgs e)
 {
 	if (e.LeftButton == MouseButtonState.Pressed)
 		return;
 
 	// get coordinates
+	//获得坐标
+	//计算Border
 	Border border = (Border)sender;
 	var rightLimit = border.ActualWidth - border.Padding.Right;
 	var bottomLimit = border.ActualHeight - border.Padding.Bottom;
+	//获得鼠标点击(与特定元素的相对位置)
 	var x = Mouse.GetPosition((IInputElement)sender).X;
 	var y = Mouse.GetPosition((IInputElement)sender).Y;
 
 	// figure out stretching directions - only to Right, Bottom 
+	//找出缩放的方向-仅向右方、底部
 	bool stretchRight = (x >= rightLimit && x < border.ActualWidth) ? true : false;
 	bool stretchBottom = (y >= bottomLimit && y < border.ActualHeight) ? true : false;
 
 	// update current element
+	//更新当前元素
 	this.current.InputElement = (IInputElement)sender;
 	this.current.X = x;
 	this.current.Y = y;
+	//默认为“缩放”操作
 	this.current.IsStretching = true;
 
 	//set cursor to show stretch direction 
+	//设置光标显示
+	//右&底部，光标显示右下箭头
 	if (stretchRight && stretchBottom)
 	{
 		this.Cursor = Cursors.SizeNWSE;
 		return;
 	}
+	//右
 	else if (stretchRight && !stretchBottom)
 	{
 		this.Cursor = Cursors.SizeWE;
 		return;
 	}
+	//底部
 	else if (stretchBottom && !stretchRight)
 	{
 		this.Cursor = Cursors.SizeNS;
 		return;
 	}
+	//非缩放操作，显示箭头光标，设置IsStretching=false
 	else //no stretch
 	{
 		this.Cursor = Cursors.Arrow;
 		this.current.IsStretching = false;
 	}
+
 }
+
 private void border_MouseEnter(object sender, MouseEventArgs e)
 {
 	Border border = (Border)sender;
@@ -137,6 +158,10 @@ private void border_MouseEnter(object sender, MouseEventArgs e)
 		this.Cursor = Cursors.Arrow;
 }
 
+/// <summary>
+/// 拖拽移动
+/// </summary>
+/// <param name="sender"></param>
 private void Drag(object sender)
 {
 	this.Cursor = Cursors.Hand;
@@ -164,6 +189,11 @@ private void Drag(object sender)
 	current.X = newX;
 	current.Y = newY;
 }
+
+/// <summary>
+/// 缩放大小
+/// </summary>
+/// <param name="sender"></param>
 private void Stretch(object sender)
 {
 
@@ -210,7 +240,6 @@ private void Stretch(object sender)
 	this.current.X = mousePosX;
 	this.current.Y = mousePosY;
 }
-
 ```  
 
 Element.cs
