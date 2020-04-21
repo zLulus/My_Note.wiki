@@ -7,8 +7,8 @@
 #### 思路1
 在A里面，通过某种方式，去生成B、C、D才行（调试模式）  
 比如，[后期生成事件命令行](https://docs.microsoft.com/zh-cn/visualstudio/ide/how-to-specify-build-events-csharp?view=vs-2019&WT.mc_id=DT-MVP-5003010) call .bat批处理文件   
-批处理文件执行生成命令并复制到指定文件夹    
-使用[vs devenv命令用法](https://docs.microsoft.com/zh-cn/visualstudio/ide/reference/devenv-command-line-switches?view=vs-2019&WT.mc_id=DT-MVP-5003010)或者[MSBuild](https://docs.microsoft.com/zh-cn/visualstudio/msbuild/msbuild?view=vs-2019&WT.mc_id=DT-MVP-5003010)    
+批处理文件执行生成命令并复制到指定文件夹（使用[vs devenv命令用法](https://docs.microsoft.com/zh-cn/visualstudio/ide/reference/devenv-command-line-switches?view=vs-2019&WT.mc_id=DT-MVP-5003010)或者[MSBuild](https://docs.microsoft.com/zh-cn/visualstudio/msbuild/msbuild?view=vs-2019&WT.mc_id=DT-MVP-5003010) ）    
+   
 
 
 #### 思路2
