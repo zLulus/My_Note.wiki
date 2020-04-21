@@ -69,6 +69,9 @@ private void Print(string outputPath)
 
 打印表单，参考[用WPF实现打印及打印预览](https://www.cnblogs.com/guogangj/archive/2013/02/27/2934733.html)     
 
+打印图片的思路是将控件的画面保存为图片->打印图片    
+打印表单的思路是xaml模板+数据->打印表单   
+
 #### 示例代码
 [PrintImage](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/PrintImage)
 
