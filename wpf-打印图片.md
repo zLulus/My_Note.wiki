@@ -1,5 +1,7 @@
-效果如图    
-
+效果如图      
+![20200421_102756](https://user-images.githubusercontent.com/19277908/79819047-c70f1980-83bb-11ea-866a-880b561d40f3.gif)    
+打印结果    
+![QQ图片20200421102859](https://user-images.githubusercontent.com/19277908/79819080-d42c0880-83bb-11ea-8269-2b74ac0449f2.png)    
 
 ```C#
 private string outputDic { get { return $"{AppDomain.CurrentDomain.BaseDirectory}\\Temp\\"; } }
