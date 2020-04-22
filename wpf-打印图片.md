@@ -73,7 +73,8 @@ private void Print(string outputPath)
 打印表单的思路是xaml模板+数据->打印表单   
 
 #### 示例代码
-[PrintImage](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/PrintImage)
+[PrintImage](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/PrintImage)     
+打印表单的代码[PrintTable](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/PrintTable)    
 
 #### 参考资料
 [Load image from file and print it using WPF… how?](https://stackoverflow.com/questions/265062/load-image-from-file-and-print-it-using-wpf-how)
