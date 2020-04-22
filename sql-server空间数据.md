@@ -25,6 +25,11 @@ MultiPolygon
 GeometryCollection
 ```
 
+#### 相关操作
+[geometry创建、构造和查询几何图形实例](https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/create-construct-and-query-geometry-instances?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[geography](https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/create-construct-and-query-geography-instances?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[为 Nearest Neighbor 查询空间数据](https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/query-spatial-data-for-nearest-neighbor?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+
 #### 参考资料
 [空间数据 (SQL Server)](https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/spatial-data-sql-server?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)     
 [空间数据类型概述](https://docs.microsoft.com/zh-cn/sql/relational-databases/spatial/spatial-data-types-overview?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)      
