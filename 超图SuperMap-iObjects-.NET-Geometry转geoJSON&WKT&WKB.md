@@ -24,4 +24,7 @@ static Geometry WKTToGeometry(string strWKT);
 记住命名空间，查询帮助文档即可    
 
 #### 示例代码
-[ConvertDataWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/SuperMapWpfDemo/ConvertDataWindow.xaml.cs)
+[ConvertDataWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/SuperMapWpfDemo/ConvertDataWindow.xaml.cs)   
+
+#### 参考资料
+[将geometry怎么转换成WKT？](http://ask.supermap.com/45122)    
