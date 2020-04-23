@@ -7,7 +7,7 @@
 
 报错原因：geometry 实例无效   
 
-执行sql   
+执行sql处理图形   
 ```sql
 update tableName set SHAPE=SHAPE.MakeValid() where ...
 ```
