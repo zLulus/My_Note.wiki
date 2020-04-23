@@ -43,5 +43,6 @@ rebase会把你所有本地的commit叠加到你选定的版本之后
 git commit --no-verify -m "修改"
 ```
 参考资料：     
+[如何撤销 Git 操作？](http://www.ruanyifeng.com/blog/2019/12/git-undo.html)    
 [git提交js文件报错](https://blog.csdn.net/qq_37185413/article/details/79583046)    
 [ERROR on lint:eslint when commit the code into local repositary](https://stackoverflow.com/questions/52512569/error-on-linteslint-when-commit-the-code-into-local-repositary)      
