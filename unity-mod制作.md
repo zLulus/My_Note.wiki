@@ -1,7 +1,6 @@
 ## 教程
-mod制作教程     
-https://github.com/newman55/unity-mod-manager/wiki/How-to-create-a-mod-for-unity-game    
-[调试：附加到进程](https://github.com/0xd4d/dnSpy/wiki/Debugging-Unity-Games#turning-a-release-build-into-a-debug-build)
+[mod制作教程](https://github.com/newman55/unity-mod-manager/wiki/How-to-create-a-mod-for-unity-game)     
+[调试：附加到进程](https://github.com/0xd4d/dnSpy/wiki/Debugging-Unity-Games#turning-a-release-build-into-a-debug-build)  
 
 ## 举个栗子
 太吾绘卷Mod制作教程   
@@ -33,7 +32,6 @@ https://answers.unity.com/questions/1235110/the-type-or-namespace-unityengine-co
 [ILSpy](https://github.com/icsharpcode/ILSpy)+[Taiwu-Mod-Loader](https://github.com/vizv/Taiwu-Mod-Loader/tree/hacking/override)    
 
 ## 其他
-unity with VS    
-https://docs.microsoft.com/en-us/visualstudio/cross-platform/getting-started-with-visual-studio-tools-for-unity?view=vs-2017   
+[unity with VS](https://docs.microsoft.com/en-us/visualstudio/cross-platform/getting-started-with-visual-studio-tools-for-unity?view=vs-2017)       
 [unity mod manager](https://github.com/xausky/UnityModManager)    
 [unity mod manager2](https://www.nexusmods.com/site/mods/21/)    
