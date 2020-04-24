@@ -54,6 +54,17 @@ public class ColumnDto
 	public bool IsCanNotModify { get; set; }
 }
 ```
+获得结果
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <Column>
+    <Name>Time</Name>
+    <AliasName>时间</AliasName>
+    <IsCanNotModify>false</IsCanNotModify>
+  </Column>
+</Root>
+```
 
 #### 示例代码
 [ReadAndWriteXmlDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/ReadAndWriteXml/ReadAndWriteXmlDemo.cs)
