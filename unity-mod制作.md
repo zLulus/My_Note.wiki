@@ -1,6 +1,7 @@
 ## 教程
 mod制作教程     
 https://github.com/newman55/unity-mod-manager/wiki/How-to-create-a-mod-for-unity-game    
+[调试：附加到进程](https://github.com/0xd4d/dnSpy/wiki/Debugging-Unity-Games#turning-a-release-build-into-a-debug-build)
 
 ## 举个栗子
 太吾绘卷Mod制作教程   
@@ -23,6 +24,16 @@ https://answers.unity.com/questions/1235110/the-type-or-namespace-unityengine-co
 2.找到各个dll，手动引入
 ```
 
+## 反编译资料
+反编译可直接修改源代码   
+[[太吾绘卷] [mod] [UnityModManager] 人物浮动信息 v1.2.0](https://ngabbs.com/read.php?tid=15297274&rand=53)    
+[FQMenuManager](https://down.gamersky.com/pc/201810/1109051.shtml)    
+[dnspy](https://www.zhihu.com/question/296278616/answer/500300909)  
+[TaiwuDecompiler](https://github.com/vizv/TaiwuDecompiler)   
+[ILSpy](https://github.com/icsharpcode/ILSpy)+[Taiwu-Mod-Loader](https://github.com/vizv/Taiwu-Mod-Loader/tree/hacking/override)    
+
 ## 其他
 unity with VS    
 https://docs.microsoft.com/en-us/visualstudio/cross-platform/getting-started-with-visual-studio-tools-for-unity?view=vs-2017   
+[unity mod manager](https://github.com/xausky/UnityModManager)    
+[unity mod manager2](https://www.nexusmods.com/site/mods/21/)    
