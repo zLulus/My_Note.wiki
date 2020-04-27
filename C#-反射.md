@@ -40,9 +40,12 @@
 System.Reflection.MemberInfo info = typeof(MyClass);
 ```
 
- 
+#### 示例代码
+[ReflectionDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/Reflections/ReflectionDemo.cs)
 
 #### 参考资料
 [反射 (C#)](https://docs.microsoft.com/zh-cn/dotnet/csharp/programming-guide/concepts/reflection?WT.mc_id=DT-MVP-5003010)    
 [C# 反射（Reflection）](https://www.w3cschool.cn/csharp/csharp-reflection.html)    
 [.NET 中的反射](https://docs.microsoft.com/zh-cn/dotnet/framework/reflection-and-codedom/reflection?WT.mc_id=DT-MVP-5003010)    
+[查看类型信息](https://docs.microsoft.com/zh-cn/dotnet/framework/reflection-and-codedom/viewing-type-information?WT.mc_id=DT-MVP-5003010)    
+[反射类型和泛型类型](https://docs.microsoft.com/zh-cn/dotnet/framework/reflection-and-codedom/reflection-and-generic-types?WT.mc_id=DT-MVP-5003010)
