@@ -6,9 +6,9 @@
 分类1：列级约束、表级约束两种   
 分类2:   
 NOT NULL       
-UNIQUE      
-PRIMARY KEY        
-FOREIGN KEY        
+UNIQUE唯一约束      
+PRIMARY KEY主键约束        
+FOREIGN KEY外键约束        
 CHECK          
 DEFAULT      
 
