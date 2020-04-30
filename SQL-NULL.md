@@ -39,3 +39,6 @@ select * from Test2 where VERSION =null
 ```
 查询结果为空    
 
+#### 参考资料
+[SQL 中的 NULL 你真的懂了吗？【数据库｜SQL】](https://blog.csdn.net/lnotime/article/details/104847946)    
+[SQL NULL 值](https://www.runoob.com/sql/sql-null-values.html)
