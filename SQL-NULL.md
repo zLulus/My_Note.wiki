@@ -32,3 +32,10 @@ select * from Test2 where VERSION !=''
 结果   
 ![TIM图片20200430161713](https://user-images.githubusercontent.com/19277908/80688360-3db7bf80-8afe-11ea-93dd-a7f4d8a3baed.png)   
 
+#### 其他
+```sql
+select * from Test2 where VERSION !=null
+select * from Test2 where VERSION =null
+```
+查询结果为空    
+
