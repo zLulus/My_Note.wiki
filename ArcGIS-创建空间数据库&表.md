@@ -7,7 +7,9 @@
 ![4](https://user-images.githubusercontent.com/19277908/78862757-a0e69280-7a27-11ea-8013-daaf82abc0ed.png)   
 右键数据库，`Enable Geodatabase`   
 ![5](https://user-images.githubusercontent.com/19277908/78862765-a217bf80-7a27-11ea-8c51-b6c2facba0af.png)   
-弹窗，选择授权文件`sever10.1.ecp`，完成空间数据库的创建    
+弹窗，选择授权文件`sever10.1.ecp`（根据arcmap版本不同而不同），完成空间数据库的创建    
+![TIM图片20200506154118](https://user-images.githubusercontent.com/19277908/81149068-0f2f5e00-8fb0-11ea-9b0b-a968d5a00c38.png)     
+![TIM图片20200506153655](https://user-images.githubusercontent.com/19277908/81149100-22422e00-8fb0-11ea-99ce-207eda230956.png)    
 
 ## 创建空间数据表
 1.注册成空间数据表   
