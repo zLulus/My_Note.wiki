@@ -47,6 +47,7 @@ arcgis相关表包括以`GDB_`、`SDE_`、`i`开头的表
 #### OBJECTID自增长的问题     
 OBJECTID设置为空间表主键后，并没有设置成自增长，这样录入数据的时候会报错    
 如果需要自增长，需要手动编辑一次    
+[SQL Server 2008|2012 阻止保存要求重新创建表的更改](https://www.cnblogs.com/atree/p/SQL_SERVER_2008_Table_Changes.html)    
 
 ## 报错
 Arcmap连接数据库时报错：Failed to connect the specified server.     
