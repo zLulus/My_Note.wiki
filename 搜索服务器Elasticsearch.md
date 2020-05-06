@@ -3,6 +3,7 @@ ElasticSearch是一个基于Lucene的搜索服务器。它提供了一个分布�
 
 # 资料
 [Elasticsearch: 权威指南](https://www.elastic.co/guide/cn/elasticsearch/guide/current/index.html)   
+[官方帮助文档](https://github.com/elastic/elasticsearch-definitive-guide/)    
 [全文搜索引擎 Elasticsearch 入门教程](http://www.ruanyifeng.com/blog/2017/08/elasticsearch.html)   
 [elasticsearch-net](https://github.com/elastic/elasticsearch-net)    
 
