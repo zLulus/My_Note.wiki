@@ -13,6 +13,7 @@ ElasticSearch是一个基于Lucene的搜索服务器。它提供了一个分布�
 四、安装 IK Analysis Plugin        
 五、安装 Index Termlist Plugin        
 
+[官方资料](https://www.elastic.co/cn/downloads/elasticsearch)     
 转载自：http://b1.qzone.qq.com/cgi-bin/blognew/blog_output_data?uin=16490307&blogid=1463105647&styledm=cm.qzonestyle.gtimg.cn&imgdm=cm.qzs.qq.com&bdm=b.qzone.qq.com&mode=2&numperpage=15&timestamp=1463326261&dprefix=&blogseed=0.23445320974400174&inCharset=gb2312&outCharset=gb2312&ref=qzone&entertime=1463326251011
 
 # 查询入门 
