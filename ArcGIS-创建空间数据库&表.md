@@ -40,3 +40,8 @@
 注意空间表的约束，如果坐标系不同也要修改     
 ![841154F2-7D66-407d-B095-E618A41961D3](https://user-images.githubusercontent.com/19277908/80349403-c980e000-88a1-11ea-90fb-242e7786f5e5.png)     
 2.使用sql新建数据库    
+
+## 报错
+Arcmap连接数据库时报错：Failed to connect the specified server.     
+![B9350782-80ED-4c30-9868-56DD5359F6B1](https://user-images.githubusercontent.com/19277908/81148427-d80c7d00-8fae-11ea-8006-d7e65b4ac64d.png)     
+在确定数据库连接有效的情况下（Navicat连接成功），是因为Arcmap不识别这个空间数据库的空间信息，删除Arcgis相关表，将其变成一个普通数据库即可     
