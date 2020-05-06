@@ -9,6 +9,9 @@ ElasticSearch是一个基于Lucene的搜索服务器。它提供了一个分布�
 [Elasticsearch Clients(各语言客户端)](https://www.elastic.co/guide/en/elasticsearch/client/index.html)    
 [elasticsearch-net](https://github.com/elastic/elasticsearch-net)    
 
+# 工具
+Elasticsearch 数据可视化：[kibana](https://www.elastic.co/cn/kibana)   
+
 # 安装与插件添加
 一、安装 elasticsearch 成服务 es-root\bin>service.bat install        
 二、安装 head 插件 es-root\bin>plugin install mobz/elasticsearch-head           
