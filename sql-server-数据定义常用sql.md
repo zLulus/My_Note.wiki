@@ -110,6 +110,8 @@ DROP INDEX TestSql.NameIndex
 --EXEC Sp_helpindex table_name
 EXEC sp_helpindex 'TestSql'
 ```
+结果如下：   
+![1](https://user-images.githubusercontent.com/19277908/81526774-2b097a00-938b-11ea-83ae-267794b7d6d4.png)   
 
 #### 删除字段
 ```sql
