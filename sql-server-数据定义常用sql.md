@@ -5,6 +5,7 @@ CREATE TABLE TestSql(
 Id bigint identity(1,1) not null PRIMARY key
 )
 ```  
+###### 参考资料
 [SQL CREATE TABLE 语句](https://www.w3school.com.cn/sql/sql_create_table.asp)       
 [SQL PRIMARY KEY 约束](https://www.w3school.com.cn/sql/sql_primarykey.asp)    
 
@@ -17,6 +18,7 @@ ALTER TABLE TestSql ADD Name varchar(10)
 --创建不为空的字段
 ALTER TABLE TestSql ADD Sex int not null
 ```
+###### 参考资料
 [SQL 撤销索引、表以及数据库](https://www.w3school.com.cn/sql/sql_drop.asp)
 #### 修改字段
 ###### 修改字段的数据类型
@@ -49,6 +51,7 @@ EXEC sp_rename 'TABLE1','TABLE2'
 --注意: 更改对象名的任一部分都可能会破坏脚本和存储过程。
 EXEC sp_rename 'TestSql','TestSql2'
 ```
+###### 参考资料
 [SQL Server修改表名，字段名，索引名](https://blog.csdn.net/weixin_41287260/article/details/83627461)
 
 ###### 外键
@@ -73,6 +76,7 @@ REFERENCES TestSql(Id)
 ALTER TABLE TestSqlChild
 DROP CONSTRAINT fk_ParentId
 ```
+###### 参考资料
 [SQL FOREIGN KEY 约束](https://www.w3school.com.cn/sql/sql_foreignkey.asp)
 
 ###### 索引
@@ -84,14 +88,15 @@ CREATE INDEX NameIndex ON TestSql (Name)
 --创建唯一索引
 CREATE UNIQUE INDEX NameIndex ON TestSql (Name)
 ```
-[SQL CREATE INDEX 语句](https://www.w3school.com.cn/sql/sql_create_index.asp)
-删除索引
+###### 参考资料
+[SQL CREATE INDEX 语句](https://www.w3school.com.cn/sql/sql_create_index.asp)    
+删除索引     
 ```sql
 --DROP INDEX table_name.index_name
 DROP INDEX TestSql.NameIndex
 ```
-查询目标字段的索引
-使用存储过程查询
+查询目标字段的索引   
+使用存储过程查询     
 ```sql
 --use database_name EXEC Sp_helpindex table_name
 --或者
@@ -140,7 +145,7 @@ INNER join INFORMATION_SCHEMA.COLUMNS D on D.COLUMN_NAME=B.name and D.table_name
 WHERE A.name ='tableName'
 ```
 
-#### 参考资料
+###### 参考资料
 [Get Table information (Column Name, Data Type) in SQL Server](https://www.jitendrazaa.com/blog/sql/sqlserver/get-table-information-column-name-data-type-in-sql-server/)    
 [SQL Server 的所有表查询和注释说明查询](https://blog.csdn.net/shiyangkai/article/details/72123440)
 
@@ -159,5 +164,6 @@ WHERE 1=1
 --使用
 select * from QueryTestSql
 ```
+###### 参考资料
 [SQL VIEW（视图）](https://www.w3school.com.cn/sql/sql_view.asp)
 
