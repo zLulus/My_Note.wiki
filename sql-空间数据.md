@@ -72,6 +72,47 @@ SELECT @g.AsGml();
 ```
 [AsGml](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/asgml-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
+## 从文本创建geometry 实例   
+[OGC 静态几何图形方法](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/ogc-static-geometry-methods?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+包括如下方法：   
+```
+STGeomFromText（geometry 数据类型）
+
+STPointFromText（geometry 数据类型）
+
+STLineFromText（geometry 数据类型）
+
+STPolyFromText（geometry 数据类型）
+
+STMPointFromText（geometry 数据类型）
+
+STMLineFromText（geometry 数据类型）
+
+STMPolyFromText（geometry 数据类型）
+
+STGeomCollFromText（geometry 数据类型）
+
+STGeomFromWKB（geometry 数据类型）
+
+STPointFromWKB（geometry 数据类型）
+
+STLineFromWKB（geometry 数据类型）
+
+STPolyFromWKB（geometry 数据类型）
+
+STMPointFromWKB（geometry 数据类型）
+
+STMLineFromWKB（geometry 数据类型）
+
+STMPolyFromWKB（geometry 数据类型）
+
+STGeomCollFromWKB（geometry 数据类型）
+```
+还有:    
+[GeomFromGml](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/geomfromgml-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)：根据地理标记语言 (GML) 的 子集中的给定表示形式构建 geometry 实例    
+[Parse](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/parse-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[Point](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/point-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+
 ## STGeometryN
 获得几何图形集合中的指定几何图形，即集合中的geometry 实例   
 ```sql
@@ -356,6 +397,12 @@ SET @h = geometry::STGeomFromText('POLYGON((1 1, 3 1, 3 3, 1 3, 1 1))', 0);
 SELECT @g.STWithin(@h);  
 ```
 [STWithin](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stwithin-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 集合操作
+[CollectionAggregate](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/collectionaggregate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010):从一组 geometry 类型创建一个 GeometryCollection 实例 。   
+[ConvexHullAggregate](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/convexhullaggregate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010):为一组给定的 geometry 对象返回一个凸包。   
+[EnvelopeAggregate](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/envelopeaggregate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010):为一组给定的 geometry 对象返回一个边框。   
+[UnionAggregate](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/unionaggregate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010):对一组几何图形对象执行联合操作。     
 
 # 其他功能
 | 名称 | 功能 | 链接 |
