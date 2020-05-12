@@ -55,6 +55,24 @@ SELECT @g.STAsText();
 ```
 [STAsText（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stastext-geometry-data-type?view=sql-server-ver15&STAsText%EF%BC%88geometry%20%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%89)
 
+# STGeometryN
+获得几何图形集合中的指定几何图形，即集合中的geometry 实例   
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('MULTIPOINT(0 0, 13.5 2, 7 19)', 0);  
+SELECT @g.STGeometryN(1).ToString();  --POINT (0 0)
+SELECT @g.STGeometryN(2).ToString();  --POINT (13.5 2)
+SELECT @g.STGeometryN(3).ToString();  --POINT (7 19)
+SELECT @g.STGeometryN(4).ToString();  --NULL
+```  
+
+# 获得类型
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 3 0, 3 3, 0 3, 0 0))', 0);  
+SELECT @g.STGeometryType();  
+```
+
 # 拓扑计算
 ## 查询交集
 ```sql
@@ -135,6 +153,16 @@ SELECT @g.STDistance(@h);
 ```
 [STDistance](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stdistance-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
+## STEquals
+如果一个 geometry 实例表示的`点集`与另一个 geometry 实例表示的`点集`相同，则返回 1。 否则，返回 0。   
+```sql
+DECLARE @g geometry  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 2, 2 0, 4 2)', 0);  
+SET @h = geometry::STGeomFromText('MULTILINESTRING((4 2, 2 0), (0 2, 2 0))', 0);  
+SELECT @g.STEquals(@h);  --1
+```
+
 # 其他功能
 | 名称 | 功能 | 链接 |
 | ------ | ------ | ------ |
@@ -145,6 +173,9 @@ SELECT @g.STDistance(@h);
 | STCurveToLine | 获得圆弧线段的多边形近似值 | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stcurvetoline-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |    
 | STEndpoint | 获得终点 | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stendpoint-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |    
 | STEnvelope | 获得最小轴对齐边界矩形 | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stenvelope-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
+| STExteriorRing | 获得多边形 geometry 实例的外环  | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stexteriorring-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
+| STInteriorRingN | 获得Polygongeometry 实例的指定内环   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stinteriorringn-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
+
 以上并非全部方法，部分方法未列出    
 
 #### 参考资料
