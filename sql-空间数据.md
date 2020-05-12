@@ -1,4 +1,45 @@
 以`geometry`为例，`geography`类似
+
+# 目录
+基础功能      
+[创建空间表](#创建空间表)  
+[录入数据](#录入数据)  
+[计算面积](#计算面积)  
+[转WKB](#转WKB)   
+[转WKT](#转WKT)  
+[转地理标记语言 (GML) ](#转地理标记语言 (GML) )  
+[创建geometry实例](#创建geometry实例)   
+[获得集合中的实例](#获得集合中的实例)  
+[STPointN](#STPointN)  
+[获得类型](#获得类型)   
+[是否闭合](#是否闭合) 
+[是否为空](#是否为空)  
+[STIsSimple](#STIsSimple)  
+[是否有效](#是否有效)   
+[计算长度](#计算长度)  
+[SRID](#SRID)   
+[获得点的X、Y坐标](#获得点的X、Y坐标)  
+[是否包含M值](#是否包含M值)   
+[是否包含Z值](#是否包含Z值)  
+[类型是否相同](#类型是否相同)  
+
+拓扑计算
+[计算交集](#计算交集)    
+[计算是否包含](#计算是否包含)  
+[查询是否相交](#查询是否相交)   
+[计算差集](#计算差集)  
+[计算余集](#计算余集)  
+[计算并集](#计算并集)  
+[计算二者是否相连](#计算二者是否相连)   
+[计算最短距离](#计算最短距离) 
+[STEquals](#STEquals)   
+[是否有重叠](#是否有重叠)  
+[是否接触](#是否接触)  
+[是否完全包含](#是否完全包含)  
+[集合操作](#集合操作)   
+
+[其他功能](#其他功能)   
+
 # 基础功能
 ## 创建空间表
 `GeogCol1`是几何图形`geometry`，`GeogCol2`是根据`GeogCol1`计算表达式
@@ -43,7 +84,7 @@ SELECT @g.STArea();
 ```sql
 DECLARE @g geometry;  
 SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 3)', 0);  
-SELECT @g.STAsBinary();  
+SELECT @g.STAsBinary();  --0x0102000000020000000000000000000000000000000000000000000000000000400000000000000840
 ```
 [STAsBinary（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stasbinary-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
 [AsBinaryZM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/asbinaryzm-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
@@ -52,7 +93,7 @@ SELECT @g.STAsBinary();
 ```sql
 DECLARE @g geometry;  
 SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 3)', 0);  
-SELECT @g.STAsText();  
+SELECT @g.STAsText();  --LINESTRING (0 0, 2 3)
 ```
 [STAsText（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stastext-geometry-data-type?view=sql-server-ver15&STAsText%EF%BC%88geometry%20%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%89)   
 #### 其他方法
@@ -65,14 +106,19 @@ SELECT @g.ToString();
 [AsTextZM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/astextzm-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
 
 ## 转地理标记语言 (GML) 
+[GML](https://www.ogc.org/standards/gml)是Geography Markup Language   
 ```sql
 DECLARE @g geometry;  
 SET @g = geometry::STGeomFromText('LINESTRING(0 0, 0 1, 1 0)', 0)  
 SELECT @g.AsGml();  
+--结果如下:
+--<LineString xmlns="http://www.opengis.net/gml">
+--  <posList>0 0 0 1 1 0</posList>
+--</LineString>
 ```
 [AsGml](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/asgml-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
-## 从文本创建geometry 实例   
+## 创建geometry实例
 [OGC 静态几何图形方法](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/ogc-static-geometry-methods?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
 包括如下方法：   
 ```
@@ -113,7 +159,7 @@ STGeomCollFromWKB（geometry 数据类型）
 [Parse](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/parse-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
 [Point](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/point-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
 
-## STGeometryN
+## 获得集合中的实例
 获得几何图形集合中的指定几何图形，即集合中的geometry 实例   
 ```sql
 DECLARE @g geometry;  
@@ -209,7 +255,7 @@ SELECT @g.STSrid;
 ```
 [STSrid](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stsrid-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
-# 获得点的X、Y坐标
+## 获得点的X、Y坐标
 ```sql
 DECLARE @g geometry;  
 SET @g = geometry::STGeomFromText('POINT(3 8)', 0);  
@@ -219,7 +265,7 @@ SELECT @g.STY;
 [STX](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stx-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
 [STY](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/sty-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
-## 是否包含M 值
+## 是否包含M值
 [M](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/m-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)是度量值， 度量值的语义是用户定义的。
 ```sql
 DECLARE @p GEOMETRY = 'Point(1 1 1 1)'  
@@ -228,7 +274,7 @@ SELECT @p.HasM
 ```
 [HasM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/hasm-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)  
 
-## 是否包含Z 值
+## 是否包含Z值
 [Z](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/z-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)是标高值。 标高值的语义是用户定义的。
 ```sql
 DECLARE @p GEOMETRY = 'Point(1 1 1 1)'  
@@ -237,7 +283,7 @@ SELECT @p.HasZ
 ```
 [HasZ](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/hasz-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) 
 
-## InstanceOf
+## 类型是否相同
 测试 geometry 实例是否与指定的`类型`相同。 如果 geometry 实例的类型与指定类型相同，则返回 1。 如果指定的类型是该实例类型的上级，此方法也返回 1。 否则，此方法返回 0。   
 ```sql
 --创建一个 MultiPoint 实例，并使用 InstanceOf() 查看该实例是否为 GeometryCollection
@@ -422,6 +468,7 @@ SELECT @g.STWithin(@h);
 | STNumPoints | 获得点数的总和   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stnumpoints-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
 | STRelate | 判断两实例是否相关   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/strelate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
 | ShortestLineTo | 计算实例之间的最短距离，返回包含两个点的 LineString 实例   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/shortestlineto-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
+
 以上并非全部方法，部分方法未列出    
 
 #### 参考资料
