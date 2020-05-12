@@ -28,13 +28,42 @@ ALTER TABLE TestSql ADD Sex int not null
 ###### 参考资料
 [SQL 撤销索引、表以及数据库](https://www.w3school.com.cn/sql/sql_drop.asp)
 #### 修改字段
-###### 修改字段的数据类型
+###### 修改字段的数据类型+是否为空
 ```sql
 --ALTER TABLE table_name ALTER COLUMN column_name datatype
 --修改数据类型（eg.varchar(10)->varchar(20)），成功
-ALTER TABLE TestSql ALTER COLUMN Name_Update varchar(20)
+--如果Name字段不为空，后面需跟上'not null'
+ALTER TABLE TestSql ALTER COLUMN Name varchar(20)
 --修改数据类型（eg.varchar->int），有索引，则修改失败
 ALTER TABLE TestSql ALTER COLUMN Name int
+```
+```sql
+--sql server常用数据类型
+ALTER TABLE TestSql ALTER COLUMN Name bigint
+ALTER TABLE TestSql ALTER COLUMN Name char(100)
+ALTER TABLE TestSql ALTER COLUMN Name date
+ALTER TABLE TestSql ALTER COLUMN Name datetime
+ALTER TABLE TestSql ALTER COLUMN Name datetime2
+--一共7位，没有小数位
+ALTER TABLE TestSql ALTER COLUMN Name decimal(7)
+--一共7位，2位小数
+ALTER TABLE TestSql ALTER COLUMN Name decimal(7,2)
+ALTER TABLE TestSql ALTER COLUMN Name float
+ALTER TABLE TestSql ALTER COLUMN Name geography
+ALTER TABLE TestSql ALTER COLUMN Name geometry
+ALTER TABLE TestSql ALTER COLUMN Name int
+ALTER TABLE TestSql ALTER COLUMN Name nchar(10)
+ALTER TABLE TestSql ALTER COLUMN Name nvarchar(10)
+ALTER TABLE TestSql ALTER COLUMN Name smallint
+ALTER TABLE TestSql ALTER COLUMN Name text
+--默认7位
+ALTER TABLE TestSql ALTER COLUMN Name time(4)
+ALTER TABLE TestSql ALTER COLUMN Name tinyint
+ALTER TABLE TestSql ALTER COLUMN Name varchar(4)
+ALTER TABLE TestSql ALTER COLUMN Name nvarchar(100)
+--仅1位（其他字符类型类比）
+ALTER TABLE TestSql ALTER COLUMN Name nvarchar
+ALTER TABLE TestSql ALTER COLUMN Name nvarchar(MAX)
 ```
 ###### 修改字段名称
 ```sql
