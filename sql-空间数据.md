@@ -45,7 +45,8 @@ DECLARE @g geometry;
 SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 3)', 0);  
 SELECT @g.STAsBinary();  
 ```
-[STAsBinary（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stasbinary-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+[STAsBinary（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stasbinary-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
+[AsBinaryZM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/asbinaryzm-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
 
 ## 转WKT
 ```sql
@@ -53,9 +54,25 @@ DECLARE @g geometry;
 SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 3)', 0);  
 SELECT @g.STAsText();  
 ```
-[STAsText（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stastext-geometry-data-type?view=sql-server-ver15&STAsText%EF%BC%88geometry%20%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%89)
+[STAsText（geometry 数据类型）](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stastext-geometry-data-type?view=sql-server-ver15&STAsText%EF%BC%88geometry%20%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%89)   
+#### 其他方法
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 0 1, 1 0)', 0);  
+SELECT @g.ToString();  
+```
+[ToString](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/tostring-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[AsTextZM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/astextzm-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
 
-# STGeometryN
+## 转地理标记语言 (GML) 
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 0 1, 1 0)', 0)  
+SELECT @g.AsGml();  
+```
+[AsGml](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/asgml-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## STGeometryN
 获得几何图形集合中的指定几何图形，即集合中的geometry 实例   
 ```sql
 DECLARE @g geometry;  
@@ -65,16 +82,132 @@ SELECT @g.STGeometryN(2).ToString();  --POINT (13.5 2)
 SELECT @g.STGeometryN(3).ToString();  --POINT (7 19)
 SELECT @g.STGeometryN(4).ToString();  --NULL
 ```  
+[STGeometryN](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stgeometryn-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
-# 获得类型
+## STPointN
+获得实例内部的点
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 1 0)', 0);  
+SELECT @g.STPointN(2).ToString();  --POINT (2 2)
+```
+[STPointN](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stpointn-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 获得类型
 ```sql
 DECLARE @g geometry;  
 SET @g = geometry::STGeomFromText('POLYGON((0 0, 3 0, 3 3, 0 3, 0 0))', 0);  
 SELECT @g.STGeometryType();  
 ```
+[STGeometryType](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stgeometrytype-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否闭合
+```sql
+DECLARE @g geometry;  
+DECLARE @l geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 1 0)', 0);  
+SET @l = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 1 0, 0 0)', 0);  
+SELECT @g.STIsClosed();  --0
+SELECT @l.STIsClosed();  --1
+```
+[STIsClosed](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stisclosed-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否为空
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('POLYGON EMPTY', 0);  
+SELECT @g.STIsEmpty();  
+```
+[STIsEmpty](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stisempty-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## STIsSimple
+geometry 实例是开放地理空间信息联盟 (OGC) 所定义的简单实例，则返回 1。 如果 geometry 实例不是简单实例，则返回 0。 
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 0 2, 2 0)', 0);  
+SELECT @g.STIsSimple();  
+```
+[STIsSimple](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stissimple-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否有效
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 1 0)', 0);  
+SELECT @g.STIsValid();  
+```
+SQL Server 只生成有效的 geometry 实例，但允许存储和检索无效的实例。 可使用 `MakeValid()` 方法检索表示任何无效实例的相同点集的有效实例。    
+[STIsValid](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stisvalid-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+#### 确定空间对象无效的问题
+```sql
+DECLARE @p GEOMETRY = 'Polygon((2 2, 4 4, 4 2, 2 4, 2 2))'  
+SELECT @p.IsValidDetailed()  
+--Returns: 24404: Not valid because polygon ring (1) intersects itself or some other ring.  
+```
+[IsValidDetailed](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/isvaliddetailed-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+#### MakeValid
+将无效 geometry 实例转换为具有有效开放地理空间信息联盟 (OGC) 类型的 geometry 实例
+[MakeValid](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/makevalid-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 计算长度
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 0, 2 2, 1 0)', 0);  
+SELECT @g.STLength();  
+```
+[STLength](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stlength-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## SRID
+```sql
+--查询SRID
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 3 0, 3 3, 0 3, 0 0))', 13);  
+SELECT @g.STSrid;  
+--修改SRID
+SET @g.STSrid = 23;  
+SELECT @g.STSrid; 
+```
+[STSrid](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stsrid-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+# 获得点的X、Y坐标
+```sql
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('POINT(3 8)', 0);  
+SELECT @g.STX;  
+SELECT @g.STY;  
+```
+[STX](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stx-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)   
+[STY](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/sty-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否包含M 值
+[M](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/m-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)是度量值， 度量值的语义是用户定义的。
+```sql
+DECLARE @p GEOMETRY = 'Point(1 1 1 1)'  
+SELECT @p.HasM   
+--Returns: 1 (true)  
+```
+[HasM](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/hasm-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)  
+
+## 是否包含Z 值
+[Z](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/z-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)是标高值。 标高值的语义是用户定义的。
+```sql
+DECLARE @p GEOMETRY = 'Point(1 1 1 1)'  
+SELECT @p.HasZ   
+--Returns: 1 (true) 
+```
+[HasZ](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/hasz-geometry-datatype?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) 
+
+## InstanceOf
+测试 geometry 实例是否与指定的`类型`相同。 如果 geometry 实例的类型与指定类型相同，则返回 1。 如果指定的类型是该实例类型的上级，此方法也返回 1。 否则，此方法返回 0。   
+```sql
+--创建一个 MultiPoint 实例，并使用 InstanceOf() 查看该实例是否为 GeometryCollection
+DECLARE @g geometry;  
+SET @g = geometry::STGeomFromText('MULTIPOINT(0 0, 13.5 2, 7 19)', 0);  
+SELECT @g.InstanceOf('GEOMETRYCOLLECTION');  
+```
+[InstanceOf](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/instanceof-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
 # 拓扑计算
-## 查询交集
+## 计算交集
 ```sql
 DECLARE @geom1 geometry;  
 DECLARE @geom2 geometry;  
@@ -120,7 +253,17 @@ SELECT @g.STCrosses(@l2);  --1
 SELECT @h.STCrosses(@p);  --0
 SELECT @h.STCrosses(@p2);  --1
 ```
-[STCrosses](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stcrosses-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+[STCrosses](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stcrosses-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+#### 其他方法
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 2, 2 0, 4 2)', 0);  
+SET @h = geometry::STGeomFromText('POINT(1 1)', 0);  
+SELECT @g.STIntersects(@h);  --1
+```
+[STIntersects](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stintersects-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[Filter](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/filter-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)     
 
 ## 计算差集
 ```sql
@@ -132,6 +275,27 @@ SELECT @g.STDifference(@h).ToString();  --POLYGON ((0 0, 2 0, 2 1, 1 1, 1 2, 0 2
 SELECT @h.STDifference(@g).ToString();  --POLYGON ((2 1, 3 1, 3 3, 1 3, 1 2, 2 2, 2 1))
 ```
 [STDifference](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stdifference-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 计算余集
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 0 2, 2 2, 2 0, 0 0))', 0);  
+SET @h = geometry::STGeomFromText('POLYGON((1 1, 3 1, 3 3, 1 3, 1 1))', 0);  
+SELECT @g.STSymDifference(@h).ToString();  --MULTIPOLYGON (((2 1, 3 1, 3 3, 1 3, 1 2, 2 2, 2 1)), ((0 0, 2 0, 2 1, 1 1, 1 2, 0 2, 0 0)))
+SELECT @h.STSymDifference(@g).ToString();  --MULTIPOLYGON (((2 1, 3 1, 3 3, 1 3, 1 2, 2 2, 2 1)), ((0 0, 2 0, 2 1, 1 1, 1 2, 0 2, 0 0)))
+```
+[STSymDifference](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stsymdifference-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 计算并集
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 0 2, 2 2, 2 0, 0 0))', 0);  
+SET @h = geometry::STGeomFromText('POLYGON((1 1, 3 1, 3 3, 1 3, 1 1))', 0);  
+SELECT @g.STUnion(@h).ToString();  --POLYGON ((0 0, 2 0, 2 1, 3 1, 3 3, 1 3, 1 2, 0 2, 0 0))
+```
+[STUnion](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stunion-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
 
 ## 计算二者是否相连
 ```sql
@@ -163,6 +327,36 @@ SET @h = geometry::STGeomFromText('MULTILINESTRING((4 2, 2 0), (0 2, 2 0))', 0);
 SELECT @g.STEquals(@h);  --1
 ```
 
+## 是否有重叠
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 2 0, 2 2, 0 2, 0 0))', 0);  
+SET @h = geometry::STGeomFromText('POLYGON((1 1, 3 1, 3 3, 1 3, 1 1))', 0);  
+SELECT @g.STOverlaps(@h);  --1
+```
+[STOverlaps](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stoverlaps-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否接触
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('LINESTRING(0 2, 2 0, 4 2)', 0);  
+SET @h = geometry::STGeomFromText('POINT(1 1)', 0);  
+SELECT @g.STTouches(@h);  
+```
+[STTouches](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/sttouches-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
+## 是否完全包含
+```sql
+DECLARE @g geometry;  
+DECLARE @h geometry;  
+SET @g = geometry::STGeomFromText('POLYGON((0 0, 2 0, 2 2, 0 2, 0 0))', 0);  
+SET @h = geometry::STGeomFromText('POLYGON((1 1, 3 1, 3 3, 1 3, 1 1))', 0);  
+SELECT @g.STWithin(@h);  
+```
+[STWithin](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stwithin-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)
+
 # 其他功能
 | 名称 | 功能 | 链接 |
 | ------ | ------ | ------ |
@@ -175,7 +369,12 @@ SELECT @g.STEquals(@h);  --1
 | STEnvelope | 获得最小轴对齐边界矩形 | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stenvelope-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
 | STExteriorRing | 获得多边形 geometry 实例的外环  | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stexteriorring-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
 | STInteriorRingN | 获得Polygongeometry 实例的指定内环   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stinteriorringn-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
-
+| STNumCurves | 一维空间数据类型获得曲线数   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stnumcurves-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) |  
+| STNumGeometries | 获得构成 geometry 实例的几何图形的数目   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stnumgeometries-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
+| STNumInteriorRing | 获得Polygongeometry 实例的内环数   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stnuminteriorring-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
+| STNumPoints | 获得点数的总和   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/stnumpoints-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
+| STRelate | 判断两实例是否相关   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/strelate-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
+| ShortestLineTo | 计算实例之间的最短距离，返回包含两个点的 LineString 实例   | [链接](https://docs.microsoft.com/zh-cn/sql/t-sql/spatial-geometry/shortestlineto-geometry-data-type?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010) | 
 以上并非全部方法，部分方法未列出    
 
 #### 参考资料
