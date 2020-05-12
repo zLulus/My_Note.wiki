@@ -67,6 +67,10 @@ ALTER TABLE TestSql ALTER COLUMN Name nvarchar(MAX)
 ```
 关于`MAX`的问题，查看[nchar 和 nvarchar (Transact-SQL)](https://docs.microsoft.com/zh-cn/sql/t-sql/data-types/nchar-and-nvarchar-transact-sql?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)     
 max 指示最大存储大小是 2^30-1 个字符 (2 GB) 。    
+参考资料:     
+[数字类型](https://docs.microsoft.com/zh-cn/sql/t-sql/data-types/numeric-types?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)    
+[日期和时间类型](https://docs.microsoft.com/zh-cn/sql/t-sql/data-types/date-and-time-types?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)     
+[字符串和二进制类型](https://docs.microsoft.com/zh-cn/sql/t-sql/data-types/string-and-binary-types?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)     
 ###### 修改字段名称
 ```sql
 --例1 把表TABLE的列tid改为id
