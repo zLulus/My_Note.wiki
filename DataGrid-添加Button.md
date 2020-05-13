@@ -1,4 +1,4 @@
-```C#
+```xml
 <DataGrid ItemsSource="{Binding }" AutoGenerateColumns="False" CanUserAddRows="False">
     <DataGrid.Columns>
         <DataGridTemplateColumn Header="操作" Width="*">
