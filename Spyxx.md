@@ -8,7 +8,8 @@ Spy++用于监控窗口、 线程、 进程或 消息
 
 ## 参考资料
 #### 安装
-[Visual Studio Spy++ Download](https://social.msdn.microsoft.com/Forums/vstudio/en-US/c02ed9f1-fc88-4e24-bd4e-0e00cc4d24c2/visual-studio-spy-download?forum=visualstudiogeneral)      
+[Visual Studio Spy++ Download](https://social.msdn.microsoft.com/Forums/vstudio/en-US/c02ed9f1-fc88-4e24-bd4e-0e00cc4d24c2/visual-studio-spy-download?forum=visualstudiogeneral)     
+[How do I get Spy++ with Visual Studio 2017?](https://stackoverflow.com/questions/43360339/how-do-i-get-spy-with-visual-studio-2017)    
      
 #### 使用
 [Spy++ 简介](https://docs.microsoft.com/zh-cn/visualstudio/debugger/introducing-spy-increment?view=vs-2019&WT.mc_id=DT-MVP-5003010)    
