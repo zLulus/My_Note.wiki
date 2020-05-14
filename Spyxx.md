@@ -6,6 +6,9 @@ Spy++ 有两个版本。 第一个版本，名为 Spy++ (spyxx.exe)，用于显�
 
 Spy++用于监控窗口、 线程、 进程或 消息    
 
+#### 注意
+32位程序使用32位spy++`spyxx.exe`监测，64位程序使用64位spy++`spyxx_amd64.exe`监测，二者不能互通
+
 ## 参考资料
 #### 安装
 [Visual Studio Spy++ Download](https://social.msdn.microsoft.com/Forums/vstudio/en-US/c02ed9f1-fc88-4e24-bd4e-0e00cc4d24c2/visual-studio-spy-download?forum=visualstudiogeneral)     
