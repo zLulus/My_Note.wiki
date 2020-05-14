@@ -17,3 +17,9 @@ Spy++用于监控窗口、 线程、 进程或 消息
 #### 使用
 [Spy++ 简介](https://docs.microsoft.com/zh-cn/visualstudio/debugger/introducing-spy-increment?view=vs-2019&WT.mc_id=DT-MVP-5003010)    
 [spy++使用方法](https://jingyan.baidu.com/article/3a2f7c2e76584a26aed61174.html)     
+
+#### 替代软件
+Winspector:    
+[chocolatey安装Winspector](https://chocolatey.org/packages/winspector)     
+winspy    
+SetWindowsHookEx()    
