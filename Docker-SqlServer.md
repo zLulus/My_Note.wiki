@@ -1,0 +1,25 @@
+根据[官方文档](https://hub.docker.com/_/microsoft-mssql-server)
+
+在命令行/powershell中输入以下命令
+```cmd
+--pull Microsoft SQL Server
+--可以加上版本，默认拉取最新的镜像
+docker pull mcr.microsoft.com/mssql/server
+
+--启动容器，设置sa账户的密码，端口号(1433)
+--Windows系统使用双引号
+--注意修改sql server版本
+docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=YourPassword" -p 1433:1433 -d mcr.microsoft.com/mssql/server:latest
+```
+此时，容器已经启动，下面开始连接
+```cmd
+--查看容器列表
+--获得容器id
+docker ps -a
+
+--连接sqlcmd，需要填写容器id
+docker exec -it container_id /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourPassword
+```
+通过其他连接工具，IP输入`localhost`或者`127.0.0.1`均可    
+
+容器还可以通过`Docker Desktop`进行管理     
