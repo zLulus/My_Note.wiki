@@ -20,6 +20,6 @@ docker ps -a
 --连接sqlcmd，需要填写容器id
 docker exec -it container_id /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourPassword
 ```
-通过其他连接工具，IP输入`localhost`或者`127.0.0.1`均可    
+通过其他连接工具，IP输入`localhost`或者`127.0.0.1`均可，登录账户为`sa`，密码为刚刚设置的密码     
 
 容器还可以通过`Docker Desktop`进行管理     
