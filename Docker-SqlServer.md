@@ -23,3 +23,11 @@ docker exec -it container_id /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P Y
 通过其他连接工具，IP输入`localhost`或者`127.0.0.1`均可，登录账户为`sa`，密码为刚刚设置的密码     
 
 容器还可以通过`Docker Desktop`进行管理     
+
+#### 其他
+mysql的[镜像下载](https://hub.docker.com/_/mysql)和容器启动也是类似的
+```cmd
+docker pull mysql
+
+docker run --name YourDbName -e MYSQL_ROOT_PASSWORD=YourPassword -p 3306:3306 -d mysql:latest
+```
