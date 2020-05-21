@@ -30,7 +30,7 @@ SQLNET.AUTHENTICATION_SERVICES= (NTS)
 NAMES.DIRECTORY_PATH= (TNSNAMES, EZCONNECT)
 SQLNET.ALLOWED_LOGON_VERSION=8
 ```  
-tnsnames.ora设置数据库IP、端口号、协议等信息，可以设置多个连接   
+tnsnames.ora设置数据库IP、端口号、协议、服务名/SID等信息，可以设置多个连接   
 比如
 ```
 # tnsnames.ora Network Configuration File: E:\Oracleclient12c32x\instantclient_12_1\tnsnames.ora
