@@ -76,6 +76,6 @@ PLSQL Developer是一种连接Oracle数据库的工具
 `OCI库`是`oci.dll`文件的路径，oci.dll在Oracle Client文件夹内       
 设置如下    
 ![3](https://user-images.githubusercontent.com/19277908/82512944-23449500-9b44-11ea-99dd-5905a071ada8.png)   
-
-#### 参考资料
-[PLSQL连接Oracle的客户端配置](https://blog.csdn.net/weixin_44453392/article/details/101427125)   
+参考[PLSQL连接Oracle的客户端配置](https://blog.csdn.net/weixin_44453392/article/details/101427125)    
+#### PLSQL的使用
+[PLSQL使用教程](https://blog.csdn.net/weixin_43607015/article/details/91881083)     
