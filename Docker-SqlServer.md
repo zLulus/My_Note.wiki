@@ -24,6 +24,28 @@ docker exec -it container_id /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P Y
 
 容器还可以通过`Docker Desktop`进行管理     
 
+#### 创建数据库失败的问题
+```
+无法获得数据库 'model' 上的排他锁
+```
+执行sql
+```sql
+declare   @sql   varchar(240)   
+    
+  while   1=1   
+  begin   
+    
+  select   top   1   @sql   =   'kill   '+cast(spid   as   varchar(20))   
+  from     master..sysprocesses       
+  where   spid   >   50   and   spid   <>   @@spid     
+    
+  if   @@rowcount   =   0   
+      break   
+    
+  exec(@sql)   
+  end 
+```
+
 #### 其他
 mysql的[镜像下载](https://hub.docker.com/_/mysql)和容器启动也是类似的
 ```cmd
