@@ -37,3 +37,4 @@ CREATE PARTITION SCHEME [fenqufangan] AS PARTITION [fenqu] TO (
 ## 资料
 [CREATE PARTITION FUNCTION (Transact-SQL)](https://docs.microsoft.com/zh-cn/sql/t-sql/statements/create-partition-function-transact-sql?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)       
 官方资料展示了根据数量、根据时间段分区的示例     
+[怎样玩转千万级别的数据](https://www.cnblogs.com/xcj26/p/3305789.html)    
