@@ -38,4 +38,4 @@ CREATE PARTITION SCHEME [fenqufangan] AS PARTITION [fenqu] TO (
 [CREATE PARTITION FUNCTION (Transact-SQL)](https://docs.microsoft.com/zh-cn/sql/t-sql/statements/create-partition-function-transact-sql?view=sql-server-ver15&WT.mc_id=DT-MVP-5003010)       
 官方资料展示了根据数量、根据时间段分区的示例     
 [怎样玩转千万级别的数据](https://www.cnblogs.com/xcj26/p/3305789.html)    
-也可以通过Microsoft Sql Server Management Studio这样的软件通过交互窗口完成     
+也可以使用`Microsoft Sql Server Management Studio`这样的软件，通过交互窗口完成     
