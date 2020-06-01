@@ -3,7 +3,7 @@
 建议将VS的布局改为VS Code的，再调整自己适应的快捷键    
 
 ## doing work
-智能提示:Ctrl + .   
+智能提示: Ctrl + .   
 智能感知：Ctrl + K, W   
 复制：Ctrl + C  
 粘贴：Ctrl + V  
