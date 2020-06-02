@@ -100,3 +100,39 @@ public static DependencyProperty Register(string name, Type propertyType, Type o
 
 #### 示例代码
 https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/DependencyProperties
+
+#### 示例代码
+[WPF change value of a child inside UserControl](https://stackoverflow.com/questions/41144596/wpf-change-value-of-a-child-inside-usercontrol)     
+更多写法    
+```C#
+public partial class MyUserControl : UserControl
+{
+    public MyUserControl()
+    {
+        InitializeComponent();
+
+        var dpd = DependencyPropertyDescriptor.FromProperty(LabelContentProperty, typeof(MyUserControl));
+        dpd.AddValueChanged(this, (sender, args) =>
+        {
+            _label.Content = this.LabelContent;           
+        });
+    }
+
+    public static readonly DependencyProperty LabelContentProperty = DependencyProperty.Register("LabelContent", typeof(string), typeof(MyUserControl));
+
+    public string LabelContent
+    {
+        get 
+        {
+            return GetValue(LabelContentProperty) as string;
+        }
+        set 
+        {
+            SetValue(LabelContentProperty, value);
+        }
+    }
+}
+```
+```xml
+<MyUserControl x:Name="TestControl" LabelContent="Some Content"/>
+```
