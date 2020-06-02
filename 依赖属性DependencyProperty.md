@@ -101,7 +101,7 @@ public static DependencyProperty Register(string name, Type propertyType, Type o
 #### 示例代码
 https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/DependencyProperties
 
-#### 示例代码
+#### 参考资料
 [WPF change value of a child inside UserControl](https://stackoverflow.com/questions/41144596/wpf-change-value-of-a-child-inside-usercontrol)     
 更多写法    
 ```C#
