@@ -78,8 +78,8 @@ public class DeleteVisibilityConverter : IValueConverter
     }
 }
 ```
-效果是单行只有删除按钮，双行只有修改按钮
-
+效果是单行只有删除按钮，双行只有修改按钮    
+![TIM图片20200603110905](https://user-images.githubusercontent.com/19277908/83591669-0e77f080-a58b-11ea-967d-cae428a09992.png)    
 
 #### 示例代码
 [Converters](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Converters)
