@@ -36,11 +36,32 @@ cellTemplate1.VisualTree = gridFactory;
 dataGridTemplateColumn.CellTemplate = cellTemplate1;
 dataGrid1.Columns.Add(dataGridTemplateColumn);
 ```
-关于样式的问题，
+关于样式的问题，在xaml中写的样式一样适用，也可以在后端通过`.Style`绑定样式    
 
 #### XmlReader的用法
+```C#
+var dataTemplateString =
+            @" <DataTemplate xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation"" 
+                            xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml"">
+                <StackPanel Orientation=""Horizontal"">
+                    <Button Content=""修改"" x:Name=""mButton""></Button>
+                    <Button Content=""删除""></Button>
+                </StackPanel>
+            </DataTemplate>";
+
+var stringReader = new StringReader(dataTemplateString);
+XmlReader xmlReader = XmlReader.Create(stringReader);
+System.Windows.DataTemplate dataTemplate = (System.Windows.DataTemplate)XamlReader.Load(xmlReader);
+DataGridTemplateColumn col1 = new DataGridTemplateColumn();
+col1.CellTemplate = dataTemplate;
+dataGrid2.Columns.Add(col1);
+```
 
 #### 示例代码
-[]()
+[DataTemplateByCodeDemoWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/WpfDemo/Template/DataTemplate/DataTemplateByCodeDemoWindow.xaml.cs)
 
 #### 参考资料
+[What is the code behind for datagridtemplatecolumn, and how to use it?](https://stackoverflow.com/questions/1754608/what-is-the-code-behind-for-datagridtemplatecolumn-and-how-to-use-it)    
+[Create a grid in WPF with a FrameworkElementFactory](https://stackoverflow.com/questions/45036667/create-a-grid-in-wpf-with-a-frameworkelementfactory)    
+[How generate custom columns for FrameworkElementFactory(typeof(Datagrid))?](https://stackoverflow.com/questions/46522636/how-generate-custom-columns-for-frameworkelementfactorytypeofdatagrid)    
+[XamlReader with Click Event](https://stackoverflow.com/questions/8666522/xamlreader-with-click-event)   
