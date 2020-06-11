@@ -69,6 +69,30 @@ foreach (var item in list)
 	Console.WriteLine($"Name:{info.Name},Value:{info.Value},Description:{info.Description}");
 }
 ```
+泛型方法:
+```C#
+public static List<EnumInfo> GetEnumList<T>() where T : Enum
+{
+    var type = typeof(T);
+    List<EnumInfo> result = new List<EnumInfo>();
+    var list = Enum.GetValues(type).Cast<T>();
+    foreach (var item in list)
+    {
+        var info = new EnumInfo() { Name = item.ToString(), Value = (int)Convert.ChangeType(item, typeof(int)), Description = item.ToDescription() };
+        result.Add(info);
+    }
+    return result;
+}
+```
+EnumInfo类
+```C#
+public class EnumInfo
+{
+    public string Name { get; set; }
+    public short Value { get; set; }
+    public string Description { get; set; }
+}
+```
 
 #### 示例代码
 [EnumTools](https://github.com/zLulus/NotePractice/tree/dev3/Console/CodeLibraryForDotNetCore/EnumTools)    
