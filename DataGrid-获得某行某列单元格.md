@@ -40,3 +40,6 @@ static T GetVisualChild<T>(Visual parent) where T : Visual
 DataGridCell cell = GetCell(yourDataGrid,1, 1);
 cell.Background = new SolidColorBrush(Colors.Red);
 ```
+
+#### 参考资料
+[How to Change Cell background color in WPF Datagrid](https://stackoverflow.com/questions/29001803/how-to-change-cell-background-color-in-wpf-datagrid)
