@@ -82,7 +82,7 @@ public class DeleteVisibilityConverter : IValueConverter
 ![TIM图片20200603110905](https://user-images.githubusercontent.com/19277908/83591669-0e77f080-a58b-11ea-967d-cae428a09992.png)    
 
 #### 示例代码
-[Converters](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Converters)
+[Converters](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Converters/ForDataGrid)
 
 #### 参考资料
 [How to bind to WPF DataGrid row class instance and not it's property?](https://stackoverflow.com/questions/39873228/how-to-bind-to-wpf-datagrid-row-class-instance-and-not-its-property)
