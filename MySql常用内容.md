@@ -168,5 +168,4 @@ alter table teacher drop column test
 alter  table 表名 modify column  `字段名`  类型 COMMENT '注释' 
 --eg.
 alter  table teacher modify column  `test`  varchar (200)  DEFAULT NULL  COMMENT '534534534' 
-
 ```
