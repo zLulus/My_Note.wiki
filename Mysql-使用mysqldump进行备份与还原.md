@@ -31,7 +31,23 @@ mysql -h 数据库ip -u 用户名 -p 数据库名称 < 数据还原文件位置.
 #### 注意
 1.mysqldump支持连接远程数据库并进行备份、还原操作     
 需要注意的是，远程的备份和还原文件，是读取当前客户端所在的系统文件，而不是服务器的文件     
-2.mysqldump也可以输出为`txt`、`csv`、`xml`等格式   
+2.mysqldump也可以输出为`txt`、`csv`、`xml`等格式       
+3.密码的问题     
+（1）可以配置`.my.cnf`来解决   
+```
+[mysqldump]
+host=localhost   
+user=mysqluser
+password=secret
+```
+（2）每次命令时输入   
+```sql
+mysqldump -u [user name] -p[password] [database name] > [dump file]
+```
+`-p[password]`中间没有空格
+#### 参考资料
+[How to perform a mysqldump without a password prompt?](https://stackoverflow.com/questions/9293042/how-to-perform-a-mysqldump-without-a-password-prompt)   
+[关于MYSQLDUMP命令密码的输入问题](http://bbs.chinaunix.net/thread-740530-1-1.html)    
 
 #### 参考链接
 [Use mysqldump to Back Up MySQL or MariaDB](https://www.linode.com/docs/databases/mysql/use-mysqldump-to-back-up-mysql-or-mariadb/)     
