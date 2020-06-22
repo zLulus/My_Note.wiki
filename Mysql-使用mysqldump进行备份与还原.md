@@ -1,0 +1,31 @@
+## 方案
+Mysql提供了多种备份还原的方案，详见[7.2 Database Backup Methods](https://dev.mysql.com/doc/refman/8.0/en/backup-methods.html)       
+简单来说，   
+1.Mysql企业版热备份   
+2.mysqldump  
+3.拷贝表文件  
+4.使用sql语句生成文件备份  
+5.启用二进制日志进行增量备份（默认启动）   
+6.使用从站进行备份     
+
+## mysqldump的使用
+注意这里讲的是Mysql 8.x的语法    
+先找到`mysqldump.exe`和`mysql.exe`的Bin目录   
+在`MySQL Server`目录下面有，比如`C:\Program Files\MySQL\MySQL Server 8.0\bin`，在`MySQL Workbench`目录下也有，如`C:\Program Files\MySQL\MySQL Workbench 8.0 CE`    
+然后`cmd`或者`powershell`     
+#### 备份    
+```sql
+mysqldump -h 数据库ip -u 用户名 -p --single-transaction --quick --lock-tables=false 数据库名称 表名 > 数据备份位置.sql
+然后会要求输入密码，输入密码后，备份成功
+```
+#### 还原
+```sql
+mysql -h 数据库ip -u 用户名 -p 数据库名称 < 数据还原文件位置.sql
+再次输入密码
+```
+mysqldump支持连接远程数据库并进行备份、还原操作     
+需要注意的是，远程的备份和还原文件，是读取当前客户端所在的系统文件，而不是服务器的文件     
+
+#### 参考链接
+[Use mysqldump to Back Up MySQL or MariaDB](https://www.linode.com/docs/databases/mysql/use-mysqldump-to-back-up-mysql-or-mariadb/)    
+[Using mysqldump for Backups](https://dev.mysql.com/doc/refman/8.0/en/using-mysqldump.html)     
