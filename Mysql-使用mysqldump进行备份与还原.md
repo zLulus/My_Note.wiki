@@ -43,6 +43,7 @@ password=secret
 （2）每次命令时输入   
 ```sql
 mysqldump -u [user name] -p[password] [database name] > [dump file]
+mysqldump -h x.x.x.x -u cpt -ppassword databaseName tableName --single-transaction --quick --lock-tables=false> xxx.sql
 ```
 `-p[password]`中间没有空格
 #### 参考资料
