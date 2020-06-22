@@ -121,3 +121,52 @@ UPDATE Table1 ,
 set Table1.Pro1 = ..., Table1.Pro2 = ...
 where  Table1.MainPro=b.MainPro
 ```
+
+#### 索引
+创建普通索引
+```sql
+ALTER TABLE tableName ADD INDEX indexName (indexColumnName);
+```
+创建唯一索引
+```sql
+CREATE UNIQUE INDEX indexColumnName ON tableName(indexName);
+```
+删除普通索引&唯一索引
+```sql
+ALTER TABLE tableName drop INDEX indexName;
+```
+
+#### 外键
+创建外键
+```sql
+--eg.学校和教师，一对多关系
+--则parentTableName为学校，parentColumnName为学校表的学校ID
+--childTableName为教师，childColumnName为教师表的学校ID
+--sql语句在教师表添加外键
+ALTER TABLE childTableName ADD CONSTRAINT foreignKeyName FOREIGN KEY(childColumnName) REFERENCES parentTableName(parentColumnName);
+```
+删除外键
+```sql
+alter table childTableName drop foreign key foreignKeyName;
+```
+
+#### 字段
+向已有表新增字段
+```sql
+alter table teacher add  `字段名`  类型  COMMENT '注释' 
+--eg.
+alter table teacher add  `test`  bigint  DEFAULT NULL  COMMENT 'test' 
+```
+删除字段
+```sql
+alter table tableName drop column columnName
+--eg.
+alter table teacher drop column test
+```
+修改字段
+```sql
+alter  table 表名 modify column  `字段名`  类型 COMMENT '注释' 
+--eg.
+alter  table teacher modify column  `test`  varchar (200)  DEFAULT NULL  COMMENT '534534534' 
+
+```
