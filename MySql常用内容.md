@@ -40,6 +40,11 @@ ORDER BY
     C.ORDINAL_POSITION;
 ```
 
+#### 查询建表sql
+```sql
+show create table teacher
+```
+
 #### 检查表是否存在
 方法1    
 ```sql
