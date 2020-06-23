@@ -51,14 +51,15 @@ mysqldump -u [user name] -p[password] [database name] > [dump file]
 mysqldump -h x.x.x.x -u cpt -ppassword databaseName tableName --single-transaction --quick --lock-tables=false> xxx.sql
 ```
 `-p[password]`中间没有空格
-#### 参考资料
-[How to perform a mysqldump without a password prompt?](https://stackoverflow.com/questions/9293042/how-to-perform-a-mysqldump-without-a-password-prompt)   
-[关于MYSQLDUMP命令密码的输入问题](http://bbs.chinaunix.net/thread-740530-1-1.html)   
 4.>箭头的问题
 可以去掉箭头
 ```sql
 mysqldump -h 数据库ip -u 用户名 -p密码 数据库 数据表 -r 备份文件位置.sql
 ``` 
+#### 参考资料
+[How to perform a mysqldump without a password prompt?](https://stackoverflow.com/questions/9293042/how-to-perform-a-mysqldump-without-a-password-prompt)   
+[关于MYSQLDUMP命令密码的输入问题](http://bbs.chinaunix.net/thread-740530-1-1.html)     
+[mysqldump and restore with special characters. øæåØÆÅ](https://stackoverflow.com/questions/3583691/mysqldump-and-restore-with-special-characters-%C3%B8%C3%A6%C3%A5%C3%98%C3%86%C3%85)    
 
 ## 在C#中使用mysqldump
 ```C#
