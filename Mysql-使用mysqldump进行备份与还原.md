@@ -79,3 +79,7 @@ using (StreamWriter SW = new StreamWriter(StreamDB))
 ```
 来自[Re: Problems trying to run mysqldump from c#](https://forums.mysql.com/read.php?38,214274,222399)        
 或者有现成的库[MySqlBackup.Net](https://github.com/MySqlBackupNET/MySqlBackup.Net)，说明文档在[这里](https://www.codeproject.com/Articles/256466/MySqlBackup-NET)    
+#### 参考资料
+[Connect C# to MySQL](https://www.codeproject.com/Articles/43438/Connect-C-to-MySQL)    
+[Backup and Restore a MySQL Database in C#.NET](https://www.dotnetspider.com/resources/19537-MySQL-Database-Backup-Restore-from-C-NET.aspx)    
+
