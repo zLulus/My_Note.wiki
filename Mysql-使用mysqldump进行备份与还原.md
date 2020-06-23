@@ -48,7 +48,7 @@ password=secret
 （2）每次命令时输入   
 ```sql
 mysqldump -u [user name] -p[password] [database name] > [dump file]
-mysqldump -h x.x.x.x -u cpt -ppassword databaseName tableName --single-transaction --quick --lock-tables=false> xxx.sql
+mysqldump -h x.x.x.x -u userName -ppassword databaseName tableName --single-transaction --quick --lock-tables=false> xxx.sql
 ```
 `-p[password]`中间没有空格
 4.>箭头的问题
@@ -85,6 +85,7 @@ using (StreamWriter SW = new StreamWriter(StreamDB))
 ```
 来自[Re: Problems trying to run mysqldump from c#](https://forums.mysql.com/read.php?38,214274,222399)        
 或者有现成的库[MySqlBackup.Net](https://github.com/MySqlBackupNET/MySqlBackup.Net)，说明文档在[这里](https://www.codeproject.com/Articles/256466/MySqlBackup-NET)    
+↑亲测有效，强烈推荐，不过现在好像没有更新了~    
 #### 参考资料
 [Connect C# to MySQL](https://www.codeproject.com/Articles/43438/Connect-C-to-MySQL)    
 [Backup and Restore a MySQL Database in C#.NET](https://www.dotnetspider.com/resources/19537-MySQL-Database-Backup-Restore-from-C-NET.aspx)    
