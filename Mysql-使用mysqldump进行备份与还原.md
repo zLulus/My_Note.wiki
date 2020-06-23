@@ -28,7 +28,12 @@ mysqldump -h 数据库ip -u 用户名 -p --single-transaction --quick --lock-tab
 mysql -h 数据库ip -u 用户名 -p 数据库名称 < 数据还原文件位置.sql
 再次输入密码
 ```
-#### 注意
+#### 参考链接
+[Use mysqldump to Back Up MySQL or MariaDB](https://www.linode.com/docs/databases/mysql/use-mysqldump-to-back-up-mysql-or-mariadb/)     
+[Using mysqldump for Backups](https://dev.mysql.com/doc/refman/8.0/en/using-mysqldump.html)      
+[mysqldump 选项](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tab)    
+
+## 注意
 1.mysqldump支持连接远程数据库并进行备份、还原操作     
 需要注意的是，远程的备份和还原文件，是读取当前客户端所在的系统文件，而不是服务器的文件     
 2.mysqldump也可以输出为`txt`、`csv`、`xml`等格式       
@@ -50,7 +55,27 @@ mysqldump -h x.x.x.x -u cpt -ppassword databaseName tableName --single-transacti
 [How to perform a mysqldump without a password prompt?](https://stackoverflow.com/questions/9293042/how-to-perform-a-mysqldump-without-a-password-prompt)   
 [关于MYSQLDUMP命令密码的输入问题](http://bbs.chinaunix.net/thread-740530-1-1.html)    
 
-## 参考链接
-[Use mysqldump to Back Up MySQL or MariaDB](https://www.linode.com/docs/databases/mysql/use-mysqldump-to-back-up-mysql-or-mariadb/)     
-[Using mysqldump for Backups](https://dev.mysql.com/doc/refman/8.0/en/using-mysqldump.html)      
-[mysqldump 选项](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tab)    
+## 在C#中使用mysqldump
+```C#
+FileStream StreamDB = new FileStream("dbData.sql", FileMode.Create, FileAccess.Write);
+using (StreamWriter SW = new StreamWriter(StreamDB))
+{
+    ProcessStartInfo proc = new ProcessStartInfo();
+    string cmd = " --host=localhost --user=root --password=pass dbData";
+    proc.FileName = "C:\\Program Files\\MySQL\\MySQL Server5.0\\bin\\mysqldump.exe";
+    proc.RedirectStandardInput = false;
+    proc.RedirectStandardOutput = true;
+    proc.UseShellExecute = false;
+    proc.WindowStyle = ProcessWindowStyle.Minimized;
+    proc.Arguments = cmd;
+    proc.CreateNoWindow = true;
+    Process p = Process.Start(proc);
+    SW.Write(p.StandardOutput.ReadToEnd());
+    p.WaitForExit();
+    p.Close();
+    SW.Close();
+    StreamDB.Close();
+}
+```
+来自[Re: Problems trying to run mysqldump from c#](https://forums.mysql.com/read.php?38,214274,222399)        
+或者有现成的库[MySqlBackup.Net](https://github.com/MySqlBackupNET/MySqlBackup.Net)，说明文档在[这里](https://www.codeproject.com/Articles/256466/MySqlBackup-NET)    
