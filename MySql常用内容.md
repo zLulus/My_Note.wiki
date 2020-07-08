@@ -186,3 +186,5 @@ ALTER TABLE tableName ADD PRIMARY KEY(id);
 ```sql
 alter table tableName drop primary key, add primary key(id,id2);
 ```
+参考资料:    
+[ALTER TABLE to add a composite primary key](https://stackoverflow.com/questions/8859353/alter-table-to-add-a-composite-primary-key)   
