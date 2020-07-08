@@ -169,3 +169,20 @@ alter  table 表名 modify column  `字段名`  类型 COMMENT '注释'
 --eg.
 alter  table teacher modify column  `test`  varchar (200)  DEFAULT NULL  COMMENT '534534534' 
 ```
+
+#### 主键
+新增主键（原表没有主键）
+```sql
+ALTER TABLE tableName ADD PRIMARY KEY(id);
+--复合主键
+ALTER TABLE tableName ADD PRIMARY KEY(id,id2);
+```
+新增主键（原表有主键）
+```sql
+ALTER TABLE tableName DROP PRIMARY KEY;
+ALTER TABLE tableName ADD PRIMARY KEY(id);
+```
+特殊情况：原表有主键，且主键为自增长，则不能使用上述方式，正确写法如下：
+```sql
+alter table tableName drop primary key, add primary key(id,id2);
+```
