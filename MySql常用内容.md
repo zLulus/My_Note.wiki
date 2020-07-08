@@ -188,3 +188,12 @@ alter table tableName drop primary key, add primary key(id,id2);
 ```
 参考资料:    
 [ALTER TABLE to add a composite primary key](https://stackoverflow.com/questions/8859353/alter-table-to-add-a-composite-primary-key)   
+
+#### 分区
+检查是否已存在分区
+```sql
+select *
+from INFORMATION_SCHEMA.`PARTITIONS`
+where table_schema='schemaName'
+and table_name='tableName'
+```
