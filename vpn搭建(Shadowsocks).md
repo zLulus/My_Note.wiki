@@ -24,8 +24,26 @@
 #### 其他
 Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
 
+## ubuntu系统搭建vpn 更新
+1.连接vps，并重置root密码，以root身份登录([ubuntu常识](https://github.com/zLulus/My_Note/wiki/ubuntu%E5%B8%B8%E8%AF%86))    
+```cmd
+ssh userName@IP
+#输入密码
+#重置root密码
+#root登录
+su root
+```
+2.安装[shadowsocks](https://github.com/shadowsocks/shadowsocks/tree/master)      
+```cmd
+apt-get install python-pip
+pip install git+https://github.com/shadowsocks/shadowsocks.git@master
+```
+3.启动    
+```cmd
+sudo ssserver -p 443 -k password -m aes-256-cfb --user nobody -d start
+```
+
 ## shadowsocks
-[shadowsocks](https://github.com/shadowsocks/shadowsocks/tree/master)    
 
 ## ubuntu系统搭建vpn    
 以下讲的是ubuntu系统搭建vpn    
