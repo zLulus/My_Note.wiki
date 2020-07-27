@@ -22,7 +22,8 @@
 2.设置防火墙：[操作链接](http://www.xitongcheng.com/jiaocheng/win10_article_12908.html)      
 
 #### 其他
-Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)    
+Windows系统搭建vpn参见：[链接](https://github.com/microexs/PowerAdmin/blob/master/OperationAndMaintenance.md#%E6%90%AD%E5%BB%BAshadowsocks-server)     
+[Install Shadowsocks Server on Windows](https://github.com/shadowsocks/shadowsocks/wiki/Install-Shadowsocks-Server-on-Windows)   
 
 ## ubuntu系统搭建vpn 更新
 1.连接vps，并重置root密码，以root身份登录([ubuntu常识](https://github.com/zLulus/My_Note/wiki/ubuntu%E5%B8%B8%E8%AF%86))    
