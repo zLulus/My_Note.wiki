@@ -153,3 +153,6 @@ ItemsControl是一个列表的内容，之前列表使用DataGrid，但加载速
 
 #### 示例代码
 [ItemsControls](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/ItemsControls)
+
+#### 参考资料
+[ItemsControl 解析](https://www.cnblogs.com/xiaokang088/archive/2011/04/15/2016719.html)
