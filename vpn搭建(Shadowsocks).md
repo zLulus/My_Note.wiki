@@ -34,7 +34,7 @@ ssh userName@IP
 #root登录
 su root
 ```
-2.安装[shadowsocks](https://github.com/shadowsocks/shadowsocks/tree/master)      
+2.安装[shadowsocks](https://github.com/shadowsocks/shadowsocks/tree/master)   
 ```cmd
 apt-get install python-pip
 pip install git+https://github.com/shadowsocks/shadowsocks.git@master
@@ -44,7 +44,24 @@ pip install git+https://github.com/shadowsocks/shadowsocks.git@master
 sudo ssserver -p 443 -k password -m aes-256-cfb --user nobody -d start
 ```
 
-## shadowsocks
+以root登录后，另一种方式[iMeiji/shadowsocks_install](https://github.com/iMeiji/shadowsocks_install/wiki)     
+```
+wget --no-check-certificate https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocksR.sh
+#获得权限
+chmod -R a+r *
+./shadowsocksR.sh
+```
+完成后配置密码等内容   
+```
+Congratulations, ShadowsocksR server install completed!
+Your Server IP        :  
+Your Server Port      :  
+Your Password         :  
+Your Protocol         :  
+Your obfs             :  
+Your Encryption Method:  aes-256-cfb
+```
+注意关闭防火墙，配置出入站规则  
 
 ## ubuntu系统搭建vpn    
 以下讲的是ubuntu系统搭建vpn    
