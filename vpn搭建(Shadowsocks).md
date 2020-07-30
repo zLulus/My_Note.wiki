@@ -59,7 +59,7 @@ Your Server Port      :
 Your Password         :  
 Your Protocol         :  
 Your obfs             :  
-Your Encryption Method:  aes-256-cfb
+Your Encryption Method:  
 ```
 注意关闭防火墙，配置出入站规则  
 
