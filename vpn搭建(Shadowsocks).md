@@ -61,7 +61,7 @@ Your Protocol         :
 Your obfs             :  
 Your Encryption Method:  
 ```
-注意关闭防火墙，配置出入站规则  
+注意关闭`防火墙`，配置`出入站规则`    
 
 ## ubuntu系统搭建vpn    
 以下讲的是ubuntu系统搭建vpn    
