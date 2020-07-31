@@ -47,8 +47,8 @@ sudo ssserver -p 443 -k password -m aes-256-cfb --user nobody -d start
 以root登录后，另一种方式[iMeiji/shadowsocks_install](https://github.com/iMeiji/shadowsocks_install/wiki)     
 ```
 wget --no-check-certificate https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocksR.sh
-#获得权限
-chmod -R a+r *
+#获得目录权限
+sudo chmod -R 777 ./
 ./shadowsocksR.sh
 ```
 完成后配置密码等内容   
