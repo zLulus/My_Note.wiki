@@ -1,4 +1,5 @@
-效果如图：
+效果如图：    
+![9EC78026-2C8A-4435-998B-5FE4D3FF9FA2](https://user-images.githubusercontent.com/19277908/89091673-e287b880-d3dd-11ea-9c2d-6b4260b669cc.png)    
 
 #### 关键代码
 ListView的DataTemplate是一个单一折叠项的内容   
