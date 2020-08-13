@@ -86,6 +86,9 @@ using (StreamWriter SW = new StreamWriter(StreamDB))
 来自[Re: Problems trying to run mysqldump from c#](https://forums.mysql.com/read.php?38,214274,222399)        
 或者有现成的库[MySqlBackup.Net](https://github.com/MySqlBackupNET/MySqlBackup.Net)，说明文档在[这里](https://www.codeproject.com/Articles/256466/MySqlBackup-NET)    
 ↑亲测有效，强烈推荐，不过现在好像没有更新了~    
+使用[MySqlBackup.Net](https://github.com/MySqlBackupNET/MySqlBackup.Net)需要注意如果数据量较大，可能出现操作超时的问题：`Timeout expired. The timeout period elapsed prior to completion of the operation or the server is not responding.`    
+需要将Command的`CommandTimeout`设置大一些    
+
 #### 参考资料
 [Connect C# to MySQL](https://www.codeproject.com/Articles/43438/Connect-C-to-MySQL)    
 [Backup and Restore a MySQL Database in C#.NET](https://www.dotnetspider.com/resources/19537-MySQL-Database-Backup-Restore-from-C-NET.aspx)    
