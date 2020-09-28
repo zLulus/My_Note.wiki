@@ -1,3 +1,5 @@
+本文主要探讨ComboBox的数据源设置、选中数据的绑定（SelectedItem和SelectedValue用法）的问题    
+
 #### 绑定数据源 & 设置显示路径
 ```C#
 <ComboBox ItemsSource="{Binding Fruits}" DisplayMemberPath="Name" ></ComboBox>
