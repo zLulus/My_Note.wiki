@@ -1,6 +1,6 @@
 #### 绑定数据源 & 设置显示路径
 ```C#
-<ComboBox ItemsSource="{Binding Fruits}" DisplayMemberPath="Name" />
+<ComboBox ItemsSource="{Binding Fruits}" DisplayMemberPath="Name" ></ComboBox>
 ```
 ComboBox单项的数据结构为`FruitViewModel`
 ```C#
@@ -96,7 +96,7 @@ DataContext = vm;
 #### SelectedValue和SelectedValuePath
 1.在不设置`SelectedValuePath`时，SelectedValue和SelectedItem等效
 ```C#
-<ComboBox SelectedValue="{Binding SelectValueFruit,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></ComboBox>
+<ComboBox Name="comboBox" SelectedValue="{Binding SelectValueFruit,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></ComboBox>
 ```
 查看绑定情况，此时SelectedValue绑定对象是`SelectValueFruit`(FruitViewModel类)
 ```C#
@@ -109,9 +109,9 @@ DataContext = vm;
 <Label Content="Select Value(.Name):"></Label>
 <Label Content="{Binding ElementName=comboBox,Path=SelectedValue.Name, Mode=OneWay,UpdateSourceTrigger=PropertyChanged}"></Label>
 ```
-2.设置`SelectedValuePath`，则`SelectedValue`的数据为该路径的数据
+2.设置`SelectedValuePath`，则`SelectedValue`根据路径绑定对象
 ```C#
-<ComboBox SelectedValuePath="Name" SelectedValue="{Binding SelectValueFruitName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></ComboBox>
+<ComboBox Name="comboBox" SelectedValuePath="Name" SelectedValue="{Binding SelectValueFruitName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></ComboBox>
 ```
 查看绑定情况，此时SelectedValue绑定对象是SelectValueFruitName（Name字符串）
 ```C#
