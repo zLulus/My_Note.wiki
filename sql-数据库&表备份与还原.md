@@ -8,6 +8,8 @@ backup database Test to disk='D:/Test.bak'
 ```sql
 restore database Test from disk='D:/Test.bak'
 ```
+Tips:     
+还原.bak文件，选择了文件后，还原的备份集一栏为空，可能的原因有1..bak文件与当前数据库版本不匹配（数据库版本低于.bak文件版本），2.数据库文件损坏     
 
 #### 备份数据表
 ```sql
