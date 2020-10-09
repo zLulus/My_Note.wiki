@@ -30,7 +30,7 @@ public class OverThirteenValidationRule : ValidationRule
 ```
 
 #### 通过MultiDataTrigger绑定提交按钮的IsEnabled属性
-通过`Path`获得每个输入框的`Validation.HasError`值
+通过`Path`获得每个输入框的`Validation.HasError`值，当所有TextBox的HasError=false时，设置提交按钮可用   
 ```C#
 <Button Content="Submit" Name="buttonSubmit">
     <Button.Style>
