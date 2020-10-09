@@ -2,7 +2,7 @@
 比如[自定义内容的弹窗](https://github.com/zLulus/My_Note/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E5%86%85%E5%AE%B9%E7%9A%84%E5%BC%B9%E7%AA%97)就是这种情况   
 此时，我们希望无论自定义内容是什么，它都可以控制弹窗Window的提交按钮    
 
-效果如图 
+效果如图    
 ![20201009_155750](https://user-images.githubusercontent.com/19277908/95559525-7e6f1980-0a4a-11eb-8795-f27119c0fee4.gif)   
 这里的内容和弹窗是分隔开的   
 
