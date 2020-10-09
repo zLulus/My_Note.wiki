@@ -1,7 +1,7 @@
-效果如图
+效果如图    
+![20201009_154551](https://user-images.githubusercontent.com/19277908/95557079-e02d8480-0a46-11eb-9e01-89ef84ba477e.gif)    
 
-
-验证表单的关键是使用`ValidationRule`，官方资料[ValidationRule 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.windows.controls.validationrule?view=netcore-3.1&WT.mc_id=DT-MVP-5003010)、[How to: Implement Binding Validation](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-implement-binding-validation?view=netframeworkdesktop-4.8&WT.mc_id=DT-MVP-5003010)   
+验证表单的关键是使用`ValidationRule`，官方资料:[ValidationRule 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.windows.controls.validationrule?view=netcore-3.1&WT.mc_id=DT-MVP-5003010)、[How to: Implement Binding Validation](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-implement-binding-validation?view=netframeworkdesktop-4.8&WT.mc_id=DT-MVP-5003010)   
 
 #### 继承ValidationRule实现验证类
 ```C#
@@ -52,7 +52,7 @@ public class LengLimitValidationRule: ValidationRule
 ```
 
 #### 为输入框添加验证
-```C#
+```xml
 <Label Content="姓名"></Label>
 <TextBox x:Name="nameTextBox" TextChanged="TextBox_TextChanged">
     <TextBox.Text>
@@ -75,11 +75,23 @@ public class LengLimitValidationRule: ValidationRule
 ```C#
 private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
 {
+    ResetSubmitButton();
+}
+
+private void ResetSubmitButton()
+{
     var b1 = Validation.GetHasError(nameTextBox);
     var b2 = Validation.GetHasError(ageTextBox);
     var b3 = Validation.GetHasError(remarkTextBox);
 
     submitButton.IsEnabled = !b1 && !b2 && !b3;
+}
+```
+初始化的时候也要加上判断
+```C#
+private void UserControl_Loaded(object sender, RoutedEventArgs e)
+{
+    ResetSubmitButton();
 }
 ```
 
