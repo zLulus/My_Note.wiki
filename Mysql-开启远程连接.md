@@ -7,6 +7,10 @@ update user set host = '%' where user = 'root';
 FLUSH PRIVILEGES;
 ```
 不需要重启MySQL服务   
+查询语句
+```sql
+select host,user from user;
+```
 执行结果如图    
 ![_EKD@_3OHP2N05TDF7D$IFT](https://user-images.githubusercontent.com/19277908/95648571-e9802500-0b0a-11eb-8660-1803b7b524e0.png)    
 
