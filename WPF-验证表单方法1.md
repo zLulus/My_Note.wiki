@@ -95,6 +95,18 @@ private void UserControl_Loaded(object sender, RoutedEventArgs e)
 }
 ```
 
+#### 错误信息显示
+```C#
+<Style TargetType="TextBox">
+    <Style.Triggers>
+        <Trigger Property="Validation.HasError" Value="True">
+            <Setter Property="ToolTip"
+                    Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+        </Trigger>
+    </Style.Triggers>
+</Style>
+```
+
 #### 示例代码
 [ValidationForm1](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/ValidationForms/ValidationForm1)
 
