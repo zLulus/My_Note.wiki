@@ -96,7 +96,7 @@ private void UserControl_Loaded(object sender, RoutedEventArgs e)
 ```
 
 #### 错误信息显示
-```C#
+```xml
 <Style TargetType="TextBox">
     <Style.Triggers>
         <Trigger Property="Validation.HasError" Value="True">
