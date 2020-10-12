@@ -4,7 +4,7 @@ Microsoft.EntityFrameworkCore.Sqlite
 Microsoft.EntityFrameworkCore.Design
 ```
 
-使用`Navicat`创建sqlite数据库
+使用`Navicat`创建sqlite数据库    
 ![QQ图片20200412200947](https://user-images.githubusercontent.com/19277908/79068485-d1fde600-7cf9-11ea-822d-8afe09d0cb9d.png)    
 
 创建上下文
