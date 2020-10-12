@@ -1,0 +1,3 @@
+数据定义：create/alter/drop table/trigger/index/function/存储过程/约束/…   
+数据操纵：select/update/insert/delete   
+数据控制：grant/revoke   
