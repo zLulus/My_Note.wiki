@@ -157,3 +157,6 @@ ItemsControl是一个列表的内容，之前列表使用DataGrid，但加载速
 
 #### 参考资料
 [ItemsControl 解析](https://www.cnblogs.com/xiaokang088/archive/2011/04/15/2016719.html)
+
+#### 其他实现方式
+[How to: Group, sort, and filter data in the DataGrid control](https://docs.microsoft.com/zh-cn/dotnet/desktop/wpf/controls/how-to-group-sort-and-filter-data-in-the-datagrid-control?view=netframeworkdesktop-4.8&WT.mc_id=DT-MVP-5003010)
