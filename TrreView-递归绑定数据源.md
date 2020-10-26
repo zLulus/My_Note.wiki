@@ -1,3 +1,4 @@
+数据结构
 ```C#
 public class DisplayViewModel
 {
@@ -6,6 +7,7 @@ public class DisplayViewModel
 }
 ```
 
+前端TreeView通过`ItemTemplate`为其子级设置样式
 ```xml
 <TreeView x:Name="treeView">
     <TreeView.ItemTemplate>
@@ -18,6 +20,7 @@ public class DisplayViewModel
 </TreeView>
 ```
 
+设置数据源
 ```C#
 List<DisplayViewModel> vm = new List<DisplayViewModel>();
 DisplayViewModel oneData = new DisplayViewModel() { Name="1", Children=new List<DisplayViewModel>()};
@@ -44,7 +47,7 @@ treeView.ItemsSource = vm;
 ```
 
 #### 示例代码
-
+[示例代码](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/TreeViewBind)
 
 #### 参考资料
 [WPF下递归生成树形数据绑定到TreeView上](https://www.cnblogs.com/yeyunfei/p/5408931.html)
