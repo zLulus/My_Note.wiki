@@ -209,7 +209,7 @@ private void ServiceStop(string serviceName)
 1、3、4适合跟进调试，2适合长期测试并查看问题     
 
 #### 示例代码     
-[示例代码](https://github.com/zLulus/NotePractice/WindowsService)     
+[示例代码](https://github.com/zLulus/NotePractice/blob/dev3/WindowsService)     
 
 #### 参考资料
 [使用C#创建Windows服务](https://www.cnblogs.com/cncc/p/7170951.html)     
