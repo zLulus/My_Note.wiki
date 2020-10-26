@@ -1,3 +1,5 @@
+效果如图
+
 数据结构
 ```C#
 public class DisplayViewModel
