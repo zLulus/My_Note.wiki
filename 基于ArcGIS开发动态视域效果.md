@@ -92,7 +92,7 @@ private GeodeticDistanceResult MoveTank(MapPoint endPoint)
 ```
 
 #### 注意事项
-坦克模型需要下载，如果安装了`ArcGIS Runtime Local Server SDK`则有该模型，否则可以在[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的`Offline data`下下载    
+坦克模型需要下载，如果安装了`ArcGIS Runtime Local Server SDK`则有该模型，如果不想安装，也可以在[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的`Offline data`下下载    
 
 #### 示例代码
 [CubeCollision.xaml](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml)   
