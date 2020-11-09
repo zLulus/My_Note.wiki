@@ -148,3 +148,6 @@ private Esri.ArcGISRuntime.Geometry.Polygon GetSelectFeatureGeometryRealCube(Geo
 #### 示例代码
 [CubeCollision.xaml](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml)   
 [CubeCollision.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml.cs)    
+
+#### 注意事项
+本文只完成了同一立方体高程相同的情况的讨论   
