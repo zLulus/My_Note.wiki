@@ -4,10 +4,10 @@ sdk为`ArcGIS Runtime SDK for .NET`(100.9.0)，参考资料有[Viewshed (locatio
 本文主要在动态视域的基础上添加了自定义路线，实现效果如图    
 ![坦克](https://user-images.githubusercontent.com/19277908/98502948-59aad380-228e-11eb-9b42-c4cc71f43631.gif)    
 
-[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的官方示例为手动点击触发，想将其变为自定义路线循环运行，需要完成以下几点:
-设置一个定时器，完成坦克移动的整个轨迹     
-`MoveTank`方法每次只移动了一点点距离，需要循环调用来完成从一个点到另一个点的移动     
-基于上一点，每次调用完`MoveTank`方法后，判断坦克是否达到目标点（这里允许有一些误差），以便切换到下一个目标点     
+[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的官方示例为手动点击触发，想将其变为自定义路线循环运行，需要完成以下几点:     
+1.设置一个定时器，完成坦克移动的整个轨迹        
+2.`MoveTank`方法每次只移动了一点点距离，需要循环调用来完成从一个点到另一个点的移动        
+3.基于上一点，每次调用完`MoveTank`方法后，判断坦克是否达到目标点（这里允许有一些误差），以便切换到下一个目标点        
 
 #### 关键代码
 设置定时器
@@ -92,8 +92,8 @@ private GeodeticDistanceResult MoveTank(MapPoint endPoint)
 ```
 
 #### 注意事项
-坦克模型
+坦克模型需要下载，如果安装了`ArcGIS Runtime Local Server SDK`则有该模型，否则可以在[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的`Offline data`下下载    
 
 #### 示例代码
-[CubeCollision.xaml](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml)
-[CubeCollision.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml.cs)
+[CubeCollision.xaml](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml)   
+[CubeCollision.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/ArcGIS3D.WpfDemo/CubeCollision.xaml.cs)    
