@@ -109,5 +109,6 @@ and f_geometry_column = 'geom';
 
 #### 注意
 以上的`geom`是指空间字段，不一定是"geom"这个字符串    
+空间字段的实际名称可以在`geometry_columns`中查询      
 
 
