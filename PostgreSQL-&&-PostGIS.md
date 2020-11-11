@@ -110,9 +110,10 @@ and f_geometry_column = 'geom';
 ## 空间查询
 这里展示表空间字段和目标`Geometry`求空间关系
 ```sql
-select * from tableName where ST_Intersects(geom,'SRID=4523;POINT(0 0)'::geometry)=false
+select * from tableName where ST_Intersects(geom,'SRID=4523;POINT(0 0)'::geometry)=true
 ```
-注意需保证二者SRID一致，否则无法查询   
+结果为`true`表示查询符合条件的数据，为`false`为查询不符合条件的数据    
+注意需保证二者SRID一致，否则无法查询    
 #### 空间关系列举
 [ST_Contains](https://postgis.net/docs/ST_Contains.html)   
 [ST_Intersects](https://postgis.net/docs/ST_Intersects.html)   
