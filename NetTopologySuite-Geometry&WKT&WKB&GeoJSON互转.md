@@ -52,3 +52,6 @@ NetTopologySuite.Geometries.Geometry geom = reader.Read(wkbBytes);
 
 #### 示例代码
 [ConvertDataWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/Demo/Datas/ConvertDataWindow.xaml.cs)
+
+#### 参考资料
+[NetTopologySuite.IO](https://nettopologysuite.github.io/NetTopologySuite/api/NetTopologySuite.IO.html)
