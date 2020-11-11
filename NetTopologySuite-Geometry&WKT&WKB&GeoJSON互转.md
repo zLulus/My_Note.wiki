@@ -26,6 +26,11 @@ WKTReader reader = new WKTReader();
 NetTopologySuite.Geometries.Geometry geom = reader.Read(WKTText);
 ```
 
+#### Geometry To WKT
+```C#
+
+```
+
 #### GeoJSON To Geometry
 ```C#
 //引用NetTopologySuite.IO.GeoJSON
@@ -40,5 +45,10 @@ WKBReader reader = new WKBReader();
 NetTopologySuite.Geometries.Geometry geom = reader.Read(wkbBytes);
 ```
 
+#### #### Geometry To WKB
+```C#
+
+```
+
 #### 示例代码
-[ConvertDataWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISNewWpfDemo/ConvertDataWindow.xaml.cs)
+[ConvertDataWindow](https://github.com/zLulus/NotePractice/blob/dev3/WPF/ArcGISWpfDemo/Demo/Datas/ConvertDataWindow.xaml.cs)
