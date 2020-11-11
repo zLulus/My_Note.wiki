@@ -28,7 +28,8 @@ NetTopologySuite.Geometries.Geometry geom = reader.Read(WKTText);
 
 #### Geometry To WKT
 ```C#
-
+WKTWriter writer = new WKTWriter();
+var wkt = writer.Write(geo);
 ```
 
 #### GeoJSON To Geometry
@@ -47,7 +48,8 @@ NetTopologySuite.Geometries.Geometry geom = reader.Read(wkbBytes);
 
 #### #### Geometry To WKB
 ```C#
-
+WKBWriter writer = new WKBWriter();
+var bytes= writer.Write(geo);
 ```
 
 #### 示例代码
