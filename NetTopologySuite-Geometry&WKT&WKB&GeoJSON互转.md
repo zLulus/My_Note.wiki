@@ -46,7 +46,7 @@ WKBReader reader = new WKBReader();
 NetTopologySuite.Geometries.Geometry geom = reader.Read(wkbBytes);
 ```
 
-#### #### Geometry To WKB
+#### Geometry To WKB
 ```C#
 WKBWriter writer = new WKBWriter();
 var bytes= writer.Write(geo);
