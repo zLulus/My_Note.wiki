@@ -107,8 +107,22 @@ and f_geometry_column = 'geom';
 [ST_GeometryType](https://postgis.net/docs/ST_GeometryType.html)   
 [How to get the geometry type of an empty PostGIS table?](https://gis.stackexchange.com/questions/89200/how-to-get-the-geometry-type-of-an-empty-postgis-table)    
 
+## 空间查询
+这里展示表空间字段和目标`Geometry`求空间关系
+```sql
+select * from tableName where ST_Intersects(geom,'SRID=4523;POINT(0 0)'::geometry)=false
+```
+注意需保证二者SRID一致，否则无法查询   
+#### 空间关系列举
+[ST_Contains](https://postgis.net/docs/ST_Contains.html)   
+[ST_Intersects](https://postgis.net/docs/ST_Intersects.html)   
+[ST_Crosses](https://postgis.net/docs/ST_Crosses.html)  
+[ST_Touches](https://postgis.net/docs/ST_Touches.html)   
+[ST_DWithin](https://postgis.net/docs/ST_DWithin.html)    
+[ST_Intersection](https://postgis.net/docs/ST_Intersection.html)   
+
 #### 注意
-以上的`geom`是指空间字段，不一定是"geom"这个字符串    
+以上的`geom`是指空间字段，不一定是"geom"这个字符串     
 空间字段的实际名称可以在`geometry_columns`中查询      
 
 
