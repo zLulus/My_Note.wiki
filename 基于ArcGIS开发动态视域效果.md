@@ -2,7 +2,7 @@
 sdk为`ArcGIS Runtime SDK for .NET`(100.9.0)，参考资料有[Viewshed (location)](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-location/)，[Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)    
 
 本文主要在动态视域的基础上添加了自定义路线，实现效果如图    
-![坦克](https://user-images.githubusercontent.com/19277908/98502948-59aad380-228e-11eb-9b42-c4cc71f43631.gif)    
+![坦克](https://user-images.githubusercontent.com/19277908/99024910-946c7e80-25a2-11eb-8195-f311525e7a34.gif)        
 
 [Viewshed for GeoElement](https://developers.arcgis.com/net/latest/wpf/sample-code/viewshed-for-geoelement/)的官方示例为手动点击触发，想将其变为自定义路线循环运行，需要完成以下几点:     
 1.设置一个定时器，完成坦克移动的整个轨迹        
