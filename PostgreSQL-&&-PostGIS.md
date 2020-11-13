@@ -69,7 +69,12 @@ SELECT ST_Extent(geom)::varchar as table_extent FROM tableName;
 ```
 BOX(35307504.5269217 3330334.18584413,35490036.5589796 3480141.43829077)
 ```
-这里将`box2d`对象转换为字符串后，自行处理（比如正则表达式）    
+这里将`box2d`对象转换为字符串后，自行处理（比如正则表达式）  
+如果想得到`geometry`对象，则可以使用下面的语句
+```sql
+SELECT ST_AsText(ST_Extent(geom)) as table_extent FROM tableName;
+SELECT ST_AsText(ST_SetSRID(ST_Extent(geom),srid)) as table_extent FROM tableName;
+```  
 #### 参考资料  
 [Bounding box for PostGIS table](https://gis.stackexchange.com/questions/14948/bounding-box-for-postgis-table)      
 [ST_Extent](http://www.postgis.net/docs/ST_Extent.html)         
