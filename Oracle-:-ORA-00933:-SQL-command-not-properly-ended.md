@@ -13,7 +13,7 @@ ORA-00933: SQL command not properly ended
 比较好的博客有[How To Resolve ORA-00933 SQL Command Not Properly Ended](https://www.databasestar.com/ora-00933/)      
 可以说这个问题产生的原因五花八门     
 我的问题也很奇怪，我使用Navicat直连数据库，并执行语句进行测试，测试通过    
-```
+```sql
 delete from d1 
 where ID in 
 (select d1.ID 
@@ -32,7 +32,7 @@ where d2.xxx = '...');
 ORA 00933: SQL command not properly ended
 ```
 这令我百思不得其解，后来通过测试发现：把最后的逗号去掉就可以了，即变成：
-```
+```sql
 delete from d1 
 where ID in 
 (select d1.ID 
