@@ -31,7 +31,7 @@ where d2.xxx = '...');
 ```
 ORA 00933: SQL command not properly ended
 ```
-这令我百思不得其解，后来通过测试发现：把最后的逗号去掉就可以了，即变成：
+这令我百思不得其解，后来通过测试发现：把最后的分号去掉就可以了，即变成：
 ```sql
 delete from d1 
 where ID in 
