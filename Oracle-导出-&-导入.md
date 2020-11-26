@@ -1,10 +1,58 @@
-#### 导出
+部分内容摘抄自[有关ORACLE数据库备份的总结](https://zhuanlan.zhihu.com/p/64206202)
+
+## 导出
 登录数据库所在服务器
 使用管理员身份运行`命令提示符`
-执行命令
+执行导出命令
 ```
 exp userName/password file=D:\BACKUP\yourdatabase.dmp buffer=100000 compress=N indexes=N direct=N rows=Y consistent=N log=D:\BACKUP\yourdatabase-log.log
 ```
+#### 参数
+```
+exp
+[USERID=name/passwd] 用户名密码相关信息
+[BUFFER=xx byte] 数据缓冲区大小
+[File=输出文件全路径] 导出的文件输出路径
+[TABLES=需要导出的表名，表名间已 ' , ' 分隔] 导出的数据表
+[COMPRESS=Y/N 导入到一个区]
+[RECORDLENGTH=xx] IO记录的长度，单位byte
+[INDEXES=Y/N] 导出索引
+[DIRECT=Y/N] 直接路径
+[LOG=日志文件路径] 屏幕输出的日志文件
+[ROWS=Y/N] 是否导出数据行，默认为Y，若为N，则只导出表结构
+[CONSISTENT=Y/N] 交叉表的一致性
+[FILESIZE=xx byte] 每个转储文件的最大大小，当导出的文件大小超过该值时，会生产新的文件。
+[QUERY="where 条件语句"] 用户导出表的子集的select子句，用于导出部分数据，该参数在 Windows、Linux下是不同的。Linux下需要添加'\'转义符。
+[CONSTRAINTS=Y/N] 是否导出约束条件
+[GRANTS=Y/N] 是否导出授权信息
+[STATISTICS=NONE/COMPUTE/ESTIMATE] 分析对象
+```
 
-#### 参考资料
-[有关ORACLE数据库备份的总结](https://zhuanlan.zhihu.com/p/64206202)
+## 导入
+目标是在一个新的表空间里面还原数据
+先新建表空间A
+保证登录用户有权限操作新建的表空间A
+使用管理员身份运行`命令提示符`
+执行导入命令
+```cmd
+
+```
+#### 参数
+```
+imp
+参数与EXP类似，
+[USERID]
+[BUFFER]
+[FROMUSER=用户列表] 所有者用户列表
+[TOUSER=用户列表] 导入的目标用户列表，与fromuser相对应
+[FILE=输入文件的路径信息]
+[TABLES=导入的表名信息]
+[IGNORE=Y/N] 是否忽略错误信息，若忽略，则无论导入的数据库是否有重复数据都会将数据导入，且无错误信息。
+[COMMIT=Y/N] 提交数组插入。默认为N，表示导完一张表后就进行提交；若设为Y，则表示，只有当缓冲区数据满时，才会提交，建议为Y，这样可以减少回滚段大小。
+[GRANTS=Y/N] 是否导入权限信息
+[STATISTICS=ALWAYS/NONE/SAFE/RECALCULATE] 统计信息，统计导入过程的相关信息
+[INDEXES=Y/N] 导出索引
+[RECORDLENGTH=xx] IO记录的长度，单位byte
+[ROWS=Y/N] 是否导入数据行，默认为Y，若为N，则只导入表结构
+[CONSTRAINTS=Y/N] 是否导入约束条件
+```
