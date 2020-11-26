@@ -1,5 +1,5 @@
 效果如图    
-![20201126_143650](https://user-images.githubusercontent.com/19277908/100316492-977d5b00-2ff5-11eb-966a-a5c3123e8b01.gif)    
+![20201126_143650](https://user-images.githubusercontent.com/19277908/100316492-977d5b00-2ff5-11eb-966a-a5c3123e8b01.gif)      
 
 #### 单选 
 ```xml
