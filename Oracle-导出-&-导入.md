@@ -1,6 +1,6 @@
 部分内容摘抄自[有关ORACLE数据库备份的总结](https://zhuanlan.zhihu.com/p/64206202)
 
-## 导出
+## 导出exp
 登录数据库所在服务器
 使用管理员身份运行`命令提示符`
 执行导出命令
@@ -28,7 +28,7 @@ exp
 [STATISTICS=NONE/COMPUTE/ESTIMATE] 分析对象
 ```
 
-## 导入
+## 导入imp
 目标是在一个新的表空间里面还原数据
 先新建表空间A并创建授权的用户，参考资料[Oracle中如何创建数据库](https://www.cnblogs.com/chanshuyi/p/3821023.html)    
 使用管理员身份运行`命令提示符`     
@@ -54,4 +54,36 @@ imp
 [RECORDLENGTH=xx] IO记录的长度，单位byte
 [ROWS=Y/N] 是否导入数据行，默认为Y，若为N，则只导入表结构
 [CONSTRAINTS=Y/N] 是否导入约束条件
+```
+
+## 导入impdp
+#### 创建表空间
+```sql
+create tablespace REGCERT3
+datafile 'REGCERT3.dbf' size 50M autoextend on
+```
+#### 创建用户
+```sql
+create user ccc3 identified by 123456
+default tablespace REGCERT3
+TEMPORARY TABLESPACE temp
+```
+ccc3是用户名，123456是密码     
+#### 赋予权限
+```sql
+grant connect,resource,dba to ccc3
+```
+#### 创建虚拟目录
+```sql
+create directory expnc_dir as 'D:\BACKUP'
+```
+注意，D:\BACKUP实际上没有被Oracle创建，需要手动创建，并放入.dmp文件    
+#### 导入数据
+cmd执行
+```cmd
+impdp 'sys/syspassword@ORCL as sysdba' directory=expnc_dir dumpfile=FULL.DMP remap_schema=SOURCE_USER:ccc3
+```
+或者
+```cmd
+impdp ccc3/123456 directory=expnc_dir dumpfile=FULL.DMP
 ```
