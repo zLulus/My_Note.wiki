@@ -1,4 +1,4 @@
-部分内容摘抄自[有关ORACLE数据库备份的总结](https://zhuanlan.zhihu.com/p/64206202)
+部分内容摘抄自[有关ORACLE数据库备份的总结](https://zhuanlan.zhihu.com/p/64206202)、[Oracle中如何创建数据库](https://www.cnblogs.com/chanshuyi/p/3821023.html)   
 
 ## 导出exp
 登录数据库所在服务器
@@ -87,3 +87,11 @@ impdp 'sys/syspassword@ORCL as sysdba' directory=expnc_dir dumpfile=FULL.DMP rem
 ```cmd
 impdp ccc3/123456 directory=expnc_dir dumpfile=FULL.DMP
 ```
+
+#### 参考资料
+imp&exp impdp&expdp的区别     
+[Oracle基础 exp/imp和expdp/impdp的区别](https://www.cnblogs.com/zhengcheng/p/4201567.html)    
+oracle数据导入导出的几种方式    
+[Oracle的数据 导入与导出-数据库（27）](https://zhuanlan.zhihu.com/p/73851450)   
+[oracle数据的导入导出（两种方法三种方式）](https://www.cnblogs.com/jasonboren/p/10926164.html)     
+[Oracle导出导入dmp文件(exp.imp命令行)](https://www.jianshu.com/p/33e87519a0b0)     
