@@ -13,3 +13,10 @@ git cherry-pick <commit id>
 比如    
 ![1](https://user-images.githubusercontent.com/19277908/38969786-7d5417d6-4381-11e8-9813-ddcd9a1b1a47.png)    
 略过合并代码的commit，只提交业务代码commit       
+
+## 补充
+可以结合`gir rebase`/`git reset`使用     
+eg.   
+A->B->C->D   
+只想要A和D，不要B和C的提交   
+即git reset到A版本，然后`git cherry-pick`D版本，然后提交，即可跳过B、C commit   
