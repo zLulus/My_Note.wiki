@@ -1,5 +1,5 @@
-效果如图
-![20201214_154224](https://user-images.githubusercontent.com/19277908/102053671-13173e80-3e23-11eb-963c-b94d8e796027.gif)
+效果如图    
+![20201214_154224](https://user-images.githubusercontent.com/19277908/102053671-13173e80-3e23-11eb-963c-b94d8e796027.gif)   
 
 #### 使用FolderBrowserDialog
 ```C#
