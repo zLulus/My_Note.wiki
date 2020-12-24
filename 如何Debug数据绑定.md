@@ -182,7 +182,7 @@ public partial class Window1 : Window
   }
 }
 ```
-现在，当你启动应用程序时，你将收到以下非常明显的错误：
+现在，当你启动应用程序时，你将收到以下非常明显的错误：    
 ![bindingerrormessage](https://user-images.githubusercontent.com/19277908/103051134-0d62eb00-45d1-11eb-8194-c669c5997e7e.png)
 
 ## 方法4：设置WPF跟踪设置
