@@ -5,6 +5,7 @@ Debug数据绑定的方式有以下几种:
 DataBinding表达式无效， 使用`跟踪输出(Trace Output)`来解决。
 DataBinding表达式有效，但结果不是预期的， 使用`调试转换器(Debug Converter)`来解决。
 添加`自定义跟踪侦听器`以侦听绑定错误，并在发生错误时将其弹出为消息框。
+设置WPF跟踪设置
 
 ## 方法1：在输出窗口中跟踪消息
 在示例中，TextBlock的Text属性绑定到StackPanel的属性`InvalidPath`，`InvalidPath`是一个不存在的属性。
@@ -182,3 +183,13 @@ public partial class Window1 : Window
 }
 ```
 现在，当你启动应用程序时，你将收到以下非常明显的错误：
+![bindingerrormessage](https://user-images.githubusercontent.com/19277908/103051134-0d62eb00-45d1-11eb-8194-c669c5997e7e.png)
+
+## 方法4：设置WPF跟踪设置
+![VS设置调试](https://user-images.githubusercontent.com/19277908/103051295-7d717100-45d1-11eb-9ea5-510b89bfee77.png)    
+WPF跟踪设置`数据绑定`的默认值为`错误`。 建议你将此设置更改为`警告`。设置为“错误”时，不会输出“警告”消息。    
+Tips:如果将此设置设置为“关”，则在“调试输出”窗口中将看不到任何WPF数据绑定错误。    
+
+#### 参考资料
+[如何：显示 WPF 跟踪信息](https://docs.microsoft.com/zh-cn/visualstudio/debugger/how-to-display-wpf-trace-information?view=vs-2019&WT.mc_id=DT-MVP-5003010)   
+[Visual Studio 2010 WPF Trace Settings Default Is Incorrect](https://web.archive.org/web/20150627034839/https://karlshifflett.wordpress.com/2010/06/24/visual-studio-2010-wpf-trace-settings-default-is-incorrect/)    
