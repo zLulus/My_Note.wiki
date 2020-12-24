@@ -4,6 +4,7 @@
 Debug数据绑定的方式有以下几种:
 DataBinding表达式无效， 使用`跟踪输出(Trace Output)`来解决。
 DataBinding表达式有效，但结果不是预期的， 使用`调试转换器(Debug Converter)`来解决。
+添加`自定义跟踪侦听器`以侦听绑定错误，并在发生错误时将其弹出为消息框。
 
 ## 方法1：在输出窗口中跟踪消息
 在示例中，TextBlock的Text属性绑定到StackPanel的属性`InvalidPath`，`InvalidPath`是一个不存在的属性。
@@ -85,3 +86,99 @@ public class DatabindingDebugConverter : IValueConverter
 </Window>
 ```
 这样，在ValueConverter中就可以对TextBlock的`Text`进行调试了。
+
+## 方法3：自定义跟踪侦听器
+添加自定义跟踪侦听器以侦听绑定错误，并在发生错误时将其弹出为消息框。
+为此，我们必须创建一个自定义的跟踪侦听器——我们自己的从`DefaultTraceListener`派生的类。
+跟踪侦听器是.NET中几乎所有调试/错误报告的背后——这几乎是所有调试输出的来源。你与跟踪侦听器的最直接交互可能来自于使用`Debug.WriteLine`和`Debug.Assert`。跟踪侦听器用于在发生故障时进行调试输出和消息框。
+
+我们的自定义跟踪侦听器实际上是一个非常简单的代码块，因此，我将所有内容放在一个块中，然后逐步进行遍历。
+```C#
+using System.Diagnostics;
+using System.Text;
+using System.Windows;
+
+namespace SOTC_BindingErrorTracer
+{
+  public class BindingErrorTraceListener : DefaultTraceListener
+  {
+    private static BindingErrorTraceListener _Listener;
+
+    public static void SetTrace()
+    { SetTrace(SourceLevels.Error, TraceOptions.None); }
+
+    public static void SetTrace(SourceLevels level, TraceOptions options)
+    {
+      if (_Listener == null)
+      {
+        _Listener = new BindingErrorTraceListener();
+        PresentationTraceSources.DataBindingSource.Listeners.Add(_Listener);
+      }
+
+      _Listener.TraceOutputOptions = options;
+      PresentationTraceSources.DataBindingSource.Switch.Level = level;
+    }
+
+    public static void CloseTrace()
+    {
+      if (_Listener == null)
+      { return; }
+
+      _Listener.Flush();
+      _Listener.Close();
+      PresentationTraceSources.DataBindingSource.Listeners.Remove(_Listener);
+      _Listener = null;
+    }
+
+   
+
+    private StringBuilder _Message = new StringBuilder();
+
+    private BindingErrorTraceListener()
+    { }
+
+    public override void Write(string message)
+    { _Message.Append(message); }
+
+    public override void WriteLine(string message)
+    {
+      _Message.Append(message);
+
+      var final = _Message.ToString();
+      _Message.Length = 0;
+
+      MessageBox.Show(final, "Binding Error", MessageBoxButton.OK,
+        MessageBoxImage.Error);
+    }
+  }
+}
+```
+所以首先，实际上是设置跟踪侦听器。 `SetTrace`是采用SourceLevel和TraceOptions的静态方法。 `SourceLevel`本质上是要执行多少跟踪。在我们的例子中，`Error`是一个很好的值——否则我们可能会被消息框轰炸。 `TraceOptions`是一个标志枚举，指出应在跟踪中包括哪些类型的信息。通常，我发现你不需要任何其他信息即可调试数据绑定错误，因此我默认将其设置为`无(None)`。
+
+调用`SetTrace`时，我们将创建自定义跟踪侦听器的实例（除非我们的自定义跟踪侦听器已在侦听）。然后，将其添加到DataBindingSource跟踪的侦听器列表中。 `PresentationTraceSources`具有许多不同的跟踪，但是今天我们只关心DataBindingSource。但是，如果您碰巧正在寻找其他WPF调试信息，则该类是一个不错的起点。
+
+将我们的侦听器实例添加到列表后，现在将通知它是否有任何错误。这是我们覆盖Write和WriteLine方法的地方。DefaultTraceListener的基本方法执行诸如写入调试输出之类的操作-但在这种情况下，我们不想这样做。在我们的例子中，我们想显示一个带有错误的消息框。但是，因为我们不想被消息框轰炸，所以我们只为写入的每一行显示一个-我们只累加传递给Write调用的字符串，直到进行WriteLine调用为止，此时我们将显示整个错误串。
+
+最后，如你所料，静态方法`CloseTrace`从列表中删除了跟踪侦听器，因此不会再收到错误通知。
+
+那么，我们如何使用这个跟踪侦听器？发生错误时会显示什么？好吧，下面你可以看到一个不错的绑定错误正在等待发生：
+```xml
+<Window x:Class="SOTC_BindingErrorTracer.Window1"
+   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+   Title="Window1" Height="300" Width="300">
+  <Button Content="{Binding ElementName=foo, Path=bar}" />
+</Window>
+```
+跟踪只需要设置一次，然后对整个应用程序起作用，直到将其关闭。 因此，在这种情况下，我们在此Window的构造函数中设置了跟踪：
+```C#
+public partial class Window1 : Window
+{
+  public Window1()
+  {
+    BindingErrorTraceListener.SetTrace();
+    InitializeComponent();
+  }
+}
+```
+现在，当你启动应用程序时，你将收到以下非常明显的错误：
