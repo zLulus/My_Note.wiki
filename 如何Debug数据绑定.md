@@ -67,4 +67,21 @@ public class DatabindingDebugConverter : IValueConverter
     }
 }
 ```
-这样，在ValueConverter中就可以进行调试了。
+```xml
+<Window x:Class="DebugDataBinding.Window1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:DebugDataBinding"
+    Title="Window1" Height="300" Width="300">
+ 
+    <Window.Resources>
+        <local:DatabindingDebugConverter x:Key="debugConverter" />
+    </Window.Resources>
+ 
+    <StackPanel x:Name="stack">
+        <TextBlock Text="{Binding ElementName=stack, Path=ActualWidth, 
+                          Converter={StaticResource debugConverter}}" />
+    </StackPanel>
+</Window>
+```
+这样，在ValueConverter中就可以对TextBlock的`Text`进行调试了。
