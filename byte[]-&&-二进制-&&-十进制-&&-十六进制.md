@@ -56,6 +56,9 @@ eg.
 | 十六进制|1|7|3|A|4|C|
 | 二进制  |0001|0111|0011|1010|0100|1100|
 
+#### 示例代码
+[HexAndBytesDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibrary/HexAndBytes/HexAndBytesDemo.cs)
+
 #### 参考资料
 [How do you convert a byte array to a hexadecimal string, and vice versa?](https://stackoverflow.com/questions/311165/how-do-you-convert-a-byte-array-to-a-hexadecimal-string-and-vice-versa)   
 [hex to float conversion](https://stackoverflow.com/questions/7903116/hex-to-float-conversion)    
