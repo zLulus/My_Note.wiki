@@ -55,3 +55,7 @@ eg.
 | ------------- |:-------------:|-----:|-----:|-----:|-----:|-----:|
 | 十六进制|1|7|3|A|4|C|
 | 二进制  |0001|0111|0011|1010|0100|1100|
+
+#### byte[] && 数字
+[hex to float conversion](https://stackoverflow.com/questions/7903116/hex-to-float-conversion)    
+[How can I convert a hex string to a byte array? [duplicate]](https://stackoverflow.com/questions/321370/how-can-i-convert-a-hex-string-to-a-byte-array)   
