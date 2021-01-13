@@ -1,4 +1,4 @@
-`OracleBulkCopy`是批量导入数据的工具，效率比Insert高，官方资料[Bulk Copy](https://docs.oracle.com/database/121/ODPNT/featBulkCopy.htm#ODPNT218)       
+`OracleBulkCopy`是批量导入数据的工具，效率比Insert高，行为类似`SQL*Loader`，官方资料[Bulk Copy](https://docs.oracle.com/database/121/ODPNT/featBulkCopy.htm#ODPNT218)       
 在`OracleBulkCopy`执行之前，数据库会将导入表相关的索引设置为不可用状态，以便快速导入数据    
 在导入数据完成后，尝试将索引还原      
 官方描述是
@@ -44,8 +44,12 @@ select * from user_indexes where tablespace_name='tablespace_name' and status!='
 2.修改数据，使其满足索引要求   
 3.重建索引    
 
-也可以在执行`OracleBulkCopy`操作之前备份数据库，即直接备份、还原数据库即可
+也可以在执行`OracleBulkCopy`操作之前备份数据库，即直接备份、还原数据库即可   
+
+#### 更好的使用OracleBulkCopy
+先使用OracleBulkCopy将数据导入临时表，去重后再导入目标表
 
 #### 参考资料
 [What specifically does OracleBulkCopy do, and how can I optimize its performance?](https://dba.stackexchange.com/questions/7287/what-specifically-does-oraclebulkcopy-do-and-how-can-i-optimize-its-performance)    
 [慎用 OracleBulkCopy](https://blog.csdn.net/myqq1418/article/details/108663731)   
+[Oracle bulk copy duplicate rows](https://stackoverflow.com/questions/9272540/oracle-bulk-copy-duplicate-rows)
