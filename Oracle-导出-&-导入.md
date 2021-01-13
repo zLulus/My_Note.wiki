@@ -34,7 +34,7 @@ exp
 使用管理员身份运行`命令提示符`     
 执行导入命令
 ```cmd
-
+imp scott/scott file=/home/oracle/work/emp_exp_imp.dmp buffer=100000 tables=table1,table2 compress=N indexes=N direct=N rows=Y grants=Y consistent=N constraints=Y log=/home/oracle/work/emp_exp_imp.log query=\"where EMPNO \> 7600\"
 ```
 #### 参数
 ```
