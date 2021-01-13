@@ -47,7 +47,7 @@ select * from user_indexes where tablespace_name='tablespace_name' and status!='
 也可以在执行`OracleBulkCopy`操作之前备份数据库，即直接备份、还原数据库即可   
 
 #### 更好的使用OracleBulkCopy
-先使用OracleBulkCopy将数据导入临时表，去重后再导入目标表
+先使用OracleBulkCopy将数据导入临时表，再使用Insert导入目标表
 
 #### 参考资料
 [What specifically does OracleBulkCopy do, and how can I optimize its performance?](https://dba.stackexchange.com/questions/7287/what-specifically-does-oraclebulkcopy-do-and-how-can-i-optimize-its-performance)    
