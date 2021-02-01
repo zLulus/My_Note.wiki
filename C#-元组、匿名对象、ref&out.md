@@ -17,6 +17,9 @@ private List<(int number, int newNumber)> CaculateByTuple(List<int> numbers)
         .ToList();
 }
 ```
+#### 参考资料
+[元组类型（C# 参考）](https://docs.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/value-tuples?WT.mc_id=DT-MVP-5003010)    
+[Tuple 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.tuple?view=net-5.0&WT.mc_id=DT-MVP-5003010)   
 
 ### 匿名对象
 ```C#
