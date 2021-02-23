@@ -198,5 +198,6 @@ else
 ```C#
 VPN.Disconnect();
 ```
+
 #### 示例代码
 [Dial](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/Dial)
