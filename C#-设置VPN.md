@@ -1,7 +1,7 @@
 参照[SimpleVPN](https://github.com/AHosseinRnj/SimpleVPN)    
 使用库`DotRas.for.Win7`
 
-封装一个工具类
+#### 封装一个工具类
 ```C#
 using DotRas;
 using System.Linq;
@@ -172,9 +172,8 @@ public class VPN
 }
 ```
 
-调用
+#### 调用
 ```C#
-
 WpfDemo.Dial.VPN VPN { get; set; }
 VPN = new VPN();
 ```
