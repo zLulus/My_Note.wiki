@@ -99,4 +99,5 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 #### 参考资料
 [官方资料](https://docs.microsoft.com/zh-cn/aspnet/core/fundamentals/middleware/?view=aspnetcore-3.1&WT.mc_id=DT-MVP-5003010)                     
 [ASP.NET Core - 中间件与管道（1）](https://www.cnblogs.com/JNLightGade/p/5737485.html)      
-[.net core 中间件管道底层剖析](https://www.cnblogs.com/Vam8023/p/10700254.html)
+[.net core 中间件管道底层剖析](https://www.cnblogs.com/Vam8023/p/10700254.html)    
+[ASP.NET Core中的中间件](https://www.52abp.com/yoyomooc/aspnet-core-for-beginners-MiddlewareIntro)
