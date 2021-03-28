@@ -1,5 +1,5 @@
-添加新文件`Application Manifest File`
-将`requestedExecutionLevel`的level从`asInvoker`改成`requireAdministrator`
+添加新文件`Application Manifest File`    
+将`requestedExecutionLevel`的level从`asInvoker`改成`requireAdministrator`    
 ```xml
 <requestedExecutionLevel level="asInvoker" uiAccess="false" />
 ```
