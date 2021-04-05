@@ -9,7 +9,7 @@ To your res
 ! [remote rejected] master -> master (pre-receive hook declined)
 error: failed to push some refs to '...'
 ```
-提示说需要删除该文件及其提交记录，参考https://gitee.com/help/articles/4232，也可以选择以下方法（比较粗暴）    
+提示说需要删除该文件及其提交记录，参考https://gitee.com/help/articles/4232 ，也可以选择以下方法（比较粗暴）    
 
 1、查看Git提交记录
 ```
