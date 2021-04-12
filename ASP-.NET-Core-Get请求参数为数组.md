@@ -33,7 +33,7 @@ http://localhost:5000/HttpGetArrayRequestWithAliasTest?aaa.LongList=332&aaa.Long
 ```
 
 #### 示例代码
-[HttpGetArrayRequestTests]()
+[HttpGetArrayRequestTests](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet5/DotNet5Website/Controllers/HttpGetArrayRequestTests)
 
 #### 参考资料
 [How to pass array of strings as an input parameter with HttpGet request ?](https://forums.asp.net/t/2145420.aspx?How+to+pass+array+of+strings+as+an+input+parameter+with+HttpGet+request+)
