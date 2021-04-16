@@ -38,6 +38,14 @@ su root
 xftp   
 在xshell中可以直接拖拽文件上传    
 #### 目录
+返回上一目录
+```
+cd -
+```
+进入下一目录
+```
+cd folerName
+```
 [cd目录相关资料](http://c.biancheng.net/view/722.html)
 #### 文件相关
 查询文件
