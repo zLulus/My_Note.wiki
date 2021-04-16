@@ -68,5 +68,5 @@ touch /var/run/supervisor.sock
 ```
 
 #### 参考资料
-[Supervisor使用详解](https://www.jianshu.com/p/0b9054b33db3)
-[使用Supervisor 管理.net core mvc部署](https://www.jianshu.com/p/9d3b993556b2)
+[Supervisor使用详解](https://www.jianshu.com/p/0b9054b33db3)   
+[使用Supervisor 管理.net core mvc部署](https://www.jianshu.com/p/9d3b993556b2)    
