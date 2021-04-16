@@ -34,6 +34,9 @@ su root
 ```
 然后输入root的密码，验证成功即可切换到root用户       
 
+## 文件管理
+xftp
+
 ## 安装桌面(待测试)
 apt-get install xubuntu-desktop      
 atp-get update        
