@@ -46,16 +46,25 @@ cd ..
 ```
 cd folerName
 ```
+创建文件夹
+```
+mkdir FolderName
+```
 [cd目录相关资料](http://c.biancheng.net/view/722.html)
 #### 文件相关
 查询文件
 ```
 ls
 ```
-查询文件+文件夹
+查询文件
 ```
-find
+find ...
 ```
+创建文件
+```
+touch fileName
+```
+[linux创建文件](https://blog.csdn.net/qq_41622739/article/details/95921494)
 删除文件
 ```
 rm fileName
