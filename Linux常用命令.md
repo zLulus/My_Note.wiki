@@ -56,6 +56,10 @@ rm fileName
 ```
 rm -rf folerName
 ```
+解压zip
+```
+unzip fileName
+```
 
 ## http访问
 ```cmd
