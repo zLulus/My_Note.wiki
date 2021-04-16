@@ -1,5 +1,7 @@
 #### 安装pip
+```
 sudo apt install python-pip
+```
 #### 安装supervisor
 [官网](http://supervisord.org/introduction.html)
 ```
