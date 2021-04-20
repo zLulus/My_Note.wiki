@@ -51,6 +51,7 @@ cd folerName
 mkdir FolderName
 ```
 [cd目录相关资料](http://c.biancheng.net/view/722.html)
+
 #### 文件相关
 查询文件
 ```
@@ -77,6 +78,15 @@ rm -rf folerName
 ```
 unzip fileName
 ```
+编辑vim    
+```
+vim fileName
+```
+进入命令模式  
+按`i`进入输入模式  
+编辑完成，按`ESE`回到命令模式  
+按`w`保存，按`q`退出    
+[Linux vi/vim](https://www.runoob.com/linux/linux-vim.html)    
 
 ## http访问
 ```cmd
