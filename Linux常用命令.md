@@ -86,6 +86,8 @@ vim fileName
 按`i`进入输入模式  
 编辑完成，按`ESE`回到命令模式  
 按`w`保存，按`q`退出    
+set paste是进入粘贴模式    
+dd是删除当前行    
 [Linux vi/vim](https://www.runoob.com/linux/linux-vim.html)    
 
 ## http访问
