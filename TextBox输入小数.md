@@ -8,5 +8,6 @@ TextBox在双向绑定的情况下，输入小数会出现很尴尬的情况
 
 
 #### 示例代码
+[TextBoxInputDecimal](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/TextBoxInputDecimal)
 
 #### 参考资料
