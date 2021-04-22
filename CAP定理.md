@@ -10,3 +10,6 @@ CAP理论的核心是：一个分布式系统不可能同时很好的满足一�
 CA - 单点集群，满足一致性，可用性的系统，通常在可扩展性上不太强大。   
 CP - 满足一致性，分区容忍性的系统，通常性能不是特别高。  
 AP - 满足可用性，分区容忍性的系统，通常可能对一致性要求低一些。    
+
+#### 参考资料
+[聊聊分布式事务，再说说解决方案](https://www.cnblogs.com/savorboard/p/distributed-system-transaction-consistency.html)
