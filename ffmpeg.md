@@ -15,4 +15,4 @@ file 20210423_095743.mp4
 file /mnt/share/file-1.wav
 ```
 
-C#库：[FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen)
+封装的C#库：[FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen)
