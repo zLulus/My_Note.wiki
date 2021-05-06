@@ -16,3 +16,17 @@ file /mnt/share/file-1.wav
 ```
 
 封装的C#库：[FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen)
+
+#### Unsafe file name
+添加-safe 0 参数
+
+#### 视频文件和ffmpeg.exe不在同一目录下
+使用绝对路径，加`单引号`
+```
+file 'D:\Document\FilesTest\20210423\20210423_095727.mp4'
+file 'D:\Document\FilesTest\20210423\20210423_095743.mp4'
+```
+命令
+```
+ffmpeg -f concat -safe 0 -i merge.txt -c copy output.mp4
+```
