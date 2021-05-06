@@ -30,3 +30,4 @@ file 'D:\Document\FilesTest\20210423\20210423_095743.mp4'
 ```
 ffmpeg -f concat -safe 0 -i merge.txt -c copy output.mp4
 ```
+[参考资料](https://blog.csdn.net/liuhui12345/article/details/97005652)
