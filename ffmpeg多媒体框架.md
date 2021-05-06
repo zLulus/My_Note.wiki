@@ -31,3 +31,14 @@ file 'D:\Document\FilesTest\20210423\20210423_095743.mp4'
 ffmpeg -f concat -safe 0 -i merge.txt -c copy output.mp4
 ```
 [参考资料](https://blog.csdn.net/liuhui12345/article/details/97005652)
+
+#### 报错
+```
+Could not find tag for codec pcm_alaw in stream #1, codec not currently supported in container
+Could not write header for output file #0 (incorrect codec parameters ?): Invalid argument
+Error initializing output stream 0:1 --
+```
+命令`-c:a aac`
+```
+ffmpeg -f concat -safe 0 -i xxx.txt -c:a aac xxx.mp4
+```
