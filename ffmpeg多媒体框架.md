@@ -7,8 +7,8 @@ ffmpeg -f concat -i merge.txt -c copy output.mp4
 ```
 merge.txt如下：     
 ```
-file 20210423_095727.mp4
-file 20210423_095743.mp4
+file 20210423_195727.mp4
+file 20210423_195743.mp4
 ```
 以上文件在当前命令行目录下，如果不在当前目录下，需要写相对路径，比如
 ```
