@@ -2,6 +2,8 @@
 RabbitMQ是轻量级的，并且易于在内部和云中部署。 它支持多种消息传递协议。 RabbitMQ可以部署在分布式和联合配置中，以满足高规模，高可用性要求    
 RabbitMQ支持在许多操作系统和云环境中运行，并为大多数流行语言提供各种开发人员工具   
 [官网](https://www.rabbitmq.com)    
+[基础概念](https://www.jianshu.com/p/79ca08116d57/)      
+![5015984-367dd717d89ae5db](https://user-images.githubusercontent.com/19277908/117773110-84400e00-b26a-11eb-9c74-a86ccc43564e.png)    
 
 ## 基础知识
 来自官方的[基础知识](https://www.rabbitmq.com/getstarted.html)   
