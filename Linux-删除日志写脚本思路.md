@@ -46,7 +46,10 @@ Pseudo-terminal will not be allocated because stdin is not a terminal.
 ```cmd
 sshpass -p "password" ssh -p portIfNot22 -o StrictHostKeyChecking=no YourAccount@YourIP -tt "cd yourSumSumFolder && for dir in yourSumFolder/*; do (find "$dir" -type f -mtime +30 -delete); done"
 ```
+详细原因可以看[Pseudo-terminal will not be allocated because stdin is not a terminal](https://stackoverflow.com/questions/7114990/pseudo-terminal-will-not-be-allocated-because-stdin-is-not-a-terminal)     
 #### 整合多个服务器的业务脚本
+上述指令是远程一台服务器，执行清理日志的指令         
+所以多台服务器，就是依次连接服务器，执行执行，通过上述的指令，修改IP、密码、端口号、要清理日志的文件目录即可      
 ```cmd
 echo "正在删除服务器A日志..."
 sshpass -p "password" ssh -p portIfNot22 -o StrictHostKeyChecking=no YourAccount@YourIP -tt "cd yourSumSumFolder && for dir in yourSumFolder/*; do (find "$dir" -type f -mtime +30 -delete); done"
