@@ -4,7 +4,11 @@
 ```sql
 select CONVERT (columnName USING utf8) AS CONTENT from tableName;
 ```
+新增
+```sql
+INSERT INTO tableName(columnName ) VALUES (cast('<p>中文英文html</p>'as char));
+```
 更新
 ```sql
-update tableName set data=cast('<p>中文英文html</p>'as char);
+update tableName set columnName =cast('<p>中文英文html</p>'as char);
 ```
