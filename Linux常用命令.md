@@ -94,3 +94,13 @@ dd是删除当前行
 ```cmd
 curl http://www.yahoo.com
 ```
+
+## 查询IP
+内网IP
+```cmd
+ifconfig -a
+```
+外网IP：本质上是访问第三方网站查询IP
+```cmd
+curl http://httpbin.org/ip
+```
