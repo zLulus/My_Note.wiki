@@ -1,0 +1,1 @@
+[Publisher Confirms](https://www.rabbitmq.com/tutorials/tutorial-seven-dotnet.html)
