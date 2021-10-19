@@ -56,6 +56,10 @@ mysqldump -h x.x.x.x -u userName -ppassword databaseName tableName --single-tran
 ```sql
 mysqldump -h 数据库ip -u 用户名 -p密码 数据库 数据表 -r 备份文件位置.sql
 ``` 
+注意，可能需要设置编码
+```
+mysqldump -h 数据库ip -u 用户名 -p密码 数据库 数据表 -r 备份文件位置.sql --default-character-set=utf8
+```
 #### 参考资料
 [How to perform a mysqldump without a password prompt?](https://stackoverflow.com/questions/9293042/how-to-perform-a-mysqldump-without-a-password-prompt)   
 [关于MYSQLDUMP命令密码的输入问题](http://bbs.chinaunix.net/thread-740530-1-1.html)     
