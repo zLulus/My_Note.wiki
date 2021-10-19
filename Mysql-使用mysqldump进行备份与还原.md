@@ -17,8 +17,8 @@ Mysql提供了多种备份还原的方案，详见[7.2 Database Backup Methods](
 #### 备份    
 ```sql
 mysqldump -h 数据库ip -u 用户名 -p --single-transaction --quick --lock-tables=false 数据库名称 表名 > 数据备份位置.sql
-然后会要求输入密码，输入密码后，备份成功
 ```
+然后会要求输入密码，输入密码后，备份成功    
 选项：   
 --single-transaction：在从服务器中转储数据之前发出BEGIN SQL语句。   
 --quick：强制逐行转储表。 这为具有较少RAM和或大型数据库的系统（在其中将表存储在内存中可能会带来问题）提供了更高的安全性。  
@@ -26,8 +26,8 @@ mysqldump -h 数据库ip -u 用户名 -p --single-transaction --quick --lock-tab
 #### 还原
 ```sql
 mysql -h 数据库ip -u 用户名 -p 数据库名称 < 数据还原文件位置.sql
-再次输入密码
 ```
+再次输入密码   
 #### 参考链接
 [Use mysqldump to Back Up MySQL or MariaDB](https://www.linode.com/docs/databases/mysql/use-mysqldump-to-back-up-mysql-or-mariadb/)     
 [Using mysqldump for Backups](https://dev.mysql.com/doc/refman/8.0/en/using-mysqldump.html)      
@@ -56,7 +56,8 @@ mysqldump -h x.x.x.x -u userName -ppassword databaseName tableName --single-tran
 ```sql
 mysqldump -h 数据库ip -u 用户名 -p密码 数据库 数据表 -r 备份文件位置.sql
 ``` 
-注意，可能需要设置编码
+5.编码的问题
+还原报错，可能需要设置编码
 ```
 mysqldump -h 数据库ip -u 用户名 -p密码 数据库 数据表 -r 备份文件位置.sql --default-character-set=utf8
 ```
