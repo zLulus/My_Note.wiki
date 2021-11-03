@@ -119,3 +119,5 @@ vim xxx（文件路径）
 ```
 :q!
 ```
+#### 参考资料
+[Linux 使用vim命令编辑文件内容](https://www.cnblogs.com/chy18883701161/p/12341451.html)
