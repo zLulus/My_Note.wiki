@@ -27,7 +27,7 @@
 ```
 对应代码如下：    
 ```C#
-BoolQueryDescriptor<SMCommodity> boolQueryDescriptor=...;
+BoolQueryDescriptor<SMCommodity> boolQueryDescriptor = ...;
 
 IList<Func<QueryContainerDescriptor<ModelClass>, QueryContainer>> queryContainers = new List<Func<QueryContainerDescriptor<ModelClass>, QueryContainer>>();
 
