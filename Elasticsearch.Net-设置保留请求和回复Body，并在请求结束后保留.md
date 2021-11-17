@@ -1,4 +1,4 @@
-```
+```C#
 IElasticClient ElasticClient = new ElasticClient(new ConnectionSettings(new Uri($"ElasticsearchEndPoint"))
     //打印请求、回复，可能影响性能
     .DisableDirectStreaming()
@@ -21,24 +21,53 @@ IElasticClient ElasticClient = new ElasticClient(new ConnectionSettings(new Uri(
 private static string GetInfosFromApiCallDetails(IApiCallDetails r)
 {
     string infos = "";
-    infos += $"Uri:{r.Uri}\n";
-    infos += $"Success:{r.Success}\n";
-    infos += $"SuccessOrKnownError:{r.SuccessOrKnownError}\n";
-    infos += $"HttpMethod:{r.HttpMethod}\n";
-    infos += $"HttpStatusCode:{r.HttpStatusCode}\n";
-    infos += $"DebugInformation:{r.DebugInformation}\n";
+    infos += $"Uri:\n{r.Uri}\n";
+    infos += $"Success:\n{r.Success}\n";
+    infos += $"SuccessOrKnownError:\n{r.SuccessOrKnownError}\n";
+    infos += $"HttpMethod:\n{r.HttpMethod}\n";
+    infos += $"HttpStatusCode:\n{r.HttpStatusCode}\n";
+    infos += $"DebugInformation:\n{r.DebugInformation}\n";
     foreach (var deprecationWarning in r.DeprecationWarnings)
-        infos += $"DeprecationWarnings:{deprecationWarning}\n";
+        infos += $"DeprecationWarnings:\n{deprecationWarning}\n";
     if (r.OriginalException != null)
     {
-        infos += $"OriginalException.GetMessage:{ExceptionHelper.GetMessage(r.OriginalException)}\n";
-        infos += $"OriginalException.GetStackTrace:{ExceptionHelper.GetStackTrace(r.OriginalException)}\n";
+        infos += $"OriginalException.GetMessage:\n{ExceptionHelper.GetMessage(r.OriginalException)}\n";
+        infos += $"OriginalException.GetStackTrace:\n{ExceptionHelper.GetStackTrace(r.OriginalException)}\n";
     }
     if (r.RequestBodyInBytes != null)
-        infos += $"RequestBody:{Encoding.UTF8.GetString(r.RequestBodyInBytes)}\n";
+        infos += $"RequestBody:\n{Encoding.UTF8.GetString(r.RequestBodyInBytes)}\n";
     if (r.ResponseBodyInBytes != null)
-        infos += $"ResponseBody:{Encoding.UTF8.GetString(r.ResponseBodyInBytes)}\n";
-    infos += $"ResponseMimeType:{r.ResponseMimeType}\n";
+        infos += $"ResponseBody:\n{Encoding.UTF8.GetString(r.ResponseBodyInBytes)}\n";
+    infos += $"ResponseMimeType:\n{r.ResponseMimeType}\n";
     return infos;
 }
+```
+
+输出结果如下：
+```
+Uri:
+http://xxxxxxxxx:9200/indexname/_search?typed_keys=true
+Success:
+True
+SuccessOrKnownError:
+True
+HttpMethod:
+POST
+HttpStatusCode:
+200
+DebugInformation:
+Successful (200) low level call on POST: /indexname/_search?typed_keys=true
+# Audit trail of this API call:
+ - [1] HealthyResponse: Node: http://xxxxxxxxx:9200/ Took: 00:00:00.2758133
+# Request:
+{"from":0,"size":100,"sort":[{".....":{"order":"asc"}}]}
+# Response:
+.......
+
+RequestBody:
+{"from":0,"size":100,"sort":[{".....":{"order":"asc"}}]}
+ResponseBody:
+.......
+ResponseMimeType:
+application/json
 ```
