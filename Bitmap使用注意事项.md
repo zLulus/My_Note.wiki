@@ -97,8 +97,8 @@ Task.Run(() =>
 ```
 使用byte[]也会遇到同样的问题   
 
-#### GetPixel和SetPixel效率问题
-System.Drawing.Bitmap原生的GetPixel和SetPixel方法效率较低，可以使用[C# Bitmap图片GetPixel 和 SetPixel 效率问题](https://www.cnblogs.com/ybqjymy/p/12897892.html)中的写法，经过测试，速度大概可以提高7倍。
+#### GetPixel效率问题
+System.Drawing.Bitmap原生的GetPixel方法效率较低，可以使用[C# Bitmap图片GetPixel 和 SetPixel 效率问题](https://www.cnblogs.com/ybqjymy/p/12897892.html)中的写法，经过测试，速度大概可以提高7倍。
 测试代码如下：
 ```C#
 int times = 10;
