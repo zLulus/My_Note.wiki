@@ -130,6 +130,7 @@ sw.Stop();
 oldLockBitmap.UnlockBits();
 Console.WriteLine($"{nameof(OldLockBitmap)}1:{sw.ElapsedMilliseconds}");
 ```
+关于速率问题的讨论：[c# faster way of setting pixel colours](https://stackoverflow.com/questions/50358865/c-sharp-faster-way-of-setting-pixel-colours)
 
 #### 示例代码
 [BitmapConvertDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNetFramework/CodeLibrary/BitmapConvert/BitmapConvertDemo.cs)
