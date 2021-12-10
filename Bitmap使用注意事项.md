@@ -1,6 +1,6 @@
 #### 报错：对象当前正在其他地方使用
 System.Drawing.Bitmap如果跨线程使用，或者同时被多方调用，就会报错`对象当前正在其他地方使用`      
-解决方案是新开线程就新建一个Bitmap副本，并且保证一个Bitmap对象同时只被一处使用    
+解决方案是新开线程就新建一个Bitmap副本，并且保证一个Bitmap对象同时只被一个地方使用    
 复现这个问题的例子如下：   
 ```C#
 string file="one image path";
@@ -97,7 +97,39 @@ Task.Run(() =>
 ```
 使用byte[]也会遇到同样的问题   
 
-#### 
+#### GetPixel和SetPixel效率问题
+System.Drawing.Bitmap原生的GetPixel和SetPixel方法效率较低，可以使用[C# Bitmap图片GetPixel 和 SetPixel 效率问题](https://www.cnblogs.com/ybqjymy/p/12897892.html)中的写法，经过测试，速度大概可以提高7倍。
+测试代码如下：
+```C#
+int times = 10;
+
+//no. 2
+System.Drawing.Bitmap bmp1 = new System.Drawing.Bitmap(file);
+Stopwatch sw = new Stopwatch();
+sw.Start();
+for (int number = 0; number < times; number++)
+    for (int i = 0; i < bmp1.Width; i++)
+        for (int j = 0; j < bmp1.Height; j++)
+        {
+            var c1 = bmp1.GetPixel(i, j);
+        }
+sw.Stop();
+Console.WriteLine($"{nameof(Bitmap)}:{sw.ElapsedMilliseconds}");
+
+//no. 1
+OldLockBitmap oldLockBitmap = new OldLockBitmap(bmp1);
+oldLockBitmap.LockBits();
+sw.Restart();
+for (int number = 0; number < times; number++)
+    for (int i = 0; i < bmp1.Width; i++)
+        for (int j = 0; j < bmp1.Height; j++)
+        {
+            var c1 = oldLockBitmap.GetPixel(i, j);
+        }
+sw.Stop();
+oldLockBitmap.UnlockBits();
+Console.WriteLine($"{nameof(OldLockBitmap)}1:{sw.ElapsedMilliseconds}");
+```
 
 #### 示例代码
-[]()
+[BitmapConvertDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNetFramework/CodeLibrary/BitmapConvert/BitmapConvertDemo.cs)
