@@ -1,6 +1,6 @@
-在ListBox加载大量数据的情况下，如果不进行虚拟化，内存将逐渐增大，长时间运行后将造成卡顿
-所以需要虚拟化
-写法
+在ListBox加载大量数据的情况下，如果不进行虚拟化，内存将逐渐增大，长时间运行后将造成卡顿   
+所以需要虚拟化     
+写法    
 ```C#
 <ListBox x:Name="listBox" VirtualizingStackPanel.VirtualizationMode="Recycling"  VirtualizingStackPanel.IsVirtualizing="True">
     <ListBox.ItemsPanel>
@@ -47,9 +47,9 @@ private void AddData(object sender, ElapsedEventArgs e)
 ```
 
 #### 参考资料
-[How to use UI virtualization with redefined ListBox templates](https://stackoverflow.com/questions/28354139/how-to-use-ui-virtualization-with-redefined-listbox-templates)
-[VirtualizationMode Enum](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.virtualizationmode?view=windowsdesktop-6.0&viewFallbackFrom=windowsdesktop-6.0%3FWT.mc_id%3DDT-MVP-5003010)
-[WPF 列表开启虚拟化的方式](https://www.cnblogs.com/kybs0/p/9083132.html)
+[How to use UI virtualization with redefined ListBox templates](https://stackoverflow.com/questions/28354139/how-to-use-ui-virtualization-with-redefined-listbox-templates)    
+[VirtualizationMode Enum](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.virtualizationmode?view=windowsdesktop-6.0&viewFallbackFrom=windowsdesktop-6.0%3FWT.mc_id%3DDT-MVP-5003010)   
+[WPF 列表开启虚拟化的方式](https://www.cnblogs.com/kybs0/p/9083132.html)    
 
 #### 示例代码
 [VirtualizingListBox](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfDemo/VirtualizingListBox)
