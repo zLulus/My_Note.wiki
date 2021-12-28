@@ -1,4 +1,8 @@
-数据源
+效果如下：    
+初始化后根据数据源反显选项，根据操作修改、清空数据源     
+![2](https://user-images.githubusercontent.com/19277908/147521194-c7b1c3e8-4f88-4ff1-849f-1ac55d32c8e9.gif)
+
+数据结构
 ```C#
 internal class SettingWithComboBoxDemoViewModel : INotifyPropertyChanged
 {
