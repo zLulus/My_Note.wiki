@@ -1,9 +1,10 @@
-WindowFromPoint() 不需要两个参数，它只需要一个。 POINT 类型的结构。 你在 32 位代码中侥幸逃脱了，因为它以不同的方式传递参数，所以在 64 位模式下运气用完了。
+WindowFromPoint() 不需要两个参数，它只需要一个，`POINT`类型的结构。
+你在 32 位代码中侥幸逃脱了，因为它以不同的方式传递参数，在 64 位模式下则不行，所以以下写法无效。
 ```C#
 [DllImport("user32.dll")]
 public static extern IntPtr WindowFromPoint(int xPoint, int yPoint);
 ```
-System.Drawing.Point
+Point=`System.Drawing.Point`
 ```C#
 [DllImport("user32.dll")]
 public static extern IntPtr WindowFromPoint(System.Drawing.Point point);
