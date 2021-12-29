@@ -25,6 +25,10 @@ show VARIABLES like '%max_allowed_packet%';
 ```
 
 2.修改`my.ini`或者`~/.my.cnf`配置文件，重启MySQL后生效
+```
+[mysqld]
+max_allowed_packet=20M
+```
 
 #### 注意
 max_allowed_packet的最大值为`1024M`
