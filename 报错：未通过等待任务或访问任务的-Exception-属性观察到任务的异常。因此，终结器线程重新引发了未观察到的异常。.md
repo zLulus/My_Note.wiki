@@ -24,7 +24,7 @@ Task.Factory.StartNew( () =>
        // Do your work...
    }).LogExceptions();
 ```
-另外一种方式是使用[TaskScheduler.UnobservedTaskException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskscheduler.unobservedtaskexception?redirectedfrom=MSDN&view=net-6.0&WT.mc_id=DT-MVP-5003010)
+另外一种方式是订阅[TaskScheduler.UnobservedTaskException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskscheduler.unobservedtaskexception?redirectedfrom=MSDN&view=net-6.0&WT.mc_id=DT-MVP-5003010)
 
 #### 参考资料
 [A Task's exception(s) were not observed either by Waiting on the Task or accessing its Exception property. As a result, the unobserved exception was](https://stackoverflow.com/questions/7883052/a-tasks-exceptions-were-not-observed-either-by-waiting-on-the-task-or-accessi)
