@@ -4,10 +4,10 @@ A Task's exception(s) were not observed either by Waiting on the Task or accessi
 ```
 如果创建了一个任务Task，并且从未调用过`task.Wait()`或尝试检索`Task<T>`的结果，      
 那么当垃圾收集器收集该任务时，它会在完成期间拆除应用程序。       
-有关详细信息，请参阅 MSDN 上有关 TPL 中的异常处理的页面[Exception handling (Task Parallel Library)](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library?redirectedfrom=MSDN&WT.mc_id=DT-MVP-5003010)。
+有关详细信息，请参阅 MSDN 上有关 TPL 中的异常处理的页面[Exception handling (Task Parallel Library)](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library?redirectedfrom=MSDN&WT.mc_id=DT-MVP-5003010)。       
 中文版[异常处理（任务并行库）](https://docs.microsoft.com/zh-cn/dotnet/standard/parallel-programming/exception-handling-task-parallel-library?redirectedfrom=MSDN&WT.mc_id=DT-MVP-5003010)    
 
-这里最好的选择是通过`ContinueWith`“处理”异常。 可以编写为一个简单的扩展方法：    
+可以通过`ContinueWith`处理异常。 可以编写为一个简单的扩展方法：    
 ```C#
 public static void LogExceptions(this Task task)
 {
