@@ -37,7 +37,7 @@ private void App_OnStartup(object sender, StartupEventArgs e)
 ```
 
 #### 示例代码
-
+[WpfStartupWithArgsDemo](https://github.com/zLulus/NotePractice/tree/dev3/WPF/WpfStartupWithArgsDemo)
 
 #### 参考资料
 [How to start WPF based on Arguments](https://stackoverflow.com/questions/11769113/how-to-start-wpf-based-on-arguments)
