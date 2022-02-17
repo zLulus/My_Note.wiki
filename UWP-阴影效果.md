@@ -14,6 +14,14 @@
     </Border>
 </controls:DropShadowPanel>
 ```
+说明     
+BlurRadius（double）：获取或设置投影的模糊半径  
+Color（Color）：获取或设置投影的颜色   
+IsSupported（bool）：获取平台是否支持投影的值  
+OffsetX（double）：获取或设置投影的 x 偏移量  
+OffsetY（double）：获取或设置投影的 y 偏移量   
+OffsetZ（double）：获取或设置投影的 z 偏移量  
+ShadowOpacity（double）：获取或设置投影的不透明度    
 
 #### 示例代码
 [CreateShadowDemo.xaml](https://github.com/zLulus/NotePractice/blob/dev3/UWP/UWPDemo/UWPDemo/UserControls/CreateShadowDemo.xaml)
