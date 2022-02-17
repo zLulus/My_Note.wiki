@@ -19,4 +19,5 @@
 [CreateShadowDemo.xaml](https://github.com/zLulus/NotePractice/blob/dev3/UWP/UWPDemo/UWPDemo/UserControls/CreateShadowDemo.xaml)
 
 #### 参考资料
+[DropShadowPanel](https://docs.microsoft.com/en-us/windows/communitytoolkit/controls/dropshadowpanel?WT.mc_id=DT-MVP-5003010)
 [UWP: Create shadow in XAML [duplicate]](https://stackoverflow.com/questions/46052953/uwp-create-shadow-in-xaml)
