@@ -14,6 +14,9 @@
     </Border>
 </controls:DropShadowPanel>
 ```
+效果   
+![QQ图片20220217114106](https://user-images.githubusercontent.com/19277908/154400872-6d9007b7-cb90-4d55-b1d1-55b414fe6e6a.png)   
+
 说明     
 BlurRadius（double）：获取或设置投影的模糊半径  
 Color（Color）：获取或设置投影的颜色   
