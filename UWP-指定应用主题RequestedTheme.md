@@ -6,7 +6,7 @@
 
 #### 解决方案
 全局设置应用的主题
-```xml
+```C#
 public App()
 {
     RequestedTheme = ApplicationTheme.Dark;
