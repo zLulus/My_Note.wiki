@@ -66,5 +66,40 @@ private void TryToBuyGoods(int customerCount)
 #### 示例代码
 [UseLockDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/CodeLibraryForDotNetCore/UseLock/UseLockDemo.cs)    
 
+## Monitor的其他用法
+```C#
+private static void WriteToResource(Random rnd, int timeout)
+{
+    try
+    {
+        //尝试获得锁
+        if(Monitor.TryEnter(locker, timeout))
+        {
+            resource = rnd.Next(500);
+            Display("writes resource value " + resource);
+            writes++;
+        }
+        else
+        {
+            //获取失败
+            Display("can not writes resource value.");
+        }
+    }
+    catch
+    {
+
+    }
+    finally
+    {
+        //如果获得了锁，需要释放
+        if(Monitor.IsEntered(locker))
+            Monitor.Exit(locker);
+    }
+}
+```
+#### 示例代码
+[示例代码MonitorTestDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNet6/DotNet6.CodeLibrary/ReaderWriterLockTest/MonitorTestDemo.cs)  
+
 #### 参考资料
 [lock 语句（C# 参考）](https://docs.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/lock-statement?WT.mc_id=DT-MVP-5003010)     
+[Monitor 类](https://docs.microsoft.com/zh-cn/dotnet/api/system.threading.monitor?view=net-6.0&WT.mc_id=DT-MVP-5003010)
