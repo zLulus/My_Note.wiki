@@ -36,9 +36,27 @@
 ![12](https://user-images.githubusercontent.com/19277908/156920464-cf00222a-4023-48d8-b8d9-0e819f2e676d.png)
 接下来有个预估功能，可以进行简单测试，如果不满意结果，就继续回到上一步重新训练
 ![13](https://user-images.githubusercontent.com/19277908/156920548-e9deb652-5ccb-4e55-889f-b2c3d143d60b.png)
-训练完成后，获得模型
+训练完成后，获得模型`UsedCarsPricePredictionMLModel.zip`
 
 ## 调用模型完成功能
+写一个UI，输入数据，并预测价格
+![15](https://user-images.githubusercontent.com/19277908/156925501-7fa23fa5-c852-4195-9dc8-ebbafe97b5df.png)
+在`UsedCarsPricePredictionMLModel.consumption.cs`文件中，
+先读取模型文件，加载模型
+```C#
+private static PredictionEngine<ModelInput, ModelOutput> CreatePredictEngine()
+{
+    var mlContext = new MLContext();
+    ITransformer mlModel = mlContext.Model.Load(MLNetModelPath, out var _);
+    return mlContext.Model.CreatePredictionEngine<ModelInput, ModelOutput>(mlModel);
+}
+```
+然后调用`Predict`方法，进行预测
+```C#
+var predEngine = PredictEngine.Value;
+return predEngine.Predict(input);
+```
+注意可以加载一次模型对象，然后重复利用，节省时间
 
 ## 再次训练与参数调整
 在`UsedCarsPricePredictionMLModel.training.cs`文件下，有训练设置与训练模型的方法
