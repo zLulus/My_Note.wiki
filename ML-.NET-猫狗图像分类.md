@@ -23,7 +23,6 @@
 ![7](https://user-images.githubusercontent.com/19277908/156912330-9e74136e-8133-4bec-90b7-ecde0870f66d.png)
 
 ## 开始分类训练
-#### 创建训练模型
 在项目中，创建训练模型
 ![6](https://user-images.githubusercontent.com/19277908/156912147-e8e6d2c7-e6ff-42a6-a2f8-06b168e19724.png)
 如图所示，进入一个可视化的配置页面，在方案一栏选择`图像分类`
