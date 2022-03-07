@@ -21,6 +21,7 @@
 }
 ```
 这些都是由ML .NET自动生成好的推荐配置参数，如果本身对机器学习有所研究，可以在此基础上进行修改，以达到优化模型的作用    
+[参考资料 LightGbmExtensions.LightGbm 方法](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.lightgbmextensions.lightgbm?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)    
 完整训练代码如下    
 ```C#
 public static IEstimator<ITransformer> BuildPipeline(MLContext mlContext)
