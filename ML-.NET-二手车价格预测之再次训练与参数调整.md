@@ -1,7 +1,7 @@
 ## 再次训练与参数调整
-在`UsedCarsPricePredictionMLModel.training.cs`文件下，有训练设置与训练模型的方法    
-BuildPipeline方法中是根据可视化配置自动生成的训练设置，包括选择了哪些参数，预测的字段是什么，    
-以及调用`LightGbm`方法，参数配置为
+在`UsedCarsPricePredictionMLModel.training.cs`文件下，有训练设置与训练模型的方法     
+`BuildPipeline`方法中是ML .NET自动生成的训练设置，包括选择了哪些参数，预测的字段是什么，    
+以及调用`LightGbm`方法，参数配置为   
 ```C#
 {
     NumberOfLeaves=17,
@@ -48,7 +48,33 @@ public static ITransformer RetrainPipeline(MLContext context, IDataView trainDat
     return model;
 }
 ```
+获取model后保存成文件
+```C#
+//注意，这里使用txt或者tsv格式的文件
+string m_trainCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TrainData", "train-data.txt");
+string m_modelDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Model");
+string m_modelPath = Path.Combine(m_modelDirectory, "UsedCarsPricePredictionMLModel.zip");
 
+MLContext mlContext = new MLContext(seed: 0);
+IDataView trainingDataView = mlContext.Data.LoadFromTextFile<ModelInput>(m_trainCsvPath, hasHeader: true);
+var model = UsedCarsPricePredictionMLModel.RetrainPipeline(mlContext, trainingDataView);
+if (!Directory.Exists(m_modelDirectory))
+    Directory.CreateDirectory(m_modelDirectory);
+
+mlContext.Model.Save(model, trainingDataView.Schema, m_modelPath);
+```
+
+#### 小问题
+问题1：
+```
+Property 'Column1' is missing the LoadColumnAttribute attribute
+```
+根据提示，需要为`ModelInput`模型输入类的每个属性添加`LoadColumn`特性，指明所在列
+问题2：
+```
+Schema mismatch for input column 'Name_CharExtractor': expected Expected known-size vector of Single, got Vector<Single> Arg_ParamName_Name
+```
+根据[ML.NET: Schema mismatch for input column 'AnswerFeaturized_CharExtractor': expected Expected Single or known-size vector of Single, got Vector<Single>](https://stackoverflow.com/questions/57309814/ml-net-schema-mismatch-for-input-column-answerfeaturized-charextractor-expec)，不能使用`.csv`文件，改为`.txt`文件或者`.tsv`文件    
 
 #### 示例代码
 [UsedCarsPricePrediction](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/UsedCarsPricePrediction)   
