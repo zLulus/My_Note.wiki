@@ -37,6 +37,8 @@
 接下来有个预估功能，可以进行简单测试，如果不满意结果，就继续回到上一步重新训练    
 ![13](https://user-images.githubusercontent.com/19277908/156920548-e9deb652-5ccb-4e55-889f-b2c3d143d60b.png)    
 训练完成后，获得模型`UsedCarsPricePredictionMLModel.zip`    
+#### 关于评估
+在模型正式投入使用之前，可以使用另外的数据集`test-data.csv`进行正确率的验证，不符合条件则重新训练    
 
 ## 调用模型完成功能
 写一个UI，输入数据，并预测价格    
