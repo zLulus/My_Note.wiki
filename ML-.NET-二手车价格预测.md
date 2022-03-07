@@ -29,7 +29,7 @@
 最后为所有字段选择正确的数据类型，布尔、数字或者字符串     
 ![8](https://user-images.githubusercontent.com/19277908/156920303-a4df5374-8e83-4499-b09a-7c0672288d0c.png)   
 ![9](https://user-images.githubusercontent.com/19277908/156920315-a89df27c-5ae5-44a6-995a-85e55ca22005.png)    
-接下来ML .NET会进行一个简单的训练，为我们选择合适的模型和参数    
+接下来ML .NET会进行训练，为我们选择合适的模型和参数    
 ![11](https://user-images.githubusercontent.com/19277908/156920369-ec1c2a5e-c148-42c8-8d80-59b8b80abf67.png)    
 如果对训练结果不满意，可以增加训练时间，反复训练    
 以下是训练100秒后的结果    
@@ -56,59 +56,7 @@ private static PredictionEngine<ModelInput, ModelOutput> CreatePredictEngine()
 var predEngine = PredictEngine.Value;
 return predEngine.Predict(input);
 ```
-注意可以加载一次模型对象，然后重复利用，节省时间    
-
-## 再次训练与参数调整
-在`UsedCarsPricePredictionMLModel.training.cs`文件下，有训练设置与训练模型的方法    
-BuildPipeline方法中是根据可视化配置自动生成的训练设置，包括选择了哪些参数，预测的字段是什么，    
-以及调用`LightGbm`方法，参数配置为
-```C#
-{
-    NumberOfLeaves=17,
-    MinimumExampleCountPerLeaf=25,
-    NumberOfIterations=6019,
-    MaximumBinCountPerFeature=24,
-    LearningRate=1F,
-    LabelColumnName=@"Price",
-    FeatureColumnName=@"Features",
-    Booster=new GradientBooster.Options()
-    {
-        SubsampleFraction=0.706948120047722F,
-        FeatureFraction=0.521537449021549F,
-        L1Regularization=0.00247814105551342F,
-        L2Regularization=0.00137211480690565F
-    }
-}
-```
-这些都是由ML .NET自动生成好的推荐配置参数，如果本身对机器学习有所研究，可以在此基础上进行修改，以达到优化模型的作用    
-完整训练代码如下    
-```C#
-public static IEstimator<ITransformer> BuildPipeline(MLContext mlContext)
-{
-    // Data process configuration with pipeline data transformations
-    var pipeline = mlContext.Transforms.Categorical.OneHotEncoding(new []{new InputOutputColumnPair(@"Fuel_Type", @"Fuel_Type"),new InputOutputColumnPair(@"Transmission", @"Transmission"),new InputOutputColumnPair(@"Owner_Type", @"Owner_Type")})      
-                            .Append(mlContext.Transforms.ReplaceMissingValues(new []{new InputOutputColumnPair(@"Year", @"Year"),new InputOutputColumnPair(@"Kilometers_Driven", @"Kilometers_Driven"),new InputOutputColumnPair(@"Seats", @"Seats")}))      
-                            .Append(mlContext.Transforms.Text.FeaturizeText(@"Name", @"Name"))      
-                            .Append(mlContext.Transforms.Text.FeaturizeText(@"Location", @"Location"))      
-                            .Append(mlContext.Transforms.Text.FeaturizeText(@"Engine", @"Engine"))      
-                            .Append(mlContext.Transforms.Text.FeaturizeText(@"Power", @"Power"))      
-                            .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"Fuel_Type",@"Transmission",@"Owner_Type",@"Year",@"Kilometers_Driven",@"Seats",@"Name",@"Location",@"Engine",@"Power"}))      
-                            .Append(mlContext.Regression.Trainers.LightGbm(new LightGbmRegressionTrainer.Options(){NumberOfLeaves=17,MinimumExampleCountPerLeaf=25,NumberOfIterations=6019,MaximumBinCountPerFeature=24,LearningRate=1F,LabelColumnName=@"Price",FeatureColumnName=@"Features",Booster=new GradientBooster.Options(){SubsampleFraction=0.706948120047722F,FeatureFraction=0.521537449021549F,L1Regularization=0.00247814105551342F,L2Regularization=0.00137211480690565F}}));
-
-    return pipeline;
-}
-```
-之后可以调用`RetrainPipeline`方法再次训练，得到新的模型     
-```C#
-public static ITransformer RetrainPipeline(MLContext context, IDataView trainData)
-{
-    var pipeline = BuildPipeline(context);
-    var model = pipeline.Fit(trainData);
-
-    return model;
-}
-```
-
+注意，可以加载一次模型对象，然后重复利用，节省时间    
 
 #### 示例代码
 [UsedCarsPricePrediction](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/UsedCarsPricePrediction)   
