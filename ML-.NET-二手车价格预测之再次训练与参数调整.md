@@ -52,17 +52,18 @@ public static ITransformer RetrainPipeline(MLContext context, IDataView trainDat
 获取model后保存成文件
 ```C#
 //注意，这里使用txt或者tsv格式的文件
-string m_trainCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TrainData", "train-data.txt");
-string m_modelDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Model");
-string m_modelPath = Path.Combine(m_modelDirectory, "UsedCarsPricePredictionMLModel.zip");
+string trainCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TrainData", "train-data.txt");
+string testCsvPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TrainData", "test-data2.txt");
+string modelDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Model");
+string modelPath = Path.Combine(modelDirectory, "UsedCarsPricePredictionMLModel.zip");
 
 MLContext mlContext = new MLContext(seed: 0);
-IDataView trainingDataView = mlContext.Data.LoadFromTextFile<ModelInput>(m_trainCsvPath, hasHeader: true);
+IDataView trainingDataView = mlContext.Data.LoadFromTextFile<ModelInput>(trainCsvPath, hasHeader: true);
 var model = UsedCarsPricePredictionMLModel.RetrainPipeline(mlContext, trainingDataView);
-if (!Directory.Exists(m_modelDirectory))
-    Directory.CreateDirectory(m_modelDirectory);
+if (!Directory.Exists(modelDirectory))
+    Directory.CreateDirectory(modelDirectory);
 
-mlContext.Model.Save(model, trainingDataView.Schema, m_modelPath);
+mlContext.Model.Save(model, trainingDataView.Schema, modelPath);
 ```
 
 #### 小问题
