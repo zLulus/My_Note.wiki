@@ -19,14 +19,9 @@ Body:
 }
 ```
 
-## 2.使用Search after
-资料在[这里](https://www.elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html#search-after)
-
-
-## 3.使用Scroll API（官方不推荐）
-
-类似游标
-第一次查询带上`?scroll=1m`
+## 2.使用Scroll API（官方不推荐）
+类似游标   
+第一次查询带上`?scroll=1m`   
 ```
 http://127.0.0.1:9200/indexName/_search?scroll=1m
 POST
@@ -35,14 +30,14 @@ POST
     查询条件
 }
 ```
-返回结果
+返回结果   
 ```
 {
     "_scroll_id": "FGluY2x1ZGVfY29udGV4dF91dWlkDXF1ZXJ5QW5kRmV0Y2gBFkJnSGFwelc1UXg2RkR0amFINVdvYncAAAAAAAB2vRY2enRNYVU4QVN6Q3ZHZG1hWnNMVmtB",
     其他数据
 }
 ```
-之后调用`/_search/scroll`接口，每次带上查询返回的`_scroll_id`进行查询
+之后调用`/_search/scroll`接口，每次带上查询返回的`_scroll_id`进行查询    
 ```
 http://127.0.0.1:9200/_search/scroll/获得的_scroll_id?scroll=1m
 GET
@@ -54,7 +49,14 @@ GET
     分页的数据集合
 }
 ```
-根据[Scroll API](https://www.elastic.co/guide/en/elasticsearch//reference/current/scroll-api.html#scroll-api-api-prereqs)，不同版本的ES Scroll API使用略有不同，可以根据版本查阅    
+根据[Scroll API](https://www.elastic.co/guide/en/elasticsearch//reference/current/scroll-api.html#scroll-api-api-prereqs)，不同版本的ES Scroll API使用略有不同，可以根据版本查阅      
 #### 参考资料
 [Paginate search results](https://www.elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html#scroll-search-results)    
 [Scroll API](https://www.elastic.co/guide/en/elasticsearch//reference/current/scroll-api.html#scroll-api-api-prereqs)    
+
+## 3.使用Search after参数
+#### 参考资料
+[Search API](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-search.html)
+[Paginate search results](https://www.elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html#search-after)
+
+
