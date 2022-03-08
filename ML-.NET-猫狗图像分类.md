@@ -65,6 +65,9 @@ var result = CatAndDogMLModel.Predict(sampleData);
 与价格预测篇基本类似，不再赘述
 注意这次使用的算法是`MLContext.MulticlassClassification`，所以评估也应该使用`MLContext.MulticlassClassification.Evaluate`
 
+## 总结
+可以看出，`ML .NET`帮助开发封装了大量机器学习的复杂算法，使对机器学习零基础的开发也可以无压力使用机器学习完成一些工作
+
 #### 示例代码
 [CatAndDogClassification](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/CatAndDogClassification)
 
