@@ -37,24 +37,36 @@
 根据左边的提示，只需要按照文件夹目录，将不同分类的图像放置到不同的文件夹下即可，这点在准备数据的时候已经完成
 第四步，开始训练
 ![13](https://user-images.githubusercontent.com/19277908/156912506-02eb3aca-b427-4fe6-8309-d4dd06c046eb.png)
-训练结束后有一个评估结果，
+这里我使用开发机训练了大概1.7天左右的时间，完成了训练   
+训练结束后有一个简单的测试功能，
 
 如果对于结果不满意，可以重新训练
 我们也可以通过准备好的测试数据集进行检验
+![14](https://user-images.githubusercontent.com/19277908/157344831-b112c7fb-8984-4cae-a4ff-42827c14bf32.png)
 
 最后ML .NET给出了一个使用模型的代码段
 ```C#
+//Load sample data
+var sampleData = new CatAndDogMLModel.ModelInput()
+{
+    ImageSource = @"D:\D_Disk\MicroDesktop\NotePractice\ML .NET\CatAndDogClassification\TrainData\狗\dog.0.jpg",
+};
 
+//Load model and predict output
+var result = CatAndDogMLModel.Predict(sampleData);
 ```
 至此，我们可以使用训练好的模型了。
 
 ## 调用模型完成功能
+制作一个简单的输入-输出功能，调用模型，完成功能
+![15](https://user-images.githubusercontent.com/19277908/157345375-588fd046-f98e-4b28-8b6e-c32df229c57a.png)
 
-#### 使用模型识别图片
-#### 评估
-#### 重新训练
+## 评估与重新训练
+与价格预测篇基本类似，不再赘述
+注意这次使用的算法是`MLContext.MulticlassClassification`，所以评估也应该使用`MLContext.MulticlassClassification.Evaluate`
 
 #### 示例代码
+[CatAndDogClassification](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/CatAndDogClassification)
 
 #### 参考资料
 [10分钟快速入门](https://dotnet.microsoft.com/zh-cn/learn/ml-dotnet/get-started-tutorial/intro?WT.mc_id=DT-MVP-5003010)   
