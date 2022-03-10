@@ -49,6 +49,7 @@ if (expression.NodeType == ExpressionType.Lambda)
     }
 }
 ```
+拆分左右节点
 ```C#
 Console.WriteLine("表达式详细信息");
 Console.WriteLine();
