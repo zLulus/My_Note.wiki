@@ -13,7 +13,7 @@
 #### 数据处理
 这里需要对数据做一些处理，
 sku可以去掉前缀`SKU:  `    
-item_total和shipping_fee包含了货币单位，需要处理成数字，同时为shipping_fee为空的订单填上0
+item_total和shipping_fee包含了货币单位，需要处理成数字     
 在`cod`为空的单元格填上`Not Cash On Delivery`，这样可以表示`cod`是一个枚举类型，包括货到付款和非货到付款两种形式      
 得到了下图的数据    
 ![0-2](https://user-images.githubusercontent.com/19277908/158751375-b30f636f-5318-40ec-8e91-621a121d543b.png)    
