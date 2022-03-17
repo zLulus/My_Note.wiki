@@ -115,7 +115,10 @@ Experiment output folder: ......
 ![10](https://user-images.githubusercontent.com/19277908/158756078-296f8c36-a0b5-483c-80a1-f24c0e9e5c5d.png)
 
 ## 调用模型完成功能
+写一个UI，输入数据，并预测是否会被退货
+
 
 ## 示例代码
+[OrderStatusPrediction](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/OrderStatusPrediction)
 
 ## 参考资料
