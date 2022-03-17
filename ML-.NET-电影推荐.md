@@ -25,6 +25,7 @@
 然后设置`高级数据选项`
 ![4](https://user-images.githubusercontent.com/19277908/158785275-3a969352-565e-4329-bf9b-c980da7d5bcc.png)
 完成训练
+这里训练项目需要手动添加引用`Microsoft.ML.Recommender`    
 ![5](https://user-images.githubusercontent.com/19277908/158785540-0faa5ef7-b731-4504-ba54-45753b0420d7.png)
 可以看出，训练相关并不好，具体输出如下
 ```
