@@ -124,4 +124,5 @@ Set log file path to ......
 
 ## 参考资料
 [使用 Model Builder 训练推荐模型](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/movie-recommendation-model-builder?WT.mc_id=DT-MVP-5003010)    
-[Movie Recommendation](https://github.com/dotnet/machinelearning-samples/tree/main/samples/csharp/getting-started/MatrixFactorization_MovieRecommendation)   
+[教程：使用矩阵因子分解和 ML.NET 生成影片推荐系统](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/movie-recommendation?WT.mc_id=DT-MVP-5003010)     
+[Movie Recommendation](https://github.com/dotnet/machinelearning-samples/tree/main/samples/csharp/getting-started/MatrixFactorization_MovieRecommendation)     
