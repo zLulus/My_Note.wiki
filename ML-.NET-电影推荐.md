@@ -108,11 +108,15 @@ Set log file path to ......
 ------------------------------------------------------------------------------------------------------------------
 ```
 训练完成后有评估、使用、优化模型的相关指引
-![6](https://user-images.githubusercontent.com/19277908/158785897-c9bbc8ed-26b6-44b8-a780-92d3f9ca5111.png)
+![6](https://user-images.githubusercontent.com/19277908/158785897-c9bbc8ed-26b6-44b8-a780-92d3f9ca5111.png)   
+由于`R-Squared`较低，故进行重新训练，稍微提高了一些
+![7](https://user-images.githubusercontent.com/19277908/158793661-9ff730b6-290b-4ecc-96d8-515c1dbc8aac.png)
+最终得到的模型是否合格，和训练数据，数据量、特征的提取，数据统一性都有关系    
+和选择的训练模型、对应参数也有关系    
 
 ## 调用模型完成功能
-添加UI展现结果
-
+添加UI展现结果    
+![8](https://user-images.githubusercontent.com/19277908/158795020-64ddda1a-1356-4f21-82ab-92d43af740bc.png)    
 
 ## 示例代码
 [MovieRecommendation](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieRecommendation)
