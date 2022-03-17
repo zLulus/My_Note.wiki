@@ -115,8 +115,9 @@ Set log file path to ......
 和选择的训练模型、对应参数也有关系    
 
 ## 调用模型完成功能
-添加UI展现结果    
-![8](https://user-images.githubusercontent.com/19277908/158795020-64ddda1a-1356-4f21-82ab-92d43af740bc.png)    
+添加UI展现结果     
+![8](https://user-images.githubusercontent.com/19277908/158795981-88740045-1465-41f2-af06-ce3ca5ca4e67.png)    
+计算用户1对多部电影的评分，然后排序取高分的电影，即是可以向该用户推荐的电影      
 
 ## 示例代码
 [MovieRecommendation](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieRecommendation)
