@@ -124,3 +124,5 @@ Experiment output folder: ......
 
 ## 参考资料
 [Microsoft.ML.Trainers.FastTree 命名空间](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.trainers.fasttree?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)    
+[官方machinelearning-samples](https://github.com/dotnet/machinelearning-samples)      
+[社区示例](https://github.com/dotnet/machinelearning-samples/blob/main/docs/COMMUNITY-SAMPLES.md)    
