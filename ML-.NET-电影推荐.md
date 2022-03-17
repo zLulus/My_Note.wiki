@@ -1,33 +1,33 @@
 参考[Movie Recommendation](https://github.com/dotnet/machinelearning-samples/tree/main/samples/csharp/getting-started/MatrixFactorization_MovieRecommendation)   
-我采用ML .NET自动化模型的`推荐`方案来完成这件事情
+我采用ML .NET自动化模型的`推荐`方案来完成这件事情    
 
 ## 场景
-根据用户以往对电影的评分，向用户推荐他/她可能感兴趣的电影，从而精确推广目标电影给可能感兴趣的用户群体    
-比如，打开某部电影的介绍页面，会有“喜欢这部电影的人也喜欢”这样的栏目     
-或者在用户页面，有推荐电影的栏目     
+根据用户以往对电影的评分，向用户推荐他/她可能感兴趣的电影，从而精确推广目标电影给可能感兴趣的用户群体     
+比如，打开某部电影的介绍页面，会有“喜欢这部电影的人也喜欢”这样的栏目      
+或者在用户页面，有推荐电影的栏目      
 
 ## 数据集
-原始数据是[ml-latest-small.zip](http://files.grouplens.org/datasets/movielens/ml-latest-small.zip)，包括4个.csv文件   
-包含了用户id，电影id，电影名称，电影标签，用户对电影的评分，时间信息等信息    
-实际上最后只使用了用户id`userId`，电影id`movieId`，评分`rating`，时间`timestamp`这四个数据，数据不需要额外处理     
+原始数据是[ml-latest-small.zip](http://files.grouplens.org/datasets/movielens/ml-latest-small.zip)，包括4个.csv文件     
+包含了用户id，电影id，电影名称，电影标签，用户对电影的评分，时间信息等信息     
+实际上最后只使用了用户id`userId`，电影id`movieId`，评分`rating`，时间`timestamp`这四个数据，数据不需要额外处理      
 
 ## 训练模型
-选择方案`建议`
-![1](https://user-images.githubusercontent.com/19277908/158784284-8bd41bbb-d068-4958-88ea-e245466e5a92.png)
-选择训练环境
-![2](https://user-images.githubusercontent.com/19277908/158784536-a9d1e864-4888-41c8-a694-0c04e5e52dd8.png)
-#### 数据
-选择数据文件，并设置`要预测的列`，`用户列`，`项列`    
-![3](https://user-images.githubusercontent.com/19277908/158784829-5d70b081-37b4-46cd-a510-6dea23771ee3.png)
-`要预测的列`是评分`rating`    
-`用户列`是评分的人，用户id`userId`
-`项列`是评分的目标，电影id`movieId`
-然后设置`高级数据选项`
-![4](https://user-images.githubusercontent.com/19277908/158785275-3a969352-565e-4329-bf9b-c980da7d5bcc.png)
-完成训练
-这里训练项目需要手动添加引用`Microsoft.ML.Recommender`    
-![5](https://user-images.githubusercontent.com/19277908/158785540-0faa5ef7-b731-4504-ba54-45753b0420d7.png)
-可以看出，训练相关并不好，具体输出如下
+选择方案`建议`    
+![1](https://user-images.githubusercontent.com/19277908/158784284-8bd41bbb-d068-4958-88ea-e245466e5a92.png)   
+选择训练环境    
+![2](https://user-images.githubusercontent.com/19277908/158784536-a9d1e864-4888-41c8-a694-0c04e5e52dd8.png)    
+#### 数据  
+选择数据文件，并设置`要预测的列`，`用户列`，`项列`       
+![3](https://user-images.githubusercontent.com/19277908/158784829-5d70b081-37b4-46cd-a510-6dea23771ee3.png)    
+`要预测的列`是评分`rating`      
+`用户列`是评分的人，用户id`userId`    
+`项列`是评分的目标，电影id`movieId`   
+然后设置`高级数据选项`     
+![4](https://user-images.githubusercontent.com/19277908/158785275-3a969352-565e-4329-bf9b-c980da7d5bcc.png)    
+完成训练    
+这里训练项目需要手动添加引用`Microsoft.ML.Recommender`      
+![5](https://user-images.githubusercontent.com/19277908/158785540-0faa5ef7-b731-4504-ba54-45753b0420d7.png)     
+可以看出，训练结果并不好，具体输出如下    
 ```
 Set log file path to ......
 |     Trainer                             RSquared Absolute-loss Squared-loss RMS-loss  Duration #Iteration      |
@@ -107,20 +107,21 @@ Set log file path to ......
 |5    MatrixFactorization                   0.3248          0.66         0.73     0.85       0.8          5      |
 ------------------------------------------------------------------------------------------------------------------
 ```
-训练完成后有评估、使用、优化模型的相关指引
-![6](https://user-images.githubusercontent.com/19277908/158785897-c9bbc8ed-26b6-44b8-a780-92d3f9ca5111.png)   
-由于`R-Squared`较低，故进行重新训练，稍微提高了一些
-![7](https://user-images.githubusercontent.com/19277908/158793661-9ff730b6-290b-4ecc-96d8-515c1dbc8aac.png)
-最终得到的模型是否合格，和训练数据，数据量、特征的提取，数据统一性都有关系    
+训练完成后有评估、使用、优化模型的相关指引      
+![6](https://user-images.githubusercontent.com/19277908/158785897-c9bbc8ed-26b6-44b8-a780-92d3f9ca5111.png)     
+由于`R-Squared`较低，故进行重新训练，稍微提高了一些      
+![7](https://user-images.githubusercontent.com/19277908/158793661-9ff730b6-290b-4ecc-96d8-515c1dbc8aac.png)     
+#### 小提示
+最终得到的模型是否合格，和训练数据，数据量、特征的提取，数据统一性都有关系       
 和选择的训练模型、对应参数也有关系    
 
 ## 调用模型完成功能
-添加UI展现结果     
-![8](https://user-images.githubusercontent.com/19277908/158795981-88740045-1465-41f2-af06-ce3ca5ca4e67.png)    
-计算用户1对多部电影的评分，然后排序取高分的电影，即是可以向该用户推荐的电影      
+添加UI展现结果       
+![8](https://user-images.githubusercontent.com/19277908/158795981-88740045-1465-41f2-af06-ce3ca5ca4e67.png)     
+计算用户1对多部电影的评分，然后排序取高分的电影，即是可以向该用户推荐的电影        
 
 ## 示例代码
-[MovieRecommendation](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieRecommendation)
+[MovieRecommendation](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieRecommendation)     
 
 ## 参考资料
 [使用 Model Builder 训练推荐模型](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/movie-recommendation-model-builder?WT.mc_id=DT-MVP-5003010)    
