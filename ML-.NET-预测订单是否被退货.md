@@ -25,6 +25,7 @@ item_total和shipping_fee包含了货币单位，需要处理成数字
 ![1](https://user-images.githubusercontent.com/19277908/158752147-ec0d573e-178d-490e-98e5-d93bc55dee07.png)
 训练环境选择本地CPU
 ![2](https://user-images.githubusercontent.com/19277908/158752201-cddde5fa-563b-4c4b-9176-c3ee794c35d3.png)
+#### 数据
 选择数据文件，加载数据
 ![3](https://user-images.githubusercontent.com/19277908/158752573-9094945e-e7fb-49c0-ae84-8e16392c64fc.png)
 设置要预测的列为order_status
@@ -32,17 +33,86 @@ item_total和shipping_fee包含了货币单位，需要处理成数字
 设置特征字段的属性
 ![5](https://user-images.githubusercontent.com/19277908/158753008-d3342f9c-eb75-44ef-993a-27cbeb635c5c.png)
 ![6](https://user-images.githubusercontent.com/19277908/158753043-88070fe2-5217-4c46-8475-e29f2b3bdce7.png)
-开始训练
+#### 开始训练
 ![7-0](https://user-images.githubusercontent.com/19277908/158753315-00caa0ae-45df-4933-868a-154f4c950593.png)
 这里我们选择的时间越长，ML .NET可能会尝试更多的算法
 从控制台可以看出来，10秒的训练时间，输出如下
+自动选择`SdcaMaximumEntropyMulti`模型                                   
 ```
+Experiment output folder: ......
+|     Trainer                              MicroAccuracy  MacroAccuracy  Duration #Iteration                     |
+|0    SdcaMaximumEntropyMulti                     0.9362         0.6000       1.4          0                     |
+|1    LightGbmMulti                               0.9362         0.6000       1.5          1                     |
 
-```
-60秒的训练时间，输出如下
-```
+===============================================Experiment Results=================================================
+------------------------------------------------------------------------------------------------------------------
+|                                                     Summary                                                    |
+------------------------------------------------------------------------------------------------------------------
+|ML Task: Classification                                                                                         |
+|Dataset: ......\TrainData\orders_data.txt|
+|Label : order_status                                                                                            |
+|Total experiment time : 2.88 Secs                                                                               |
+|Total number of models explored: 2                                                                              |
+------------------------------------------------------------------------------------------------------------------
 
+|                                              Top 2 models explored                                             |
+------------------------------------------------------------------------------------------------------------------
+|     Trainer                              MicroAccuracy  MacroAccuracy  Duration #Iteration                     |
+|1    LightGbmMulti                               0.9362         0.6000       1.5          1                     |
+|0    SdcaMaximumEntropyMulti                     0.9362         0.6000       1.4          0                     |
+------------------------------------------------------------------------------------------------------------------
+
+|2    FastTreeOva                                 0.9362         0.6000      11.1          2                     |
 ```
+60秒的训练时间，输出如下   
+自动选择`FastForestOva`模型
+```
+Experiment output folder: ......
+|     Trainer                              MicroAccuracy  MacroAccuracy  Duration #Iteration                     |
+|0    SdcaMaximumEntropyMulti                     0.9362         0.6000       1.3          0                     |
+|1    FastForestOva                               0.9363         0.7625      11.9          1                     |
+|2    SdcaMaximumEntropyMulti                     0.9362         0.6000       2.2          2                     |
+|4    SdcaMaximumEntropyMulti                     0.9362         0.6000       1.2          4                     |
+|5    SdcaLogisticRegressionOva                   0.9362         0.6000       2.5          5                     |
+|6    LightGbmMulti                               0.9362         0.6000       1.4          6                     |
+|7    SdcaLogisticRegressionOva                   0.9362         0.6000       2.6          7                     |
+|8    FastTreeOva                                 0.9362         0.6000      11.2          8                     |
+|9    SdcaMaximumEntropyMulti                     0.9362         0.6000       1.3          9                     |
+|10   LbfgsMaximumEntropyMulti                    0.9362         0.6000       2.3         10                     |
+|11   LbfgsLogisticRegressionOva                  0.9362         0.6000       3.4         11                     |
+|12   LbfgsMaximumEntropyMulti                    0.9242         0.5938       2.4         12                     |
+|13   SdcaMaximumEntropyMulti                     0.9362         0.6000       2.0         13                     |
+|14   LightGbmMulti                               0.9362         0.6000       1.6         14                     |
+|15   SdcaMaximumEntropyMulti                     0.9362         0.6000       1.9         15                     |
+
+===============================================Experiment Results=================================================
+------------------------------------------------------------------------------------------------------------------
+|                                                     Summary                                                    |
+------------------------------------------------------------------------------------------------------------------
+|ML Task: Classification                                                                                         |
+|Dataset: ......\TrainData\orders_data.txt|
+|Label : order_status                                                                                            |
+|Total experiment time : 49.15 Secs                                                                              |
+|Total number of models explored: 15                                                                             |
+------------------------------------------------------------------------------------------------------------------
+
+|                                              Top 5 models explored                                             |
+------------------------------------------------------------------------------------------------------------------
+|     Trainer                              MicroAccuracy  MacroAccuracy  Duration #Iteration                     |
+|1    FastForestOva                               0.9363         0.7625      11.9          1                     |
+|14   SdcaMaximumEntropyMulti                     0.9362         0.6000       1.9         14                     |
+|13   LightGbmMulti                               0.9362         0.6000       1.6         13                     |
+|12   SdcaMaximumEntropyMulti                     0.9362         0.6000       2.0         12                     |
+|10   LbfgsLogisticRegressionOva                  0.9362         0.6000       3.4         10                     |
+------------------------------------------------------------------------------------------------------------------
+
+|16   FastForestOva                               0.9302         0.7316      12.8         16                     |
+```
+#### 评估
+之后有一个简单的评估功能，可以迅速看一下这个模型的效果如何
+![9](https://user-images.githubusercontent.com/19277908/158756029-a33b62fc-b065-408b-9b65-eceee039ff02.png)     
+最后ML .NET贴心的为我们准备了调用模型获得结果的示例代码，让我们可以快速开发
+![10](https://user-images.githubusercontent.com/19277908/158756078-296f8c36-a0b5-483c-80a1-f24c0e9e5c5d.png)
 
 ## 调用模型完成功能
 
