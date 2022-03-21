@@ -35,5 +35,6 @@
 [MovieSentiment](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieSentiment)     
 
 ## 参考资料
+[使用 ML.NET CLI 分析情绪](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/sentiment-analysis-cli?WT.mc_id=DT-MVP-5003010)    
 [官方machinelearning-samples](https://github.com/dotnet/machinelearning-samples)      
 [社区示例](https://github.com/dotnet/machinelearning-samples/blob/main/docs/COMMUNITY-SAMPLES.md)       
