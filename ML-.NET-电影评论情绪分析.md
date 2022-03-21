@@ -11,25 +11,25 @@
 
 ## 训练模型
 训练方案选择数据分类    
-![1](https://user-images.githubusercontent.com/19277908/158752147-ec0d573e-178d-490e-98e5-d93bc55dee07.png)   
-训练环境选择本地CPU  
-![2](https://user-images.githubusercontent.com/19277908/158752201-cddde5fa-563b-4c4b-9176-c3ee794c35d3.png)    
+![1](https://user-images.githubusercontent.com/19277908/158752147-ec0d573e-178d-490e-98e5-d93bc55dee07.png)     
+训练环境选择本地CPU   
+![2](https://user-images.githubusercontent.com/19277908/158752201-cddde5fa-563b-4c4b-9176-c3ee794c35d3.png)     
 #### 数据
 选择数据文件，加载数据    
-![4](https://user-images.githubusercontent.com/19277908/159217902-0e3ffe32-e930-4090-9ffc-04e07c6aa90e.png)
-设置要预测的列为`sentiment`  
-设置特征字段的属性   
-![5](https://user-images.githubusercontent.com/19277908/159217934-3b935396-41ff-4ea1-a0f2-98af79d48639.png)
-开始训练   
-![6](https://user-images.githubusercontent.com/19277908/159217985-a8a8ed2e-3d8d-402a-9321-ce1c0628a649.png)
-之后有一个简单的评估功能，可以迅速看一下这个模型的效果如何    
-![7](https://user-images.githubusercontent.com/19277908/159218011-b2a15cde-3cae-44a6-8cb1-c60e875a6a9c.png)
-最后ML .NET贴心的为我们准备了调用模型获得结果的示例代码，让我们可以快速开发   
-![8](https://user-images.githubusercontent.com/19277908/159218031-97619fc0-7403-4845-9c2d-a39b85ef2f4d.png)
+![4](https://user-images.githubusercontent.com/19277908/159217902-0e3ffe32-e930-4090-9ffc-04e07c6aa90e.png)    
+设置要预测的列为`sentiment`    
+设置特征字段的属性     
+![5](https://user-images.githubusercontent.com/19277908/159217934-3b935396-41ff-4ea1-a0f2-98af79d48639.png)   
+开始训练      
+![6](https://user-images.githubusercontent.com/19277908/159217985-a8a8ed2e-3d8d-402a-9321-ce1c0628a649.png)   
+之后有一个简单的评估功能，可以迅速看一下这个模型的效果如何     
+![7](https://user-images.githubusercontent.com/19277908/159218011-b2a15cde-3cae-44a6-8cb1-c60e875a6a9c.png)   
+最后ML .NET贴心的为我们准备了调用模型获得结果的示例代码，让我们可以快速开发      
+![8](https://user-images.githubusercontent.com/19277908/159218031-97619fc0-7403-4845-9c2d-a39b85ef2f4d.png)   
 
 ## 调用模型完成功能
-写一个UI，输入数据，并推荐评论的情绪是否积极    
-![9](https://user-images.githubusercontent.com/19277908/159218068-17114229-15d5-48e0-a356-4ecb278919f6.png)    
+写一个UI，输入数据，并推荐评论的情绪是否积极     
+![9](https://user-images.githubusercontent.com/19277908/159218068-17114229-15d5-48e0-a356-4ecb278919f6.png)      
 
 ## 示例代码
 [MovieSentiment](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/MovieSentiment)     
