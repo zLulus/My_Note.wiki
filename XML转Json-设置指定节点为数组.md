@@ -26,3 +26,4 @@ node.Attributes.Append(attribute);
 #### 参考资料
 [C# 强制JSON.NET将xml转换为JSON数组](http://duoduokou.com/csharp/11318526437887680837.html)   
 [xml转换为json格式时，如何将指定节点转换成数组 Json.NET](https://www.cnblogs.com/jhlong/p/9516628.html)    
+[Convert XML to JSON and force array](https://www.newtonsoft.com/json/help/html/ConvertXmlToJsonForceArray.htm)    
