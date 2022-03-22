@@ -7,12 +7,13 @@
 {"response":{"itemList":{"item":{"number":"5"}}}}
 ```
 
-实际上`item`为集合对象，希望转成
+实际上`item`为集合对象，但是在item节点下只有一个数据的时候，默认转换成了对象而非数组   
+希望转成下面的json    
 ```
 {"response":{"itemList":{"item":[{"number":"5"}]}}}
 ```
 
-需要为`item`加上特性
+需要为`item`加上特性    
 ```C#
 //取得item节点
 var node = doc.ChildNodes.Item(0).ChildNodes.Item(0).ChildNodes.Item(0);
