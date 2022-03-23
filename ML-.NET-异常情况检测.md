@@ -1,16 +1,17 @@
 ## 场景
-商品的价格会随时间产生变化，可以通过`ML .NET`的`异常情况检测`功能获得价格的拐点和峰值，为决策做评估
+商品的价格会随时间发生变化，可以通过`ML .NET`的`异常情况检测`功能获得价格的`拐点`和`峰值`，为决策做参考    
 
 ## 数据集
-原始数据来自[Every Cryptocurrency Daily Market Price](https://www.kaggle.com/datasets/jessevent/all-crypto-currencies)，包含币种symbol、时间date、开盘价open、最高价high、最低价low、收盘价close等多种数据    
+数据来自[Every Cryptocurrency Daily Market Price](https://www.kaggle.com/datasets/jessevent/all-crypto-currencies)     
+原始数据包含币种symbol、时间date、开盘价open、最高价high、最低价low、收盘价close等多种数据     
 这里只取Bitcoin在2013年4月28日至2018年11月29日的开盘价格，如图所示   
 ![1](https://user-images.githubusercontent.com/19277908/159657988-0d5b5ade-afb0-4dfa-a827-904a1a3f9690.png)   
 
 ## 训练
-自动化ML尚不支持`异常情况检测`，所以这里需要正常的写代码
-根据[教程：使用 ML.NET 检测产品销售中的异常](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/sales-anomaly-detection?WT.mc_id=DT-MVP-5003010)的步骤，可以很简单的进行coding
-#### 峰值检测
-关键代码如下
+自动化ML尚不支持`异常情况检测`，所以这里需要正常的写代码       
+根据[教程：使用 ML.NET 检测产品销售中的异常](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/sales-anomaly-detection?WT.mc_id=DT-MVP-5003010)的步骤，可以很简单的进行coding      
+#### 峰值检测    
+关键代码如下     
 ```C#
 var iidSpikeEstimator = mlContext.Transforms.DetectIidSpike(
                 outputColumnName: nameof(CommodityPricePrediction.Prediction),
@@ -18,11 +19,12 @@ var iidSpikeEstimator = mlContext.Transforms.DetectIidSpike(
                 confidence: 95,
                 pvalueHistoryLength: _docsize/31);
 ```
-检测峰值的关键方法是`DetectIidSpike`   
+检测峰值的关键方法是`DetectIidSpike`     
 有一个输出列`outputColumnName`，一个输入列`inputColumnName`   
 `confidence`和`pvalueHistoryLength`参数影响峰值的最终结果   
 `confidence`越低，算法检测到“较小”峰值的可能性就大   
-`pvalueHistoryLength`越低，模型忘记之前的较大峰值的速度就越快，这里因为数据是按天递进的，_docsize为总数据量2042条，`pvalueHistoryLength`取每个月，所以以_docsize除以31    
+`pvalueHistoryLength`越低，模型忘记之前的较大峰值的速度就越快，这里因为数据是按天递进的，_docsize为总数据量2042条，`pvalueHistoryLength`取每个月，所以以_docsize除以31      
+详细资料见[IidSpikeEstimator 类](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.transforms.timeseries.iidspikeestimator?view=ml-dotnet&WT.mc_id=DT-MVP-5003010) 
 #### 更改点检测
 关键代码如下
 ```C#
@@ -34,6 +36,7 @@ var iidChangePointEstimator = mlContext.Transforms.DetectIidChangePoint(
 ```
 检测峰值的关键方法是`DetectIidChangePoint`   
 参数与`DetectIidSpike`类似
+详细资料见[IidChangePointEstimator 类](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.transforms.timeseries.iidchangepointestimator?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)
 
 根据当前训练数据和设置的参数，可以得到以下结果
 ```
@@ -100,8 +103,9 @@ Alert   Score   P-Value Martingale value
 ```
 
 #### 示例代码
+[CommodityPrice](https://github.com/zLulus/NotePractice/tree/dev3/ML%20.NET/CommodityPrice)
 
 #### 参考资料
-[教程：使用 ML.NET 检测产品销售中的异常](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/sales-anomaly-detection?WT.mc_id=DT-MVP-5003010)
+[教程：使用 ML.NET 检测产品销售中的异常](https://docs.microsoft.com/zh-cn/dotnet/machine-learning/tutorials/sales-anomaly-detection?WT.mc_id=DT-MVP-5003010)     
+[IidSpikeEstimator 类](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.transforms.timeseries.iidspikeestimator?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)      
 [IidChangePointEstimator 类](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.transforms.timeseries.iidchangepointestimator?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)
-[IidSpikeEstimator 类](https://docs.microsoft.com/zh-cn/dotnet/api/microsoft.ml.transforms.timeseries.iidspikeestimator?view=ml-dotnet&WT.mc_id=DT-MVP-5003010)
