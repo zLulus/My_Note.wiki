@@ -85,4 +85,4 @@ var valueFound = cache.GetOrAdd(
 线程 C 调用`GetOrAdd`并发现`key`的`Lazy<string>`对象已经存在，因此返回值，而无需调用`valueFactory`。Lazy<string>已经被初始化，所以直接返回结果值  
 
 #### 示例代码
-[]()
+[ConcurrentDictionaryTest](https://github.com/zLulus/NotePractice/tree/dev3/Console/DotNet6/DotNet6.CodeLibrary/ConcurrentDictionaryTest)
