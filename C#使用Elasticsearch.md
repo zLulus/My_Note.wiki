@@ -67,7 +67,7 @@ PutAliasResponse putAliasResponse = await elasticClient.Indices.PutAliasAsync(in
 调用`http://localhost:5000/api/ElasticsearchTest/CreateIndex?indexName=stu&indexAliasName=stuAliasName`创建索引     
 
 查询索引结构
-```
+```json
 GET
 http://xxxxxxx:9200/stu/_mapping 
 返回结果   
@@ -109,7 +109,7 @@ BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
 调用`http://localhost:5000/api/ElasticsearchTest/AddOrUpdateData?indexAliasName=stuAliasName`新增数据     
 
 此时查询数据    
-```
+```json
 GET
 http://xxxxxxx:9200/stu/_search
 {
@@ -190,7 +190,7 @@ ISearchResponse<StudentForElasticsearch> searchResponse = await elasticClient.Se
 这里采用`Wildcard`查询，并且只查询前10个匹配数据       
 调用`http://localhost:5000/api/ElasticsearchTest/Get?indexAliasName=stuAliasName&name=Student2`   
 返回结果    
-```
+```json
 [{"id":2,"name":"Student2","email":"2222@qq.com"}]
 ```
 
