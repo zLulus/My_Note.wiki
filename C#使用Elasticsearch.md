@@ -1,11 +1,69 @@
+本文介绍C#使用Elasticsearch的基本方法，并提供一个[demo]()
+以下说明中包含的http调用，为[demo]()中编写的测试方法
+
 引用
+```
+NEST
+```
 
 ## 新增索引
+关键代码
+```C#
+CreateIndexResponse createIndexResponse = await elasticClient.Indices.CreateAsync(indexName, createIndexDescriptor =>
+{
+    return createIndexDescriptor.
+        Map(typeMappingDescriptor =>
+        {
+            return typeMappingDescriptor.Properties(propertiesSelector =>
+            {
+                foreach (PropertyInfo propertyInfo in typeof(StudentForElasticsearch).GetProperties())
+                {
+                    if (!propertyInfo.CanWrite)
+                        continue;
 
-调用
+                    switch (propertyInfo.PropertyType.Name)
+                    {
+                        case nameof(Int16):
+                        case nameof(Int32):
+                        case nameof(Int64):
+                        case nameof(UInt16):
+                        case nameof(UInt32):
+                        case nameof(UInt64):
+                        case nameof(Decimal):
+                        case nameof(Single):
+                        case nameof(Double):
+                        case nameof(Byte):
+                            propertiesSelector = propertiesSelector.Number(propertyDescriptor => propertyDescriptor.Name(ToJavaScriptPropertyName(propertyInfo.Name)));
+                            break;
+
+                        case nameof(Boolean):
+                            propertiesSelector = propertiesSelector.Boolean(propertyDescriptor => propertyDescriptor.Name(ToJavaScriptPropertyName(propertyInfo.Name)));
+                            break;
+
+                        case nameof(DateTime):
+                            propertiesSelector = propertiesSelector.Date(propertyDescriptor => propertyDescriptor.Name(ToJavaScriptPropertyName(propertyInfo.Name)));
+                            break;
+
+                        case nameof(String):
+                            propertiesSelector = propertiesSelector.Keyword(propertyDescriptor => propertyDescriptor.Name(ToJavaScriptPropertyName(propertyInfo.Name)));
+                            break;
+
+                        default:
+                            break;
+                    }
+                }
+
+                return propertiesSelector;
+            });
+        });
+});
 ```
-http://localhost:5000/api/ElasticsearchTest/CreateIndex?indexName=stu&indexAliasName=stuAliasName
+为索引添加别名
+```C#
+PutAliasResponse putAliasResponse = await elasticClient.Indices.PutAliasAsync(indexName, indexAliasName);
 ```
+调用`http://localhost:5000/api/ElasticsearchTest/CreateIndex?indexName=stu&indexAliasName=stuAliasName`创建索引
+
 查询索引结构
 ```
 GET
@@ -31,13 +89,23 @@ http://xxxxxxx:9200/stu/_mapping
 ```
 
 ## 新增数据
+关键代码
 ```C#
+BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
+{
+    foreach (StudentForElasticsearch document in datas)
+    {
+        bulkDescriptor = bulkDescriptor.Index<StudentForElasticsearch>(bulkIndexDescriptor =>
+        {
+            return bulkIndexDescriptor.Index(indexAliasName).Id(document.Id).Document(document);
+        });
+    }
 
+    return bulkDescriptor;
+});
 ```
-调用
-```
-http://localhost:5000/api/ElasticsearchTest/AddOrUpdateData?indexAliasName=stuAliasName
-```
+调用`http://localhost:5000/api/ElasticsearchTest/AddOrUpdateData?indexAliasName=stuAliasName`新增数据
+
 此时查询数据
 ```
 GET
@@ -47,7 +115,6 @@ http://xxxxxxx:9200/stu/_search
     "size": 1000
 }
 返回结果
-```
 {
     "took": 33,
     "timed_out": false,
@@ -90,21 +157,34 @@ http://xxxxxxx:9200/stu/_search
     }
 }
 ```
-```
 
 ## 查询
-调用
+关键代码
+```C#
+
 ```
-http://localhost:5000/api/ElasticsearchTest/Get?indexAliasName=stuAliasName&name=1
-```
+
+调用`http://localhost:5000/api/ElasticsearchTest/Get?indexAliasName=stuAliasName&name=1`
 返回结果
 ```
-[{"id":1,"name":"Student1","email":"11111@qq.com"},{"id":2,"name":"Student2","email":"2222@qq.com"}]
+
 ```
 
 ## 删除数据
-调用
+关键代码
+```C#
+BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
+{
+    foreach (int id in deleteIds)
+    {
+        bulkDescriptor = bulkDescriptor.Delete<StudentForElasticsearch>(bulkIndexDescriptor =>
+        {
+            return bulkIndexDescriptor.Index(indexAliasName).Id(id);
+        });
+    }
+
+    return bulkDescriptor;
+});
 ```
-http://localhost:5000/api/ElasticsearchTest/DeleteData?indexAliasName=stuAliasName
-```
+调用`http://localhost:5000/api/ElasticsearchTest/DeleteData?indexAliasName=stuAliasName`
 此时再查询数据，只剩下id为2的数据了
