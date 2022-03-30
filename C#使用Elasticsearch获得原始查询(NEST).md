@@ -44,6 +44,36 @@ private string GetInfosFromApiCallDetails(IApiCallDetails r)
     return infos;
 }
 ```
+输出结果如下
+```json
+Uri:
+http://xxxxxx:9200/stuAliasName/_search?typed_keys=true
+Success:
+True
+SuccessOrKnownError:
+True
+HttpMethod:
+POST
+HttpStatusCode:
+200
+DebugInformation:
+Successful (200) low level call on POST: /stuAliasName/_search?typed_keys=true
+# Audit trail of this API call:
+ - [1] ProductCheckOnStartup: Took: 00:00:00.6610536
+ - [2] ProductCheckSuccess: Node: http://xxxxxx:9200/ Took: 00:00:00.6202894
+ - [3] HealthyResponse: Node: http://xxxxxx:9200/ Took: 00:00:01.4509449
+# Request:
+{"from":0,"query":{"bool":{"must":[{"bool":{"should":[{"wildcard":{"name":{"value":"Student1*"}}}]}}]}},"size":10}
+# Response:
+{"took":0,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"stu","_type":"_doc","_id":"1","_score":1.0,"_source":{"id":1,"name":"Student1","email":"11111@qq.com"}}]}}
+
+RequestBody:
+{"from":0,"query":{"bool":{"must":[{"bool":{"should":[{"wildcard":{"name":{"value":"Student1*"}}}]}}]}},"size":10}
+ResponseBody:
+{"took":0,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"stu","_type":"_doc","_id":"1","_score":1.0,"_source":{"id":1,"name":"Student1","email":"11111@qq.com"}}]}}
+ResponseMimeType:
+application/json; charset=UTF-8
+```
 
 根据[Get raw query from NEST client](https://stackoverflow.com/questions/28939022/get-raw-query-from-nest-client)，也可以直接序列化
 ```C#
