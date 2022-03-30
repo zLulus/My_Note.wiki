@@ -1,13 +1,15 @@
-本文介绍C#使用Elasticsearch的基本方法，并提供一个[demo]()
-以下说明中包含的http调用，为[demo]()中编写的测试方法
+本文介绍C#使用Elasticsearch的基本方法，并提供一个[demo](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore3.1/SchoolManagement.Application/Students/ElasticsearchService.cs)    
+以下说明中包含的http调用，为[ElasticsearchTestController](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNetCore3.1/SchoolManagement.Mvc/Controllers/ElasticsearchTestController.cs)中编写的测试方法   
 
-引用
-```
-NEST
+## 初始化
+引用`NEST`    
+创建`ElasticClient`对象    
+```C#
+ElasticClient elasticClient = new ElasticClient(new ConnectionSettings(new Uri(address));
 ```
 
 ## 新增索引
-关键代码
+关键代码    
 ```C#
 CreateIndexResponse createIndexResponse = await elasticClient.Indices.CreateAsync(indexName, createIndexDescriptor =>
 {
@@ -58,17 +60,17 @@ CreateIndexResponse createIndexResponse = await elasticClient.Indices.CreateAsyn
         });
 });
 ```
-为索引添加别名
+为索引添加别名    
 ```C#
 PutAliasResponse putAliasResponse = await elasticClient.Indices.PutAliasAsync(indexName, indexAliasName);
 ```
-调用`http://localhost:5000/api/ElasticsearchTest/CreateIndex?indexName=stu&indexAliasName=stuAliasName`创建索引
+调用`http://localhost:5000/api/ElasticsearchTest/CreateIndex?indexName=stu&indexAliasName=stuAliasName`创建索引     
 
 查询索引结构
 ```
 GET
-http://xxxxxxx:9200/stu/_mapping
-返回结果
+http://xxxxxxx:9200/stu/_mapping 
+返回结果   
 {
     "stu": {
         "mappings": {
@@ -89,7 +91,7 @@ http://xxxxxxx:9200/stu/_mapping
 ```
 
 ## 新增数据
-关键代码
+关键代码    
 ```C#
 BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
 {
@@ -103,10 +105,10 @@ BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
 
     return bulkDescriptor;
 });
-```
-调用`http://localhost:5000/api/ElasticsearchTest/AddOrUpdateData?indexAliasName=stuAliasName`新增数据
+``` 
+调用`http://localhost:5000/api/ElasticsearchTest/AddOrUpdateData?indexAliasName=stuAliasName`新增数据     
 
-此时查询数据
+此时查询数据    
 ```
 GET
 http://xxxxxxx:9200/stu/_search
@@ -159,19 +161,41 @@ http://xxxxxxx:9200/stu/_search
 ```
 
 ## 查询
-关键代码
+关键代码   
 ```C#
+ISearchResponse<StudentForElasticsearch> searchResponse = await elasticClient.SearchAsync<StudentForElasticsearch>(searchDescriptor =>
+{
+    return searchDescriptor.Index(indexAliasName).Query(queryContainerDescriptor =>
+    {
+        return queryContainerDescriptor.Bool(boolQueryDescriptor =>
+        {
+            if (!string.IsNullOrEmpty(name))
+            {
+                IList<Func<QueryContainerDescriptor<StudentForElasticsearch>, QueryContainer>> queryContainers = new List<Func<QueryContainerDescriptor<StudentForElasticsearch>, QueryContainer>>();
 
+                queryContainers.Add(queryContainerDescriptor =>
+                {
+                    return queryContainerDescriptor.Wildcard(c => c
+                            .Field(ToJavaScriptPropertyName(nameof(StudentForElasticsearch.Name))).Value($"{name}*"));
+                });
+                boolQueryDescriptor.Must(x => x.Bool(b => b.Should(queryContainers)));
+            }
+            
+            return boolQueryDescriptor;
+        });
+    })
+    .From(0).Size(10);
+});
 ```
-
-调用`http://localhost:5000/api/ElasticsearchTest/Get?indexAliasName=stuAliasName&name=1`
-返回结果
+这里采用`Wildcard`查询，并且只查询前10个匹配数据       
+调用`http://localhost:5000/api/ElasticsearchTest/Get?indexAliasName=stuAliasName&name=Student2`   
+返回结果    
 ```
-
+[{"id":2,"name":"Student2","email":"2222@qq.com"}]
 ```
 
 ## 删除数据
-关键代码
+关键代码    
 ```C#
 BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
 {
@@ -186,5 +210,5 @@ BulkResponse bulkResponse = await elasticClient.BulkAsync(bulkDescriptor =>
     return bulkDescriptor;
 });
 ```
-调用`http://localhost:5000/api/ElasticsearchTest/DeleteData?indexAliasName=stuAliasName`
-此时再查询数据，只剩下id为2的数据了
+调用`http://localhost:5000/api/ElasticsearchTest/DeleteData?indexAliasName=stuAliasName`     
+此时再查询数据，只剩下id为2的数据了     
