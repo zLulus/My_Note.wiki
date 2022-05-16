@@ -31,8 +31,9 @@ group groupData by new
 {
     groupData.a.Field1,
     groupData.a.Field2,
+    groupData.Count,
 } into groupDatas
-where groupDatas.Sum(item => item.a.Count) > 0
+where groupDatas.Sum(item => item.Count) > 0
 select new XXXClass
 {
     ...
