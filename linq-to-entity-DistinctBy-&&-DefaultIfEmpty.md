@@ -29,3 +29,12 @@ var query2 = (
 ```
 #### 参考资料
 https://stackoverflow.com/questions/19356439/left-join-in-linq-to-entities
+
+## 代码段
+```C#
+from a in AQueryable
+join b in BQueryable on a.BID equals b.ID into BItems
+from bItem in BItems.DefaultIfEmpty()
+where ...
+select new { a , Count = b.Count(), SumSaleCount = b.Sum(x => x.SaleCount) };
+```
