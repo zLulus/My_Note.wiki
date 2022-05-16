@@ -1,3 +1,4 @@
+## 代码段1
 ```C#
 var items = _voteRecordRepository.GetAll()
             .Where(x => programIds.Contains(x.ProgrammeId))
@@ -15,3 +16,25 @@ var items = _voteRecordRepository.GetAll()
 ```
 #### IGrouping<TKey, TElement>资料
 https://msdn.microsoft.com/zh-cn/library/windows/apps/bb343251(v=vs.95).aspx  
+
+## 代码段2
+```C#
+from a in AQueryable
+join b in BQueryable on a.BID equals b.ID
+where queryCondition == null ||
+        (
+            ...
+        )
+let groupData = new { a, Count = b.Sum(item => item.Count)}
+orderby a.ID descending
+group groupData by new
+{
+    groupData.a.Field1,
+    groupData.a.Field2,
+} into groupDatas
+where groupDatas.Sum(item => item.a.Count) > 0
+select new XXXClass
+{
+    ...
+};
+```
