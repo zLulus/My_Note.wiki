@@ -104,7 +104,7 @@ public class UserInfo
 }
 ```
 #### 示例代码
-[]()     
+[TestSqliteScript](https://github.com/zLulus/NotePractice/blob/dev3/Unity/Unity2DDemo/Assets/Scripts/TestSqliteScript.cs)     
 打开项目后，在`TestSqliteCanvas`下即可执行      
 
 如果觉得有不合适的地方，可以自己再封装一层~
