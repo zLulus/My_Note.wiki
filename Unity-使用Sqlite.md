@@ -1,10 +1,10 @@
-我看网上都在讲引用sqlite3.dll，Mono.Data.Sqlite.dll，System.Data.dll，比如[Setup Database (SQLite) for Unity](https://stackoverflow.com/questions/50753569/setup-database-sqlite-for-unity)
-或者第三方的一些导入方式[unity-3rdparty-sqlite-net](https://github.com/shadowmint/unity-3rdparty-sqlite-net)
-或者通过第三方包管理工具导入[Unity3D 入门：如何管理 Unity 项目中的 NuGet 包？使用第三方 NuGet 包管理器——NuGetForUnity](https://blog.walterlv.com/post/third-party-unity-nuget-management.html)
-但我发现Unity有关于Sqlite的库`Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection`，资料有[Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection](https://docs.unity3d.com/Packages/com.unity.visualscripting@1.7/api/Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection.html)
-所以我就简单做了个增删改查的demo，Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection可以`直接使用`，可以完成对Sqlite的操作
-下面是关键代码
-创建表
+我看网上都在讲引用sqlite3.dll，Mono.Data.Sqlite.dll，System.Data.dll，比如[Setup Database (SQLite) for Unity](https://stackoverflow.com/questions/50753569/setup-database-sqlite-for-unity)    
+或者第三方的一些导入方式[unity-3rdparty-sqlite-net](https://github.com/shadowmint/unity-3rdparty-sqlite-net)      
+或者通过第三方包管理工具导入[Unity3D 入门：如何管理 Unity 项目中的 NuGet 包？使用第三方 NuGet 包管理器——NuGetForUnity](https://blog.walterlv.com/post/third-party-unity-nuget-management.html)      
+但我发现Unity有关于Sqlite的库`Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection`，资料有[Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection](https://docs.unity3d.com/Packages/com.unity.visualscripting@1.7/api/Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection.html)      
+所以我就简单做了个增删改查的demo，Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection可以`直接使用`，可以完成对Sqlite的操作      
+下面是关键代码    
+创建表     
 ```C#
 using (var db = new SQLiteConnection(databasePath, SQLiteOpenFlags.ReadWrite))
 {
@@ -73,6 +73,12 @@ using (var db = new SQLiteConnection(databasePath, SQLiteOpenFlags.ReadWrite))
     string sql = "select Id,Question,[Order] from RandomEvent";
     var data = new object[] { "Id", "Question", "[Order]" };
     var datas = db.Query(new TableMapping(typeof(RandomEvent)), sql, data);
+
+    //enum not work :(
+    //var datas2 = db.Find<UserInfo>(user => user.Name.Contains("test"));
+    var datas2 = db.Find<RandomEvent>(randomEvent => randomEvent.Question.Contains("q"));
+
+    var data3 = db.Get<UserInfo>(1);
 }
 ```
 数据表需要做声明
@@ -98,5 +104,7 @@ public class UserInfo
 }
 ```
 #### 示例代码
-[]()
-打开项目后，在`TestSqliteCanvas`下即可执行
+[]()     
+打开项目后，在`TestSqliteCanvas`下即可执行      
+
+如果觉得有不合适的地方，可以自己再封装一层~
