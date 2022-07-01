@@ -1,9 +1,9 @@
-Sonarqube与Angular集成有两种方案：
-一种是使用`ng test`生成lcov.info文件后，通过SonarScanner CLI直接读取文件。
-一种是通过在angular项目中安装sonarqube的组件，将其集成在一起。
-下面会讲两种方法
+Sonarqube与Angular集成有两种方案：    
+一种是使用`ng test`生成lcov.info文件后，通过SonarScanner CLI直接读取文件。   
+一种是通过在angular项目中安装sonarqube的组件，将其集成在一起。    
+下面会讲两种方法     
 
-# 使用SonarScanner CLI
+# 方法一：使用SonarScanner CLI
 ## 启动SonarQube Service
 [下载SonarQube](https://www.sonarqube.org/downloads/)    
 解压.zip文件   
@@ -15,7 +15,7 @@ sonarqube需要JDK环境，这里是[它的支持情况](https://docs.sonarqube.
 接着访问http://localhost:9000/    
 通过账号`admin`，密码`admin`进行登录，就可以进入系统    
 ![1-1](https://user-images.githubusercontent.com/19277908/176833167-26a86807-188e-44f2-b1d1-d01ebb37bcd3.png)    
-之后选择手动创建一个项目
+之后选择手动创建一个项目     
 ![2](https://user-images.githubusercontent.com/19277908/176833174-2d6c4dfe-5a96-4a03-a7e5-7008a6c69f03.png)    
 #### (可选择)创建Tokens
 在右上角用户下拉框中选择My Account   
@@ -40,7 +40,7 @@ ng test --codeCoverage=true
     ......
 },
 ```
-在成功以后，会创建一个新文件夹`coverage`，在里面有一个文件`lcov.info`，这就是我们需要的内容。
+在成功以后，会创建一个新文件夹`coverage`，在里面有一个文件`lcov.info`，这就是我们需要的内容    
 
 ## 通过SonarScanner CLI解析lcov.info文件
 [下载SonarScanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/)     
@@ -86,7 +86,7 @@ sonar.test.inclusions=**/*.spec.ts
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 sonar.projectBaseDir=../../src
 ```
-接着进入bin目录下，执行
+接着进入bin目录下，执行命令
 ```
 sonar-scanner 
 ```
@@ -95,7 +95,7 @@ sonar-scanner
 sonar-scanner -Dsonar.login=YourAuthenticationToken
 ```
 这取决于你是使用token还是在sonar-scanner.properties文件中设置账号密码   
-经过一段时间后，sonar-scanner已经完成工作，在http://localhost:9000中已经生成了一次活动     
+经过一段时间后，sonar-scanner已经完成工作，在http://localhost:9000 中已经生成了一次活动     
 ![4-1](https://user-images.githubusercontent.com/19277908/176833179-2028d7db-ffe1-49f1-8b1d-69c2258d286f.png)       
 #### 参考资料
 [SonarScanner CLI](https://docs.sonarcloud.io/advanced-setup/ci-based-analysis/sonarscanner-cli/)   
@@ -103,7 +103,7 @@ sonar-scanner -Dsonar.login=YourAuthenticationToken
 [sonar-scanner-cli sonarscanner.md](https://github.com/SonarSource/sonar-scanner-cli/blob/master/sonar-docs/analysis/scan/sonarscanner.md)    
 [sonar-scanning-examples](https://github.com/SonarSource/sonar-scanning-examples)     
 
-## 在angular项目中安装sonarqube的组件
+## 方法二：在angular项目中安装sonarqube的组件
 安装karma-sonarqube-reporter
 ```
 npm install -D karma-sonarqube-reporter
@@ -127,12 +127,12 @@ sonar.tests=src
 sonar.test.inclusions=**/*.spec.ts
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 ```
-编辑`karma.conf`文件
-（1）添加plugins
+编辑`karma.conf`文件    
+（1）添加plugins    
 ```
 require('karma-sonarqube-reporter'),、
 ```
-（2）添加reporters
+（2）添加reporters    
 ```
 reporters:[‘progress’, ‘kjhtml’, ‘sonarqube’]
 ```
