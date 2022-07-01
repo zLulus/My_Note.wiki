@@ -127,6 +127,15 @@ sonar.tests=src
 sonar.test.inclusions=**/*.spec.ts
 sonar.typescript.lcov.reportPaths=coverage/lcov.info
 ```
+编辑`karma.conf`文件
+（1）添加plugins
+```
+require('karma-sonarqube-reporter'),、
+```
+（2）添加reporters
+```
+reporters:[‘progress’, ‘kjhtml’, ‘sonarqube’]
+```
 执行命令
 ```
 npm run sonar-scanner
