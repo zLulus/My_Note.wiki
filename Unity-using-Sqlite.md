@@ -1,9 +1,10 @@
-I see online blogs talking about referencing sqlite3.dll，Mono.Data.Sqlite.dll，System.Data.dll，for example[Setup Database (SQLite) for Unity](https://stackoverflow.com/questions/50753569/setup-database-sqlite-for-unity)    
-or using some of the third-party import methods[unity-3rdparty-sqlite-net](https://github.com/shadowmint/unity-3rdparty-sqlite-net)      
-or importing via third-party package management tools[Unity3D 入门：如何管理 Unity 项目中的 NuGet 包？使用第三方 NuGet 包管理器——NuGetForUnity](https://blog.walterlv.com/post/third-party-unity-nuget-management.html).      
+I see online blogs talking about referencing sqlite3.dll，Mono.Data.Sqlite.dll，System.Data.dll，for example [Setup Database (SQLite) for Unity](https://stackoverflow.com/questions/50753569/setup-database-sqlite-for-unity)    
+or using some of the third-party import methods [unity-3rdparty-sqlite-net](https://github.com/shadowmint/unity-3rdparty-sqlite-net)      
+or importing via third-party package management tools [Unity3D 入门：如何管理 Unity 项目中的 NuGet 包？使用第三方 NuGet 包管理器——NuGetForUnity](https://blog.walterlv.com/post/third-party-unity-nuget-management.html).      
 But I found out that Unity has libraries for Sqlite. It is `Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection`，The information is here:[Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection](https://docs.unity3d.com/Packages/com.unity.visualscripting@1.7/api/Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection.html)      
-So I simply made a demo of inserting, deleting, and querying. Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection can `use directly` without any references, you can complete the operation of Sqlite.      
-Here is the key code.    
+So I simply made a demo of inserting, deleting, and querying.    
+Unity.VisualScripting.Dependencies.Sqlite.SQLiteConnection can `use directly without any references`, so you can complete the operation of Sqlite.      
+Here is part of the key code.    
 Create Table  
 ```C#
 using (var db = new SQLiteConnection(databasePath, SQLiteOpenFlags.ReadWrite))
