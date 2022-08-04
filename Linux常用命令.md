@@ -6,7 +6,8 @@ ssh 账号@IP   弹窗再输入密码
 
 ## root登录
 #### 开启root(不做也可以)
-First, You need to enable the root account:
+First, You need to enable the root account:   
+这一步设置UNIX Password，后面三个命令不需要执行    
 ```
 #sudo passwd root
 ```
