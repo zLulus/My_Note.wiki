@@ -64,9 +64,11 @@ opts.Map<Exception>((ex) =>
 ```
 
 #### 示例代码
-[Program.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Program.cs)
-[ExceptionTestController.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Controllers/ExceptionTestController.cs)
+[Program.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Program.cs)   
+[ExceptionTestController.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Controllers/ExceptionTestController.cs)    
 
 #### 参考资料
-[Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc7807)
-[Hellang.Middleware.ProblemDetails](https://github.com/khellang/Middleware)
+[Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc7807)    
+[ProblemDetails.cs](https://github.com/dotnet/aspnetcore/blob/main/src/Http/Http.Abstractions/src/ProblemDetails/ProblemDetails.cs)   
+[ProblemDetails 类](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.mvc.problemdetails?view=aspnetcore-7.0&WT.mc_id=DT-MVP-5003010)
+[Hellang.Middleware.ProblemDetails](https://github.com/khellang/Middleware)    
