@@ -13,4 +13,4 @@ GO
 
 #### 参考资料
 [SQL Server: ALTER TABLE Statement](https://www.techonthenet.com/sql_server/tables/alter_table.php)   
-[[Rename column SQL Server 2008](https://stackoverflow.com/questions/16296622/rename-column-sql-server-2008)](https://stackoverflow.com/questions/16296622/rename-column-sql-server-2008)
+[Rename column SQL Server 2008](https://stackoverflow.com/questions/16296622/rename-column-sql-server-2008)](https://stackoverflow.com/questions/16296622/rename-column-sql-server-2008)
