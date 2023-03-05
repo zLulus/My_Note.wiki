@@ -50,6 +50,19 @@ public class ExceptionTestController : ControllerBase
 ![1](https://user-images.githubusercontent.com/19277908/222949556-88a6bfd0-de0b-4a35-ac49-774229606206.png)   
 ![2](https://user-images.githubusercontent.com/19277908/222949558-a1434fc2-446e-4958-a943-6ff90557702d.png)   
 
+#### 其他
+如果需要添加额外信息，可以使用`Extensions`字典
+```C#
+opts.Map<Exception>((ex) =>
+{
+    var pd = StatusCodeProblemDetails.Create(StatusCodes.Status500InternalServerError);
+    pd.Detail = ex.Message;
+    pd.Extensions.Add("key1", "value1");
+    pd.Extensions.Add("key2", 2);
+    return pd;
+});
+```
+
 #### 示例代码
 [Program.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Program.cs)
 [ExceptionTestController.cs](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Controllers/ExceptionTestController.cs)
