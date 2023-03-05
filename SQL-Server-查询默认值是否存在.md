@@ -4,7 +4,7 @@ IF NOT EXISTS (SELECT object_definition(default_object_id) AS definition
 FROM   sys.columns
 WHERE  name      ='colname'
 AND    object_id = object_id('dbo.tablename'))
-ALTER TABLE dbo.tablename ADD  DEFAULT your_value FOR columnname;
+ALTER TABLE dbo.tablename ADD  DEFAULT your_value FOR columnname
 GO
 ```
 
