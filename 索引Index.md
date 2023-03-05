@@ -88,6 +88,22 @@ CREATE INDEX PersonIndex
 ON Person (LastName DESC) 
 ```
 
+## 检查索引是否存在
+以SQL Server为例，检查索引是否存在，如果不存在，则创建索引
+```sql
+IF NOT EXISTS (SELECT 1
+            FROM sys.indexes I
+                INNER JOIN sys.tables T
+                    ON I.object_id = T.object_id
+                INNER JOIN sys.schemas S
+                    ON S.schema_id = T.schema_id
+            WHERE I.Name = 'Index_Name' -- Index name
+                AND T.Name = 'Table_Name' -- Table name
+                AND S.Name = 'Schema_Name') --Schema Name
+CREATE INDEX Your_New_Index ON Schema_Name.Table_Name(Column)
+GO
+```
+
 # 其他
 对一个投入使用的在线事务处理表格有过多索引需要有什么样的性能考虑?     
 你正在寻找进行与数据操控有关的应聘人员。          
