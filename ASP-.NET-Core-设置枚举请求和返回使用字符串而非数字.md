@@ -29,14 +29,14 @@ public IActionResult PostEnum([FromBody] TeacherDto teacherDto)
 }
 ```
 效果如下
-![1](https://user-images.githubusercontent.com/19277908/223438649-2dde38ea-e6d8-4a36-bd98-224cb14fbe03.png)
-![2](https://user-images.githubusercontent.com/19277908/223438681-74ee2e40-c640-43e2-bb0c-5787c5e1eaca.png)
+![1](https://user-images.githubusercontent.com/19277908/223438649-2dde38ea-e6d8-4a36-bd98-224cb14fbe03.png)   
+![2](https://user-images.githubusercontent.com/19277908/223438681-74ee2e40-c640-43e2-bb0c-5787c5e1eaca.png)   
 
 #### 示例代码
-[Program](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Program.cs)
-[EnumTestController](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Controllers/EnumTestController.cs)
-[TeacherLevel](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI.Domain/Enums/TeacherLevel.cs)
+[Program](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Program.cs)   
+[EnumTestController](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI/Controllers/EnumTestController.cs)   
+[TeacherLevel](https://github.com/zLulus/NotePractice/blob/dev3/Website/DotNet6/DotNet6WebAPI/DotNet6WebAPI.Domain/Enums/TeacherLevel.cs)  
 
 #### 参考资料
 [JsonConverter Attribute in ASP.NET Core 3.0 Web API](https://www.codeproject.com/Tips/5249190/JsonConverter-Attribute-in-ASP-NET-Core-3-0-Web-AP)   
-[JavaScriptSerializer - JSON serialization of enum as string](https://stackoverflow.com/questions/2441290/javascriptserializer-json-serialization-of-enum-as-string)](https://stackoverflow.com/questions/2441290/javascriptserializer-json-serialization-of-enum-as-string)    
+[JavaScriptSerializer - JSON serialization of enum as string](https://stackoverflow.com/questions/2441290/javascriptserializer-json-serialization-of-enum-as-string)  
