@@ -8,9 +8,9 @@ ON fk_tab.object_id = fk.parent_object_id
 INNER JOIN sys.tables pk_tab
 ON pk_tab.object_id = fk.referenced_object_id
 WHERE fk.name ='FK_NAME'
-and pk_tab.name ='PK_Table_Name'
-and fk_tab.name ='FK_Table_Name')
-ALTER TABLE dbo.FK_Table_Name ADD CONSTRAINT FK_NAME FOREIGN KEY (Column_Name) REFERENCES dbo.PK_Table_Name()
+AND pk_tab.name ='PK_Table_Name'
+AND fk_tab.name ='FK_Table_Name')
+ALTER TABLE dbo.FK_Table_Name ADD CONSTRAINT FK_NAME FOREIGN KEY (FK_Column_Name) REFERENCES dbo.PK_Table_Name(PK_Column_Name)
 GO
 ```
 
