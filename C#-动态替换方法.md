@@ -46,3 +46,6 @@ private static unsafe IntPtr Calculation(MethodInfo methodToReplace)
     return tar;
 }
 ```
+
+#### 示例代码
+[ReplaceMethodTestDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNet6/DotNet6.CodeLibrary/ReplaceMethodTest/ReplaceMethodTestDemo.cs)
