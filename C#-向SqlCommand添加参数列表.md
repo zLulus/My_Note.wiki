@@ -1,7 +1,6 @@
-在我们写SQL时，经常会遇到`IN`、`NOT IN`这样的查询条件，这时后面就需要一个列表的数据。
-
-
-我们可以写一个扩展方法
+在我们写SQL时，经常会遇到`IN`、`NOT IN`这样的查询条件，这时后面的条件需要一个参数列表。
+我们期待可以根据数据列表[1,3,5]，动态生成多个参数，即@Parameter1=1,@Parameter2=3,@Parameter3=5。
+我们可以写一个扩展方法实现它：
 ```C#
 public static class SqlCommandExtensions
 {
@@ -18,13 +17,14 @@ public static class SqlCommandExtensions
     }
 }
 ```
-使用：
+如何使用它：
 ```C#
 var ageList = new List<int> { 1, 3, 5, 7, 9, 11 };
 var cmd = new SqlCommand();
 cmd.CommandText = "SELECT * FROM MyTable WHERE Age IN (@Age)";
 cmd.AddArrayParameters("Age", ageList);
 
+//查看结果
 foreach (SqlParameter parameter in cmd.Parameters)
 {
     Console.WriteLine($"{parameter.ParameterName},{parameter.Value}");
