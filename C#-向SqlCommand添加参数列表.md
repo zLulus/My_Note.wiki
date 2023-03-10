@@ -1,4 +1,5 @@
-比如
+在我们写SQL时，经常会遇到`IN`、`NOT IN`这样的查询条件，这时后面就需要一个列表的数据。
+
 
 我们可以写一个扩展方法
 ```C#
@@ -30,15 +31,15 @@ foreach (SqlParameter parameter in cmd.Parameters)
 }
 Console.WriteLine(cmd.CommandText);
 ```
-执行``后，得到sql
+执行``后，得到SQL：
 ```sql
 SELECT * FROM MyTable WHERE Age IN (@Age0, @Age1, @Age2, @Age3, @Age4, @Age5)
 ```
-并且Parameters添加了@Age0, @Age1, @Age2, @Age3, @Age4, @Age5  6个参数
+并且Parameters添加了@Age0, @Age1, @Age2, @Age3, @Age4, @Age5共6个参数。
 
 #### 示例代码
 SqlCommandExtensions
 AddParameterArrayToSqlCommandDemo
 
 #### 参考资料
-[Pass Array Parameter in SqlCommand](https://stackoverflow.com/questions/2377506/pass-array-parameter-in-sqlcommand)    
+[Pass Array Parameter in SqlCommand](https://stackoverflow.com/questions/2377506/pass-array-parameter-in-sqlcommand)     
