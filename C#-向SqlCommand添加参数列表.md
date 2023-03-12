@@ -38,8 +38,8 @@ SELECT * FROM MyTable WHERE Age IN (@Age0, @Age1, @Age2, @Age3, @Age4, @Age5)
 并且Parameters添加了@Age0, @Age1, @Age2, @Age3, @Age4, @Age5共6个参数。
 
 #### 示例代码
-SqlCommandExtensions
-AddParameterArrayToSqlCommandDemo
+[SqlCommandExtensions](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNetFramework/CodeLibrary/SqlCommandTest/SqlCommandExtensions.cs)   
+[AddParameterArrayToSqlCommandDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNetFramework/CodeLibrary/SqlCommandTest/AddParameterArrayToSqlCommandDemo.cs)   
 
 #### 参考资料
 [Pass Array Parameter in SqlCommand](https://stackoverflow.com/questions/2377506/pass-array-parameter-in-sqlcommand)     
