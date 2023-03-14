@@ -31,7 +31,8 @@ Console.WriteLine(enums);
 
 
 #### 示例代码
-[DotNet6WebAPI](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI)
+[DotNet6WebAPI.Client](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI.Client)   
+[DotNet6WebAPI](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI)   
 
 #### 参考资料
-[Generating HTTP API clients using Visual Studio Connected Services](https://devblogs.microsoft.com/dotnet/generating-http-api-clients-using-visual-studio-connected-services/?WT.mc_id=DT-MVP-5003010)
+[Generating HTTP API clients using Visual Studio Connected Services](https://devblogs.microsoft.com/dotnet/generating-http-api-clients-using-visual-studio-connected-services/?WT.mc_id=DT-MVP-5003010)   
