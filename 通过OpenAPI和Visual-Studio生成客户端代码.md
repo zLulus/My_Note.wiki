@@ -2,7 +2,8 @@
 
 首先，我们启动一个本地服务`DotNet6WebAPI`。代码可以参考[这里](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI)。  
 ![1](https://user-images.githubusercontent.com/19277908/224960596-77cadc8d-b90e-49ec-ad74-45808b877647.png)       
-这里我们获得了一个API地址：http://localhost:5137/swagger/index.html。它的schema地址为http://localhost:5137/swagger/v1/swagger.json。这个地址是我们后面需要用到的地址。    
+这里我们获得了一个API地址：http://localhost:5137/swagger/index.html。
+它的schema地址为http://localhost:5137/swagger/v1/swagger.json。这个地址是我们后面需要用到的地址。    
 
 然后我们创建一个客户端项目`DotNet6WebAPI.Client`。   
 通过Visual Studio创建一个客户端代码：   
