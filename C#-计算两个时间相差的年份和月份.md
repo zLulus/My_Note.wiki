@@ -22,6 +22,7 @@ private static void Calculation(int year, int month)
 由于DateTime.MinValue=1年1月1日，所以这里年月日的最终结果都要减1。
 
 #### 示例代码
+[TimeSpanTestDemo](https://github.com/zLulus/NotePractice/blob/dev3/Console/DotNet7/DotNet7.CodeLibrary/TimeSpanTest/TimeSpanTestDemo.cs)
 
 #### 参考资料
 [TimeSpan Years and Months](https://social.msdn.microsoft.com/Forums/en-US/f97ef96b-11e0-4afd-972e-0f0b639ee0bb/timespan-years-and-months?forum=aspcsharp&WT.mc_id=DT-MVP-5003010)
