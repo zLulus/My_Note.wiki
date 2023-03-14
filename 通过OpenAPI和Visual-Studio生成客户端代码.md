@@ -24,7 +24,9 @@ TestClient client = new TestClient("http://localhost:5137/", httpClient);
 var enums = await client.GetEnumAsync();
 Console.WriteLine(enums);
 ```
-
+这里我们访问`GetEnum`接口，只需要调用相应的`GetEnumAsync`方法即可。如果存在参数，则方法会列出参数列表。   
+返回结果如下：  
+![8](https://user-images.githubusercontent.com/19277908/224983549-efe93c36-5d98-4eaa-9b58-73a07d9c041c.png)     
 
 当API发生更新时，我们也可以通过Visual Studio更新客户端代码。   
 ![7](https://user-images.githubusercontent.com/19277908/224979812-f4e83455-0654-4937-9438-e5ff76747e83.png)      
