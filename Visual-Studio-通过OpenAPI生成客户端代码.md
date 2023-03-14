@@ -1,12 +1,24 @@
 根据[Generating HTTP API clients using Visual Studio Connected Services](https://devblogs.microsoft.com/dotnet/generating-http-api-clients-using-visual-studio-connected-services/?WT.mc_id=DT-MVP-5003010)，我们得知，我们可以通过Visual Studio连接API，进而自动生成对应的客户端代码。
-启动服务
-有OpenAPI地址
-VS截图操作
-效果
+首先，我们启动一个本地服务`DotNet6WebAPI`。代码可以参考[这里](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI)。
+![1](https://user-images.githubusercontent.com/19277908/224960596-77cadc8d-b90e-49ec-ad74-45808b877647.png)    
+这里我们获得了一个API地址：
+然后我们创建一个客户端项目`DotNet6WebAPI.Client`。
+通过Visual Studio创建一个客户端代码：
+![2](https://user-images.githubusercontent.com/19277908/224961935-fe992640-5523-4b14-a412-0721c5de5cda.png)
+![3](https://user-images.githubusercontent.com/19277908/224961943-dd95aad8-1fac-4bb4-b0b7-304b4efeddf9.png)
+![4](https://user-images.githubusercontent.com/19277908/224961947-21a99abf-b2da-4eed-a3b6-3658104410bd.png)
+![5](https://user-images.githubusercontent.com/19277908/224961950-4531dd3e-ca0e-4ba6-abee-10b22f01c918.png)
+![6](https://user-images.githubusercontent.com/19277908/224961960-b963cc7a-e1e4-4579-85c6-814200b5ebc7.png)
+接着我们就可以正常使用它了：
+```C#
+
+```
 
 更新API如何处理
 
 
+#### 示例代码
+[DotNet6WebAPI](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI)
 
 #### 参考资料
 [Generating HTTP API clients using Visual Studio Connected Services](https://devblogs.microsoft.com/dotnet/generating-http-api-clients-using-visual-studio-connected-services/?WT.mc_id=DT-MVP-5003010)
