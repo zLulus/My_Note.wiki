@@ -23,12 +23,13 @@ IF EXISTS(
             AND AC.[user_type_id] = TY.[user_type_id]
         WHERE T.[name] = 'tableName'
             AND AC.[name] = 'columnName'
-            AND TY.[name] = 'type(like int)')
+            AND TY.[name] = 'int')
     BEGIN
         ALTER TABLE dbo.tableName
             ALTER COLUMN columnName varchar(100)
     END
 ```
+`AND TY.[name] = 'int'`可以根据具体类型调整
 
 也可以根据名称和数据类型、长度查询，修改数据长度    
 这里将一个原长度为50的列长度改为100   
