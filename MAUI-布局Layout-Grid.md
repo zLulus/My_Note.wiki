@@ -100,4 +100,4 @@ Content = grid;
 [GridByCodePage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/GridByCodePage.xaml.cs)    
 
 #### 参考资料
-[](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/grid?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
+[网格](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/grid?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
