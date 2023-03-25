@@ -73,8 +73,28 @@ Grid的主要特点：
 
 我们也可以通过C#代码完成Grid布局的定义：
 ```C#
+var grid = new Grid();
 
+//定义两个列，第一个列宽度为1*，第二个列宽度为2*
+grid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) });
+grid.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(2, GridUnitType.Star) });
+
+//定义两个行，第一个行高度为1*，第二个行高度为2*
+grid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(1, GridUnitType.Star) });
+grid.RowDefinitions.Add(new RowDefinition() { Height = new GridLength(2, GridUnitType.Star) });
+
+//添加四个单元格
+grid.Add(new Label() { Text = "第一行第一列", BackgroundColor = Color.FromRgb(240, 230, 130) }, 0, 0); //第一行第一列
+grid.Add(new Label() { Text = "第一行第二列", BackgroundColor = Color.FromRgb(238, 232, 170) }, 1, 0); //第一行第二列
+grid.Add(new Label() { Text = "第二行第一列", BackgroundColor = Color.FromRgb(255, 218, 185) }, 0, 1); //第二行第一列
+grid.Add(new Label() { Text = "第二行第二列", BackgroundColor = Color.FromRgb(255, 228, 181) }, 1, 1); //第二行第二列
+
+Content = grid;
 ```
+在上面的代码中，我们创建了一个2x2的Grid，其中第一列的宽度为第二列的一半，第一行的高度为第二行的一半。我们添加了四个标签元素，每个标签元素放置在单独的单元格中。    
+效果如图：    
+![5](https://user-images.githubusercontent.com/19277908/227695198-e2e9c755-eace-4c40-bd64-d6c8c77b73a7.png)    
 
 #### 示例代码
-[GridPage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/GridPage.xaml)
+[GridPage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/GridPage.xaml)    
+[GridByCodePage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/GridByCodePage.xaml.cs)    
