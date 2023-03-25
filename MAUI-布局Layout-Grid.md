@@ -1,4 +1,8 @@
 [Grid](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.grid?WT.mc_id=DT-MVP-5003010)是一种布局，它将子级组织成行和列，这些行和列可以有成比例或绝对大小。 默认情况下，[Grid](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.grid?WT.mc_id=DT-MVP-5003010) 包含一行和一列。 此外， [Grid](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.grid?WT.mc_id=DT-MVP-5003010) 可用作包含其他子布局的父布局。
+Grid的主要特点：   
+灵活的行和列定义：可以通过指定行和列的数量以及它们的大小和比例来自由定义Grid的结构。   
+自适应宽度和高度：可以根据需要动态调整单元格的大小。   
+内边距和边框：可以为网格和单元格添加内边距和边框，以更好地控制它们的外观。     
 
 下面的例子中，我完成了一个嵌套网格。最外部的网格为三行两列，中间层的网格为两行两列，最内层的网格为两行两列。
 ```xml
@@ -65,6 +69,11 @@
     <ColumnDefinition Width="Auto" />
     <ColumnDefinition Width="Auto"/>
 </Grid.ColumnDefinitions>
+```
+
+我们也可以通过C#代码完成Grid布局的定义：
+```C#
+
 ```
 
 #### 示例代码
