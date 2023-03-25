@@ -98,8 +98,8 @@ Label 控件通过 `BindingContext` 属性获取了 `Slider` 控件的引用，�
 具体来说，Label 的 Rotation 绑定为 {Binding Value}，而 BoxView 的 Rotation 绑定也是 {Binding Value}，这两个绑定都是基于 BindingContext，即 Slider 控件 slider5 的 Value 属性。Slider 控件设置了 Maximum 值为 360，因此可以将其视为一个旋转控件，可以让用户通过滑动滑块来控制 Label 和 BoxView 的旋转角度。   
 
 #### 示例代码
-[PropertyBindingPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingPage.xaml)
-[PropertyBindingPage.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingPage.xaml.cs)
+[PropertyBindingPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingPage.xaml)   
+[PropertyBindingPage.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingPage.xaml.cs)   
 
 #### 参考资料
 [基本绑定](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/data-binding/basic-bindings?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)
