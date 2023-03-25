@@ -35,3 +35,8 @@
 
 #### 示例代码
 [StackLayoutPage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/StackLayoutPage.xaml)
+
+#### 参考资料
+[StackLayout](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/stacklayout?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
+[HorizontalStackLayout](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/horizontalstacklayout?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
+[VerticalStackLayout](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/verticalstacklayout?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
