@@ -11,5 +11,8 @@ MAUI框架提供了多种布局(layout)选项，可以让大家轻松地定位�
 这些布局都有自己的特点和用途，你可以根据你的需求选择适合的布局。   
 
 下面是每个布局的详细说明：    
-[MAUI 布局Layout StackLayout](https://github.com/zLulus/My_Note/wiki/MAUI-%E5%B8%83%E5%B1%80Layout-StackLayout)    
+[MAUI 布局Layout StackLayout](https://github.com/zLulus/My_Note/wiki/MAUI-%E5%B8%83%E5%B1%80Layout-StackLayout)      
+[MAUI 布局Layout Grid](https://github.com/zLulus/My_Note/wiki/MAUI-%E5%B8%83%E5%B1%80Layout-Grid)   
 
+#### 参考资料
+[布局](https://learn.microsoft.com/zh-cn/dotnet/maui/user-interface/layouts/?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)
