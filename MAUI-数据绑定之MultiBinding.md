@@ -69,6 +69,7 @@ IMultiValueConverter 接口定义了两个方法：`Convert` 和 `ConvertBack`�
 ![11](https://user-images.githubusercontent.com/19277908/227723646-d0706a19-6554-4bd7-8bf6-d8f1e6032836.png)    
 
 #### 示例代码
+[SumConverter.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/Converters/SumConverter.cs)   
 [MultiBindingPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/MultiBindingPage.xaml)   
 [MultiBindingPage.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/MultiBindingPage.xaml.cs)   
 
