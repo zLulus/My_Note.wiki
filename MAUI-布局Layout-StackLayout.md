@@ -30,5 +30,8 @@
     </HorizontalStackLayout>
 </StackLayout>
 ```
+效果如图    
+![1](https://user-images.githubusercontent.com/19277908/227690127-140cf6b4-0c2d-45dd-9828-265f301ec611.png)    
+
 #### 示例代码
 [StackLayoutPage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/StackLayoutPage.xaml)
