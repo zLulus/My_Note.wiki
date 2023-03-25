@@ -59,8 +59,8 @@ public class BaseNotifyPropertyChanged : INotifyPropertyChanged
 ![10](https://user-images.githubusercontent.com/19277908/227722259-a187ba59-2ce1-4a72-93ad-5c7a6ee40f60.png)  
 
 #### 示例代码
-[DataConversionPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/DataConversionPage.xaml)   
-[DataConversionPage.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/DataConversionPage.xaml.cs)   
+[PropertyBindingWithFormatPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingWithFormatPage.xaml)   
+[PropertyBindingWithFormatPage.xaml.cs](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/PropertyBindingWithFormatPage.xaml.cs)   
 
 #### 参考资料
 [绑定路径](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/data-binding/binding-path?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)   
