@@ -65,6 +65,8 @@ IMultiValueConverter 接口定义了两个方法：`Convert` 和 `ConvertBack`�
 首先，在ContentPage.Resources中定义了一个名为`SumConverter`的转换器，该转换器实现了`IMultiValueConverter`接口。该转换器用于将多个值加起来并返回其总和。  
 在StackLayout中，有两个Slider和多个Label，这些Label是用于显示Slider的值和两个Slider的值的总和。   
 最后的Label的Text属性中使用了`MultiBinding`。`MultiBinding`允许将多个Binding组合在一起，并使用指定的Converter对它们进行计算。这里使用了定义的SumConverter。在MultiBinding中，有两个`Binding`，分别将slider1和slider2的Value属性作为源。通过这种方式，两个Slider的值将作为参数传递给SumConverter，该转换器将它们相加并将结果作为Label的Text属性返回。   
+效果如图：    
+![11](https://user-images.githubusercontent.com/19277908/227723646-d0706a19-6554-4bd7-8bf6-d8f1e6032836.png)    
 
 #### 示例代码
 [MultiBindingPage.xaml](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Bindings/MultiBindingPage.xaml)   
