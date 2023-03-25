@@ -14,3 +14,6 @@ MAUI 中的数据绑定可以通过在 XAML 中使用`绑定表达式`来实现�
 `多项绑定（Multi Binding）`：可以将多个属性或者对象绑定到一个视图元素中，从而达到更加复杂的绑定效果。   
 
 数据绑定的优点是可以让开发人员更加专注于业务逻辑和数据操作，而不必过多地关注数据在界面上的显示和管理。这样可以提高开发效率，减少出错的可能性。同时，数据绑定还可以使代码更加模块化，易于重用和维护。    
+
+#### 参考资料
+[数据绑定](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/data-binding/?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)
