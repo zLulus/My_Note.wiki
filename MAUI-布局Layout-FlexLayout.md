@@ -57,24 +57,8 @@ FlexLayout的优点包括：
         </StackLayout>
 
         <!-- Aside items -->
-        <StackLayout FlexLayout.Basis="100"
-                 BackgroundColor="DarkGray">
-            <Label Text="Aside 1"
-               FontSize="16"
-               TextColor="White"
-               HorizontalTextAlignment="Center"
-               VerticalTextAlignment="Center" />
-            <Label Text="Aside 2"
-               FontSize="16"
-               TextColor="White"
-               HorizontalTextAlignment="Center"
-               VerticalTextAlignment="Center" />
-            <Label Text="Aside 3"
-               FontSize="16"
-               TextColor="White"
-               HorizontalTextAlignment="Center"
-               VerticalTextAlignment="Center" />
-        </StackLayout>
+        <BoxView FlexLayout.Basis="50"
+             Color="Green" />
 
     </FlexLayout>
 
@@ -92,19 +76,19 @@ FlexLayout的优点包括：
 ```
 上面的代码使用FlexLayout控件实现了一个基本的页面布局：  
 设置 FlexLayout 的 Direction 为 Column，表示子控件按垂直方向排列。   
-在 FlexLayout 中包含三个控件：Header、Body 和 Footer。    
+在 FlexLayout 中包含三个部分：Header、Body 和 Footer。    
 
 Header 控件为 Label，文本在水平、垂直方向的对齐方式为居中。
 
-Body 控件为 FlexLayout，并设置了 FlexLayout.Grow="1"，表示该控件可以根据父控件的剩余空间自动调整大小。在 Body 中又包含了三个控件：Content、Navigation items 和 Aside items。   
+Body 控件为 FlexLayout，并设置了 FlexLayout.Grow="1"，表示该控件可以根据父控件的剩余空间自动调整大小。在 Body 中又包含了三个部分：Content、Navigation items 和 Aside items。   
 Content 控件为 Label，文本水平和垂直方向的对齐方式均为居中，并设置了 FlexLayout.Grow="1"，表示该控件可以根据父控件的剩余空间自动调整大小。    
-Navigation items 控件为 BoxView，背景颜色为 Blue，设置了 FlexLayout.Basis="50"，表示该控件在布局时会占用 50 像素的宽度，同时设置了 FlexLayout.Order="-1"，表示该控件会优先排在其他子控件之前。    
-Aside items 控件为 BoxView，设置了 FlexLayout.Basis="50"，表示该控件在布局时会占用 50 像素的宽度。    
+Navigation items 控件为 Label，设置了 FlexLayout.Basis="100"，表示该控件在布局时会占用100像素的宽度，同时设置了 FlexLayout.Order="-1"，表示该控件会优先排在其他子控件之前。    
+Aside items 控件为 BoxView，设置了 FlexLayout.Basis="50"，表示该控件在布局时会占用50像素的宽度。    
 
 Footer 控件为 Label，文本水平和垂直方向的对齐方式均为居中。
 
 效果如图：
-![7](https://user-images.githubusercontent.com/19277908/227701494-5843d3a3-36e2-43bc-b1f8-9ba29d559235.png)   
+![7](https://user-images.githubusercontent.com/19277908/227701942-80e45c75-e60a-44bf-b757-3555a3e47ede.png)    
 
 #### 示例代码
 [FlexLayoutPage](https://github.com/zLulus/NotePractice/blob/dev3/MAUI/Maui.Demo/Maui.Demo/Pages/Layouts/FlexLayoutPage.xaml)
