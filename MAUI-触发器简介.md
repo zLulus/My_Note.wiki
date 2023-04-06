@@ -12,7 +12,15 @@ MultiTrigger：当多个条件同时为真时，可以使用此触发器来执�
 
 PropertyTrigger：当控件的属性更改时，可以使用此触发器触发操作。例如，当控件的大小更改时，可以使用此触发器更新相应的控件属性。
 
-StateTrigger：这个触发器与 Visual State Manager（VSM）搭配使用。它允许开发人员在控件状态更改时执行操作。当控件进入或退出特定状态时，可以使用此触发器触发操作。
+[StateTriggers](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.visualstate.statetriggers#microsoft-maui-controls-visualstate-statetriggers)：这个触发器与 Visual State Manager（VSM）搭配使用。它允许开发人员在控件状态更改时执行操作。当控件进入或退出特定状态时，可以使用此触发器触发操作。
+
+[AdaptiveTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.adaptivetrigger)
+
+[CompareStateTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.comparestatetrigger)
+
+[DeviceStateTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.devicestatetrigger)
+
+[OrientationStateTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.orientationstatetrigger)
 
 总之，MAUI 触发器是一种非常有用的机制，用于响应特定事件或条件，并执行相关的操作。它们可以帮助开发人员以声明性的方式定义应用程序中的行为，从而简化应用程序的开发和维护。
 
