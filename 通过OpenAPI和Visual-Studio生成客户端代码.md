@@ -32,6 +32,35 @@ Console.WriteLine(enums);
 当API发生更新时，我们也可以通过Visual Studio更新客户端代码。   
 ![7](https://user-images.githubusercontent.com/19277908/224979812-f4e83455-0654-4937-9438-e5ff76747e83.png)      
 
+#### 补充说明
+除了通过VS的UI进行设置，我们也可以编辑`.csproj`项目文件，进行更加详细的设置
+```xml
+<OpenApiReference Include="OpenAPIs\openapi.v1.json" CodeGenerator="NSwagCSharp" Namespace="YourNamaspace" ClassName="{controller}Client">
+  <SourceUri>https://localhost:5000/swagger/v1/swagger.json</SourceUri>
+</OpenApiReference>
+```
+这里`Include`设置了json文件的位置；
+`CodeGenerator`设置生成C#的代码；
+`Namespace`设置命名空间；
+`ClassName`设置生成的客户端的名称，这里使用`{controller}Client`，则会根据服务端的对应Controller生成客户端Client；
+`SourceUri`设置检查更新json文件的路径。
+我们还可以添加设置输出文件的位置：
+```xml
+<ApiDocs Include="OpenAPIs\openapi.v1.json" DocName="v1" CsharpClientOutDir="OpenAPIs\YourClient.g.v1.cs" ClientNamespace="YourNamaspace" />
+```
+`CsharpClientOutDir`可以指定输出文件位置及文件名。
+结合起来的设置如下：
+```xml
+<ItemGroup>
+  <OpenApiReference Include="OpenAPIs\openapi.v1.json" CodeGenerator="NSwagCSharp" Namespace="YourNamaspace" ClassName="{controller}Client">
+    <SourceUri>https://localhost:5000/swagger/v1/swagger.json</SourceUri>
+  </OpenApiReference>
+</ItemGroup>
+
+<ItemGroup>
+  <ApiDocs Include="OpenAPIs\openapi.v1.json" DocName="v1" CsharpClientOutDir="OpenAPIs\YourClient.g.v1.cs" ClientNamespace="YourNamaspace" />
+</ItemGroup>
+```
 
 #### 示例代码
 [DotNet6WebAPI.Client](https://github.com/zLulus/NotePractice/tree/dev3/Website/DotNet6/DotNet6WebAPI.Client)   
