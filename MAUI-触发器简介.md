@@ -4,15 +4,13 @@ MAUI 触发器的主要作用是允许开发人员在特定条件下执行某些
 
 MAUI 触发器有许多类型，包括：
 
-EventTrigger：这是最常用的 MAUI 触发器之一，它用于响应事件。可以使用此触发器在控件触发特定事件时执行操作。
+[EventTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.eventtrigger)：这是最常用的 MAUI 触发器之一，它用于响应事件。可以使用此触发器在控件触发特定事件时执行操作。
 
-DataTrigger：此触发器基于数据绑定执行操作。当绑定的数据符合特定条件时，可以使用此触发器触发操作。
+[DataTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.datatrigger)：此触发器基于数据绑定执行操作。当绑定的数据符合特定条件时，可以使用此触发器触发操作。
 
-MultiTrigger：当多个条件同时为真时，可以使用此触发器来执行操作。这个触发器需要使用多个 DataTrigger 或 EventTrigger 组合在一起。
+[MultiTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.multitrigger)：当多个条件同时为真时，可以使用此触发器来执行操作。这个触发器需要使用多个 DataTrigger 或 EventTrigger 组合在一起。
 
-PropertyTrigger：当控件的属性更改时，可以使用此触发器触发操作。例如，当控件的大小更改时，可以使用此触发器更新相应的控件属性。
-
-[StateTriggers](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.visualstate.statetriggers#microsoft-maui-controls-visualstate-statetriggers)：这个触发器与 Visual State Manager（VSM）搭配使用。它允许开发人员在控件状态更改时执行操作。当控件进入或退出特定状态时，可以使用此触发器触发操作。
+[StateTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.statetrigger)：这个触发器与 Visual State Manager（VSM）搭配使用。它允许开发人员在控件状态更改时执行操作。当控件进入或退出特定状态时，可以使用此触发器触发操作。
 
 [AdaptiveTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.adaptivetrigger)
 
