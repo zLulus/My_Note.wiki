@@ -29,7 +29,7 @@ MultiTrigger的一个常见用途是根据多个控件属性的值来自定义�
 MultiTrigger 是 MAUI 中的一个复合触发器，它可以同时满足多个条件时触发设置。在这个例子中，只有同时满足文本长度等于 5 和文本内容等于 "Hello" 时，才会执行 Setter 设置器改变输入框的背景色。这种情况下，MultiTrigger 可以简化代码的编写和管理，避免出现多个单一条件触发器的组合，从而提高代码的可读性和可维护性。
 
 #### 示例代码
-
+[MultiTriggersWithEntryPage.xaml](https://github.com/zLulus/NotePractice/blob/develop/MAUI/Maui.Demo/Maui.Demo/Pages/Triggers/MultiTriggersWithEntryPage.xaml)
 
 #### 参考资料
 [多触发器](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/triggers?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010#multi-triggers)
