@@ -20,7 +20,7 @@ MAUI的属性触发器允许用户在属性的值更改时自动执行操作。�
 ```
 在这个例子中，我们将一个Entry控件的IsEnabled属性绑定到一个Switch控件的IsToggled属性，这样当Switch控件的状态改变时，Entry控件的IsEnabled属性也会随之改变。   
 我们定义了两个属性触发器，用于监视Entry控件的IsEnabled属性的值，并相应地修改Placeholder属性的值。当IsEnabled属性的值为True时，将Placeholder属性设置为"Enter some text"，否则将其设置为"Text entry is disabled"。    
-通过这种方式，我们可以轻松地实现动态的用户界面，使得界面元素可以根据其他元素的状态自动变化。同时，我们还可以使用绑定来进一步简化代码，并减少手动处理控件属性的需要。   
+通过这种方式，我们可以轻松地实现动态的用户界面，使得界面元素可以根据其他元素的状态自动变化。同时，我们还可以使用绑定来进一步简化代码，并减少手动处理控件属性的需要。 
 
 #### 示例代码 
 [PropertyTriggerPage.xaml](https://github.com/zLulus/NotePractice/blob/develop/MAUI/Maui.Demo/Maui.Demo/Pages/Triggers/PropertyTriggerPage.xaml)   
