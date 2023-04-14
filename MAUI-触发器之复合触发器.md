@@ -9,6 +9,7 @@ MultiTrigger的一个常见用途是根据多个控件属性的值来自定义�
 这里有一个示例：
 ```xml
 <VerticalStackLayout>
+    <Label Text="Enter 'Hello', the input box will turn pink"></Label>
     <Entry x:Name="entry">
         <Entry.Triggers>
             <MultiTrigger TargetType="Entry">
