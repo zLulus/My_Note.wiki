@@ -24,6 +24,8 @@ MAUI 触发器有许多类型，包括：
 
 总之，MAUI 触发器是一种非常有用的机制，用于响应特定事件或条件，并执行相关的操作。它们可以帮助开发人员以声明性的方式定义应用程序中的行为，从而简化应用程序的开发和维护。
 
+[MAUI 触发器之属性触发器](https://github.com/zLulus/My_Note/wiki/MAUI-%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B9%8B%E5%B1%9E%E6%80%A7%E8%A7%A6%E5%8F%91%E5%99%A8)
+
 
 #### 参考资料
 [触发器](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/triggers?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)
