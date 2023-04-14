@@ -4,6 +4,8 @@ MAUI 触发器的主要作用是允许开发人员在特定条件下执行某些
 
 MAUI 触发器有许多类型，包括：
 
+[Property triggers](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/triggers?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010#property-triggers)
+
 [EventTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.eventtrigger)：这是最常用的 MAUI 触发器之一，它用于响应事件。可以使用此触发器在控件触发特定事件时执行操作。
 
 [DataTrigger](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.maui.controls.datatrigger)：此触发器基于数据绑定执行操作。当绑定的数据符合特定条件时，可以使用此触发器触发操作。
