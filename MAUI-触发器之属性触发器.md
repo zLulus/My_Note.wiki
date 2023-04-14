@@ -22,8 +22,33 @@ MAUI的属性触发器允许用户在属性的值更改时自动执行操作。�
 我们定义了两个属性触发器，用于监视Entry控件的IsEnabled属性的值，并相应地修改Placeholder属性的值。当IsEnabled属性的值为True时，将Placeholder属性设置为"Enter some text"，否则将其设置为"Text entry is disabled"。    
 通过这种方式，我们可以轻松地实现动态的用户界面，使得界面元素可以根据其他元素的状态自动变化。同时，我们还可以使用绑定来进一步简化代码，并减少手动处理控件属性的需要。 
 
+这个例子我们也可以换一个写法：
+```xml
+<ContentPage.Resources>
+    <ResourceDictionary>
+        <Style TargetType="Entry" x:Name="MyEntryStyle">
+            <Setter Property="IsEnabled" Value="{Binding IsToggled, Source={x:Reference MySwitch}}"/>
+            <Setter Property="Placeholder" Value="Enter some text"/>
+            <Style.Triggers>
+                <Trigger TargetType="Entry" Property="IsEnabled" Value="False">
+                    <Setter Property="Placeholder" Value="Text entry is disabled"/>
+                </Trigger>
+                <Trigger TargetType="Entry" Property="IsEnabled" Value="True">
+                    <Setter Property="Placeholder" Value="Enter some text"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </ResourceDictionary>
+</ContentPage.Resources>
+<StackLayout>
+    <Switch x:Name="MySwitch" IsToggled="True"/>
+    <Entry x:Name="MyEntry" Style="{StaticResource MyEntryStyle}"/>
+</StackLayout>
+```
+
 #### 示例代码 
 [PropertyTriggerPage.xaml](https://github.com/zLulus/NotePractice/blob/develop/MAUI/Maui.Demo/Maui.Demo/Pages/Triggers/PropertyTriggerPage.xaml)   
+[PropertyTriggerPageWithStylePage.xaml](https://github.com/zLulus/NotePractice/blob/develop/MAUI/Maui.Demo/Maui.Demo/Pages/Triggers/PropertyTriggerPageWithStylePage.xaml)
 
 #### 参考资料
 [属性触发器](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/triggers?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010#property-triggers) 
