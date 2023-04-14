@@ -34,6 +34,8 @@ MAUI 数据触发器是一种用于对数据绑定进行逻辑评估并应用样
 在这个示例中，我们定义了一个Label样式，并在其中定义了两个属性触发器。
 第一个触发器会在 MySwitch 控件的 IsToggled 属性为 true 时修改 Label 控件的文本颜色为红色，
 第二个触发器会在 MyEntry 控件的 Text 属性为空时修改 Label 控件的文本颜色为灰色。     
+效果如图：   
+![数据触发器](https://user-images.githubusercontent.com/19277908/231957005-dfe7cc64-b075-45c4-b870-7b1fe17d3207.gif)    
 
 #### 示例代码
 [DataTriggerPage.xaml](https://github.com/zLulus/NotePractice/blob/develop/MAUI/Maui.Demo/Maui.Demo/Pages/Triggers/DataTriggerPage.xaml)   
