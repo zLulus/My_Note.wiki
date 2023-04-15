@@ -32,5 +32,7 @@ MAUI 触发器有许多类型，包括：
 
 [MAUI 触发器之多触发器](https://github.com/zLulus/My_Note/wiki/MAUI-%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B9%8B%E5%A4%9A%E8%A7%A6%E5%8F%91%E5%99%A8)
 
+[MAUI 触发器之状态触发器和比较状态触发器](https://github.com/zLulus/My_Note/wiki/MAUI-%E8%A7%A6%E5%8F%91%E5%99%A8%E4%B9%8B%E7%8A%B6%E6%80%81%E8%A7%A6%E5%8F%91%E5%99%A8%E5%92%8C%E6%AF%94%E8%BE%83%E7%8A%B6%E6%80%81%E8%A7%A6%E5%8F%91%E5%99%A8)
+
 #### 参考资料
 [触发器](https://learn.microsoft.com/zh-cn/dotnet/maui/fundamentals/triggers?view=net-maui-7.0&WT.mc_id=DT-MVP-5003010)
