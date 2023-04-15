@@ -39,7 +39,7 @@ StateTrigger 的用途包括：
 </Grid>
 ```
 效果如图：   
-
+![2023-04-15-21-46-17](https://user-images.githubusercontent.com/19277908/232227924-44972ceb-2822-4d7b-b561-f07b74ca7510.gif)    
 上述代码为 MAUI 中使用 VisualStateManager 的示例，它定义了一个 VisualStateGroup 对象，并将其绑定到一个 Grid 对象上。VisualStateGroup 是一组视觉状态，可以为目标对象的不同状态指定不同的属性值。   
 在 VisualStateGroup 中，有两个 VisualState 对象，分别命名为 Checked 和 Unchecked。这些 VisualState 对象代表了 Grid 对象的不同状态。   
 在 Checked 和 Unchecked VisualState 中，都包含了一个 StateTrigger 对象，用于指定是否应该激活该状态。其中 Checked VisualState 的 StateTrigger IsActive 属性绑定到了 IsChecked 属性，而 Unchecked VisualState 的 StateTrigger IsActive 属性则使用了一个 Converter 将 IsChecked 属性的值取反，以达到当 IsChecked 为 false 时激活该状态的目的。   
