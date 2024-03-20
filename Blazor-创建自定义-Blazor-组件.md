@@ -24,3 +24,5 @@
 注意，组件的标签名通常与其文件名（不包括 .razor 扩展名）相同。
 
 #### 示例代码
+[CustomComponent.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/CustomComponent.razor)  
+[UseCustomComponent.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/UseCustomComponent.razor)
