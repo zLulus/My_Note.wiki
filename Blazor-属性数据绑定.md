@@ -38,3 +38,4 @@
 通过这个简单的示例，我们可以看到Blazor的`属性数据绑定`功能为我们提供了一种方便、灵活的方式来处理组件之间的数据交互。无论是简单的文本输入框还是复杂的自定义组件，我们都可以利用数据绑定来实现数据的实时更新和同步。这使得在Blazor中构建交互式的Web应用程序变得更加简单和高效。
 
 #### 示例代码
+[DataBind.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/DataBind.razor)
