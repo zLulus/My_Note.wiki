@@ -45,3 +45,4 @@
 通过这个简单的示例，我们可以看到Blazor的事件绑定功能为我们提供了一种方便、灵活的方式来处理用户交互。无论是按钮点击、文本框输入还是其他UI事件，我们都可以通过事件绑定来实现复杂的逻辑处理和数据更新。这使得在Blazor中构建交互式的Web应用程序变得更加简单和高效。
 
 #### 示例代码
+[EventBinding.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/EventBinding.razor)
