@@ -38,13 +38,13 @@ Blazor的组件系统是其框架的核心部分之一，它提供了灵活且�
 ## 托管模型
 Blazor的托管模型主要有三种：服务器托管模型（Blazor Server）、WebAssembly托管模型（Blazor WebAssembly或Blazor WASM），以及混合托管模型（Blazor Hybrid）。
 
-`服务器托管模型（Blazor Server）`：在这种模式下，Razor组件在ASP.NET Core中运行于服务器端。用户与Web页面的交互会通过SignalR连接发送回服务器，服务器处理这些交互并重新渲染组件，然后将更新后的UI推送到客户端。这种方式利用了服务器的强大计算能力来处理复杂的业务逻辑和数据处理，而客户端则主要承担显示和交互任务。这种模式的优点在于可以处理复杂的后端逻辑，减轻客户端的负担，但缺点在于对网络连接和服务器性能有较高的依赖。
-![blazor-server](https://gist.github.com/assets/19277908/f1bb10c7-726a-42d3-8dae-34328bdd9fb6)   
+`服务器托管模型（Blazor Server）`：在这种模式下，Razor组件在ASP.NET Core中运行于服务器端。用户与Web页面的交互会通过SignalR连接发送回服务器，服务器处理这些交互并重新渲染组件，然后将更新后的UI推送到客户端。这种方式利用了服务器的强大计算能力来处理复杂的业务逻辑和数据处理，而客户端则主要承担显示和交互任务。这种模式的优点在于可以处理复杂的后端逻辑，减轻客户端的负担，但缺点在于对网络连接和服务器性能有较高的依赖。   
+![blazor-server](https://gist.github.com/assets/19277908/f1bb10c7-726a-42d3-8dae-34328bdd9fb6)    
 
-`WebAssembly托管模型（Blazor WebAssembly或Blazor WASM）`：在这个模式下，Razor组件在用户的浏览器中使用基于WebAssembly的.NET运行时来执行。这意味着所有的组件渲染和事件处理都在客户端完成，无需与服务器进行实时连接。这种模式充分利用了客户端设备的计算能力，提供了更快的响应速度和更好的用户体验，尤其适用于对网络延迟敏感的应用。然而，这也要求客户端设备具有一定的计算能力来运行Blazor应用。
+`WebAssembly托管模型（Blazor WebAssembly或Blazor WASM）`：在这个模式下，Razor组件在用户的浏览器中使用基于WebAssembly的.NET运行时来执行。这意味着所有的组件渲染和事件处理都在客户端完成，无需与服务器进行实时连接。这种模式充分利用了客户端设备的计算能力，提供了更快的响应速度和更好的用户体验，尤其适用于对网络延迟敏感的应用。然而，这也要求客户端设备具有一定的计算能力来运行Blazor应用。   
 ![blazor-webassembly](https://gist.github.com/assets/19277908/92e362db-b45d-4928-9f21-419528b9d699)   
 
-`混合托管模型（Blazor Hybrid）`：这种模型允许在本机移动应用和桌面应用中托管Razor组件，将其呈现到嵌入式Web View控件中。这种方式结合了服务器和客户端渲染的优点，既可以利用服务器的计算能力，又可以保证客户端的响应速度和用户体验。
+`混合托管模型（Blazor Hybrid）`：这种模型允许在本机移动应用和桌面应用中托管Razor组件，将其呈现到嵌入式Web View控件中。这种方式结合了服务器和客户端渲染的优点，既可以利用服务器的计算能力，又可以保证客户端的响应速度和用户体验。   
 ![hybrid-apps-1](https://gist.github.com/assets/19277908/c2a42543-5d73-480e-b6c3-418e3aabbb52)  
 
 无论采用哪种托管模式，生成Razor组件的方式都是相同的，相同的Razor组件可以在任何托管模型下使用，没有任何变化。
