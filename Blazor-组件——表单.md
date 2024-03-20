@@ -72,3 +72,4 @@
 这种结合交互式服务器渲染和表单验证的方式，既提高了应用程序的性能和响应速度，又确保了用户输入的数据的有效性和准确性。在构建复杂的Web应用程序时，这种技术组合可以为我们提供更好的用户体验和更健壮的数据处理能力。
 
 #### 示例代码
+[ValidationForm.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/ValidationForm.razor)
