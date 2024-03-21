@@ -2,7 +2,7 @@
 
 ## 创建Popup组件
 首先，我们创建Popup组件（Popup.razor）。这个组件包含了一个弹出框的样式和逻辑。
-```html
+```razor
 @inherits ComponentBase
 
 <style>
@@ -62,7 +62,7 @@
 
 ## 使用Popup组件
 接下来，我们在一个页面中使用这个Popup组件（PopupExample.razor）。
-```html
+```razor
 @page "/popup-example"
 @rendermode @(new InteractiveServerRenderMode(prerender: true))
 
