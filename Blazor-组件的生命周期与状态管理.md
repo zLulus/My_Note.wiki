@@ -14,6 +14,108 @@ Blazor 组件在其生命周期中会经历一系列的事件，这些事件允�
 
 `IDisposable.Dispose()`：当组件被销毁时触发。你应该在这个方法中清理任何需要释放的资源，比如取消异步操作或解除事件绑定。
 
+下面是一个简单的 Blazor 组件生命周期的代码例子：
+```razor
+@page "/lifecycle-example"
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+
+<h3>Lifecycle Example</h3>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+<p>@message</p>
+
+@code {
+    private string message{ get; set; }
+
+    private int currentCount = 0;
+
+    // 构造函数在组件实例被创建时调用
+    public LifecycleExample()
+    {
+        message+="LifecycleExample 构造函数被调用\n";
+    }
+
+    // OnInitializedAsync 在组件初始化后异步调用
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        message += "LifecycleExample OnInitializedAsync 被调用\n";
+        // 在这里可以执行异步初始化操作
+    }
+
+    // OnInitialized 在组件初始化后同步调用
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        message += "LifecycleExample OnInitialized 被调用\n";
+        // 在这里可以执行同步初始化操作
+    }
+
+    // OnParametersSet 在组件的参数被设置后调用
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        message += "LifecycleExample OnParametersSet 被调用\n";
+        // 在这里可以处理参数变化
+    }
+
+    // OnAfterRenderAsync 在组件的渲染树构建后被异步调用
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (firstRender)
+        {
+            message += "LifecycleExample OnAfterRenderAsync（首次渲染）被调用\n";
+            // 在这里可以执行只在首次渲染后需要的操作
+        }
+        else
+        {
+            message += "LifecycleExample OnAfterRenderAsync 被调用\n";
+            // 在这里可以执行每次渲染后需要的操作
+        }
+    }
+
+    // OnAfterRender 在组件的渲染树构建后被同步调用
+    protected override void OnAfterRender(bool firstRender)
+    {
+        base.OnAfterRender(firstRender);
+        if (firstRender)
+        {
+            message += "LifecycleExample OnAfterRender（首次渲染）被调用\n";
+            // 在这里可以执行只在首次渲染后需要的操作
+        }
+        else
+        {
+            message += "LifecycleExample OnAfterRender 被调用\n";
+            // 在这里可以执行每次渲染后需要的操作
+        }
+    }
+
+    // IDisposable 接口的 Dispose 方法在组件即将被销毁时调用
+    public void Dispose()
+    {
+        message += "LifecycleExample Dispose 被调用\n";
+        // 在这里释放组件占用的资源
+    }
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}
+```
+在这个例子中，我们覆盖了 Blazor 组件生命周期中的几个关键方法，并在每个方法打印一条消息到`message`中，可以帮助我们理解这些方法在何时被调用。
+
+需要注意的是，`OnInitializedAsync` 和 `OnAfterRenderAsync` 是异步的，这意味着我们可以在这些方法中进行异步操作（例如从服务器获取数据）。而 `OnInitialized`、`OnParametersSet` 和 `OnAfterRender` 是同步的，适用于不需要等待异步操作完成的情况。
+
+另外，`Dispose` 方法用于释放组件占用的资源。如果我们的组件使用了非托管资源（如文件句柄、数据库连接等），我们应该在 Dispose 方法中释放它们。为了更好地管理资源，我们还可以实现 `IAsyncDisposable` 接口并覆盖 `DisposeAsync` 方法来执行异步的资源释放操作。
+
+#### 示例代码
+
+
 ## 有效地管理组件状态
 
 在 Blazor 中，组件状态管理通常涉及到如何在组件之间共享和更新数据。以下是一些建议来有效地管理组件状态：
