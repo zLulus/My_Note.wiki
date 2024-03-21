@@ -1,12 +1,14 @@
-在Web开发中，弹窗是一个常见的交互元素，它通常用于显示一些重要的信息或者需要用户进行确认的操作。在Blazor框架中，我们可以利用Razor组件来轻松地创建自定义的弹窗组件。下面是一个简单的示例，展示了如何创建一个基本的自定义弹窗。
+在Web开发中，弹窗是一个常见的交互元素，它通常用于显示一些重要的信息或者需要用户进行确认的操作。    
+在Blazor框架中，我们可以利用Razor组件来轻松地创建自定义的弹窗组件。   
+下面是一个简单的示例，展示了如何创建一个基本的自定义弹窗。   
 
-首先，我们需要定义一个页面，这里我们使用了@page指令来指定页面的路由为/custom-dialog。
+首先，我们需要定义一个页面，这里我们使用了`@page`指令来指定页面的路由为`/custom-dialog`。
 ```
 @page "/custom-dialog"  
 @rendermode @(new InteractiveServerRenderMode(prerender: true))
 ```
 
-然后，我们编写CSS样式来定义弹窗的外观。样式中定义了.custom-dialog作为弹窗的容器，.dialog-content作为弹窗内容，以及.dialog-button作为弹窗中的按钮。
+然后，我们编写CSS样式来定义弹窗的外观。样式中定义了`.custom-dialog`作为弹窗的容器，`.dialog-content`作为弹窗内容，以及`.dialog-button`作为弹窗中的按钮。
 ```css
 <style>
     /* 弹窗容器的样式 */
@@ -60,9 +62,9 @@
 }
 ```
 
-注意到在弹窗的容器<div>上，我们使用了@onclick:stopPropagation，这是为了防止点击弹窗时触发父元素的点击事件。
+注意到在弹窗的容器<div>上，我们使用了`@onclick:stopPropagation`，这是为了防止点击弹窗时触发父元素的点击事件。
 
-最后，在@code块中，我们定义了ShowDialog属性以及两个事件处理方法HideDialogEvent和ShowDialogEvent。这两个方法分别用于隐藏和显示弹窗。
+最后，在`@code`块中，我们定义了ShowDialog属性以及两个事件处理方法`HideDialogEvent`和`ShowDialogEvent`。这两个方法分别用于隐藏和显示弹窗。
 ```C#
 @code {
 
@@ -80,7 +82,8 @@
 }
 ```
 
-这个简单的示例展示了如何在Blazor中使用Razor组件来创建一个自定义的弹窗。在实际开发中，你可以根据需要扩展这个示例，比如添加更多的交互元素、动画效果等。通过使用Blazor，我们可以利用C#和Razor语法来构建富交互式的Web应用程序。
+这个简单的示例展示了如何在Blazor中使用Razor组件来创建一个自定义的弹窗。   
+在实际开发中，我们可以根据需要扩展这个示例，比如添加更多的交互元素、动画效果等。通过使用Blazor，我们可以利用C#和Razor语法来构建富交互式的Web应用程序。   
 
 #### 示例代码
 
