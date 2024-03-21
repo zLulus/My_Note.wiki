@@ -102,6 +102,8 @@
 
 在这个例子中，当弹窗关闭时，HandleDialogClosed方法会被调用。你可以在这个方法中添加逻辑来决定是否需要重新显示弹窗。如果需要的话，你可以取消注释showDialog = true;这一行来重新显示弹窗。
 
-请注意，使用事件回调的方法更加灵活，因为它允许你在弹窗关闭时执行更复杂的逻辑，而不仅仅是简单地切换弹窗的显示状态。你可以根据具体需求选择适合的方法。
+请注意，使用事件回调的方法更加灵活，因为它允许你在弹窗关闭时执行更复杂的逻辑，而不仅仅是简单地切换弹窗的显示状态。你可以根据具体需求选择适合的方法。 
 
 #### 示例代码
+[ShowCustomDialog2.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/ShowCustomDialog2.razor)   
+[CustomDialog2.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/CustomDialog2.razor)
