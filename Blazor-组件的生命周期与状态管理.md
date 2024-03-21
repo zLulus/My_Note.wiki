@@ -114,7 +114,7 @@ Blazor 组件在其生命周期中会经历一系列的事件，这些事件允�
 另外，`Dispose` 方法用于释放组件占用的资源。如果我们的组件使用了非托管资源（如文件句柄、数据库连接等），我们应该在 Dispose 方法中释放它们。为了更好地管理资源，我们还可以实现 `IAsyncDisposable` 接口并覆盖 `DisposeAsync` 方法来执行异步的资源释放操作。
 
 #### 示例代码
-
+[LifecycleExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/LifecycleExample.razor)
 
 ## 有效地管理组件状态
 
