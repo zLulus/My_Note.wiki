@@ -58,7 +58,8 @@
     }
 }
 ```
-在上面的代码中，我们定义了一个Popup组件，它接收标题（Title）、消息（Message）以及两个事件回调（OnConfirm和OnCancel）作为参数。通过改变IsOpen属性的值，我们可以控制弹出框的显示和隐藏，并使用StateHasChanged方法来通知Blazor UI需要更新。
+在上面的代码中，我们定义了一个Popup组件，它接收标题（Title）、消息（Message）以及两个事件回调（OnConfirm和OnCancel）作为参数。   
+通过改变`IsOpen`属性的值，我们可以控制弹出框的显示和隐藏。  
 
 ## 使用Popup组件
 接下来，我们在一个页面中使用这个Popup组件（PopupExample.razor）。
@@ -96,7 +97,9 @@
 }
 ```
 
-在PopupExample页面中，我们有一个按钮用于触发弹出框的显示，以及Popup组件的实例。通过@ref指令，我们获取了Popup组件的引用，从而可以在页面代码中调用其Show和Hide方法。当用户点击确认或取消按钮时，会调用ConfirmPopup和CancelPopup方法，并在模拟的异步操作完成后隐藏弹出框。
+在PopupExample页面中，我们有一个按钮用于触发弹出框的显示，以及Popup组件的实例。   
+通过`@ref`指令，我们获取了Popup组件的引用，从而可以在页面代码中调用其`Show`和`Hide`方法。  
+当用户点击确认或取消按钮时，会调用`ConfirmPopup`和`CancelPopup`方法，并在模拟的异步操作完成后隐藏弹出框。   
 
 ![10](https://gist.github.com/assets/19277908/28bc7a87-e5d0-40da-b42e-8a3ea0d270dd)
 
