@@ -34,3 +34,4 @@
 最后，为了将这个导航条集成到应用程序中，我们需要在应用的布局文件或特定的页面中引入这个组件。这样，无论用户访问哪个页面，导航条都会显示在页面顶部或侧边，提供一致的导航体验。
 
 #### 示例代码
+[NavExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/NavExample.razor)
