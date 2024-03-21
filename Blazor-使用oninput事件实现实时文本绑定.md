@@ -39,3 +39,4 @@ private void OnInput(ChangeEventArgs e)
 此示例展示了如何在Blazor中利用原生的DOM事件来实现实时数据绑定。虽然Blazor提供了更简洁的@bind指令，但在某些特殊场景下，使用原生事件可以为我们提供更多的灵活性和控制力。通过理解如何手动处理这些事件，我们可以更好地掌握Blazor的工作原理，并构建出更加复杂和高效的应用程序。
 
 #### 示例代码
+[OninputExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/OninputExample.razor)
