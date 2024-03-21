@@ -44,6 +44,9 @@ h2 {
   
 <!-- 其他组件内容 -->
 ```
+#### 示例代码
+[Modal.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/Modal.razor)  
+[Modal.razor.css](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/Modal.razor.css)
 
 ## 为特定组件创建CSS
 在项目的`wwwroot/css`目录下（或者任何你选择的静态文件目录），为特定的组件创建一个CSS文件。例如，如果你有一个名为`MyComponent.razor`的组件，你可以创建一个`MyComponent.css`的CSS文件。
