@@ -36,7 +36,9 @@ private void OnInput(ChangeEventArgs e)
 
 现在，当用户在输入框中输入文本时，`OnInput`方法会被实时调用，并更新TextValue的值。同时，由于我们在输入框上使用了`value="@TextValue"`，因此输入框的显示值也会实时更新为最新的TextValue值。这样，就实现了使用oninput事件进行实时文本绑定的功能。
 
-此示例展示了如何在Blazor中利用原生的DOM事件来实现实时数据绑定。虽然Blazor提供了更简洁的@bind指令，但在某些特殊场景下，使用原生事件可以为我们提供更多的灵活性和控制力。通过理解如何手动处理这些事件，我们可以更好地掌握Blazor的工作原理，并构建出更加复杂和高效的应用程序。
+![7](https://gist.github.com/assets/19277908/14a2b373-2c78-4a1c-8511-886a15c47383)
+
+此示例展示了如何在Blazor中利用原生的DOM事件来实现实时数据绑定。虽然Blazor提供了更简洁的`@bind`指令，但在某些特殊场景下，使用原生事件可以为我们提供更多的灵活性和控制力。通过理解如何手动处理这些事件，我们可以更好地掌握Blazor的工作原理，并构建出更加复杂和高效的应用程序。
 
 #### 示例代码
 [OninputExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/OninputExample.razor)
