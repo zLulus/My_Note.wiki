@@ -75,6 +75,8 @@
 在DropdownExample.razor页面中，我们声明了一个字符串列表`dropdownItems`作为下拉菜单的数据源，以及一个字符串变量`selectedItem`来存储用户选择的选项。我们还定义了一个方法`OnDropdownItemSelected`来处理用户从下拉菜单中选择项时的事件。  
 
 当用户从下拉菜单中选择一个选项时，Dropdown组件会触发`OnItemSelected`事件回调，并将所选项传递给`DropdownExample.razor`页面中的`OnDropdownItemSelected`方法。然后，我们更新`selectedItem`变量的值，并在页面上显示它。  
+
+![8](https://gist.github.com/assets/19277908/7604df8e-f60b-4399-8bd0-6dd7952e950b)
   
 通过创建自定义的Dropdown组件，我们可以在Blazor应用程序中轻松实现下拉菜单功能。这个组件具有高度的可复用性，并且可以通过参数和事件回调与父组件进行交互。   
 在示例页面中，我们展示了如何使用这个组件，并处理了用户选择菜单项时的逻辑。    
