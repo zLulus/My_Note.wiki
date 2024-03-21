@@ -1,7 +1,7 @@
 下面是一个简单的Blazor表格示例，用于显示学生信息数据。
 假设我们有一个Student类和一个StudentService类来提供学生数据。
 
-首先，定义Student类：
+首先，定义`Student`类：
 ```C#
 public class Student  
 {  
@@ -12,7 +12,7 @@ public class Student
 }
 ```
 
-然后，创建一个StudentService类来模拟数据访问：
+然后，创建一个`StudentService`类来模拟数据访问：
 ```C#
 public class StudentService  
 {  
@@ -31,7 +31,7 @@ public class StudentService
 }
 ```
 
-接下来，创建StudentTable.razor组件，使用@foreach循环来遍历学生列表，并创建一个表格来显示数据：\
+接下来，创建`StudentTable.razor`组件，使用`@foreach`循环来遍历学生列表，并创建一个表格来显示数据：
 ```html
 @page "/student-table"
 @rendermode @(new InteractiveServerRenderMode(prerender: true))
@@ -80,9 +80,9 @@ public class StudentService
 }
 ```
 
-在这个例子中，@page "/student-table"指令告诉Blazor这个组件应该响应/student-table路由。@inject指令用于注入StudentService，以便在组件中使用它来获取学生数据。
+在这个例子中，`@page "/student-table"`指令告诉Blazor这个组件应该响应`/student-table`路由。
 
-在@code块中，我们重写了OnInitializedAsync方法，它是组件初始化时调用的异步生命周期方法。在这个方法中，我们调用StudentService的GetStudentsAsync方法来获取学生列表，并将其存储在students字段中。>等元素来构建表格。我们使用@if和@foreach指令来控制表格行的渲染。如果students列表为空（例如，在数据加载期间），则显示一个加载中的消息。否则，我们遍历students`列表并为每个学生创建一行。
+在`@code`块中，我们重写了`OnInitializedAsync`方法，它是组件初始化时调用的异步生命周期方法。在这个方法中，我们调用StudentService的`GetStudentsAsync`方法来获取学生列表，并将其存储在`students`字段中。我们使用`@if`和`@foreach`指令来控制表格行的渲染。如果students列表为空（例如，在数据加载期间），则显示一个加载中的消息。否则，我们遍历`students`列表并为每个学生创建一行。
 
 ![1](https://gist.github.com/assets/19277908/e6574899-db52-4afc-bb23-60bee1d0018a)
 
