@@ -62,7 +62,7 @@
 }
 ```
 
-注意到在弹窗的容器<div>上，我们使用了`@onclick:stopPropagation`，这是为了防止点击弹窗时触发父元素的点击事件。
+注意到在弹窗的容器`<div>`上，我们使用了`@onclick:stopPropagation`，这是为了防止点击弹窗时触发父元素的点击事件。
 
 最后，在`@code`块中，我们定义了ShowDialog属性以及两个事件处理方法`HideDialogEvent`和`ShowDialogEvent`。这两个方法分别用于隐藏和显示弹窗。
 ```C#
