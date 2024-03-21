@@ -87,3 +87,6 @@ public class StudentService
 ![1](https://gist.github.com/assets/19277908/e6574899-db52-4afc-bb23-60bee1d0018a)
 
 #### 示例代码
+[StudentTable.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/StudentTable.razor)  
+[StudentService.cs](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Services/StudentService.cs)  
+[Student.cs](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Models/Student.cs)  
