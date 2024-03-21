@@ -145,3 +145,8 @@ Modal组件：它接收几个参数：
 `void ShowModal()`: 这是一个方法，当按钮被点击时，会调用modalRef的Show方法，显示模态框。
 `async Task ConfirmModal()`: 当用户点击模态框的确认按钮时，会调用这个方法。它首先等待500毫秒（模拟处理逻辑），然后调用modalRef的Hide方法，隐藏模态框。
 `async Task CancelModal()`: 与ConfirmModal类似，但用于处理用户点击取消按钮的逻辑。它也等待500毫秒后隐藏模态框。
+
+#### 示例代码
+[Modal.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/Modal.razor)  
+[Modal.razor.css](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/Modal.razor.css)   
+[ModalExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/ModalExample.razor)
