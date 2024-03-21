@@ -42,7 +42,7 @@
 这是因为我们使用了Blazor的`事件绑定`功能，将按钮的`点击事件`与`ButtonClicked`方法进行了关联。   
 当用户点击按钮时，ButtonClicked方法会被调用，并更新Message字段的值，进而触发UI的更新。   
 
-![3](https://gist.github.com/assets/19277908/12e0c1f3-86e2-4dcc-9137-d66b90c8a72e)
+![3](https://gist.github.com/assets/19277908/4c74be36-36fa-4bfc-b9c8-fe5298e75060)
 
 通过这个简单的示例，我们可以看到Blazor的事件绑定功能为我们提供了一种方便、灵活的方式来处理用户交互。无论是按钮点击、文本框输入还是其他UI事件，我们都可以通过事件绑定来实现复杂的逻辑处理和数据更新。这使得在Blazor中构建交互式的Web应用程序变得更加简单和高效。
 
