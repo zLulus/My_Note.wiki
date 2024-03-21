@@ -1,6 +1,6 @@
-在Blazor中，自定义弹窗通常涉及到创建一个可重用的组件，该组件可以在需要时动态显示和隐藏。下面是一个简单的Blazor自定义弹窗示例：
+在Blazor中，自定义弹窗通常涉及到创建一个可重用的组件，该组件可以在需要时动态显示和隐藏。下面是一个简单的Blazor自定义弹窗示例。
 
-首先，我们创建一个名为CustomDialog2.razor的组件，该组件将作为我们的自定义弹窗。
+首先，我们创建一个名为`CustomDialog2.razor`的组件，该组件将作为我们的自定义弹窗。
 ```html
 @if (ShowDialog)
 {
@@ -41,7 +41,7 @@
 }
 ```
 
-接下来，我们需要为弹窗添加一些样式。在wwwroot/css目录下创建一个名为CustomDialog2.css的文件，并添加以下样式：
+接下来，我们需要为弹窗添加一些样式。在`wwwroot/css`目录下创建一个名为`CustomDialog2.css`的文件，并添加以下样式：
 ```css
 /* CustomDialog.css */  
 .custom-dialog-overlay {  
@@ -65,7 +65,7 @@
 }
 ```
 
-现在，我们创建一个名为ShowCustomDialog2.razor的组件：
+现在，我们创建一个名为`ShowCustomDialog2.razor`的组件：
 ```html
 <h1>Blazor 自定义弹窗示例</h1>
 
@@ -91,7 +91,7 @@
 }
 ```
 
-在ShowCustomDialog2.razor中引入CustomDialog2.css文件：
+在ShowCustomDialog2.razor中引入`CustomDialog2.css`文件：
 ```html
 <!-- wwwroot/index.html -->  
 <head>  
