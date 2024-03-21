@@ -2,38 +2,42 @@
 
 首先，我们创建一个名为CustomDialog2.razor的组件，该组件将作为我们的自定义弹窗。
 ```html
-<!-- CustomDialog.razor -->  
-@if (ShowDialog)  
-{  
-    <div class="custom-dialog-overlay" @onclick="HideDialog">  
-        <div class="custom-dialog">  
-            <h3>@DialogTitle</h3>  
-            <p>@DialogContent</p>  
-            <button class="btn btn-primary" @onclick="HideDialog">确定</button>  
-        </div>  
-    </div>  
-}  
-  
-@code {  
-    [Parameter]  
-    public bool ShowDialog { get; set; }  
-  
-    [Parameter]  
-    public string DialogTitle { get; set; }  
-  
-    [Parameter]  
-    public string DialogContent { get; set; }  
-  
-    private void HideDialog()  
-    {  
-        ShowDialog = false;  
-        // 触发一个事件，通知父组件弹窗已关闭  
-        // OnDialogClosed?.InvokeAsync(null); // 如果需要的话  
-    }  
-  
-    // // 如果需要回调，可以定义如下事件  
-    // [Parameter]  
-    // public EventCallback OnDialogClosed { get; set; }  
+@if (ShowDialog)
+{
+    <div class="custom-dialog-overlay" @onclick="HideDialog">
+        <div class="custom-dialog">
+            <h3>@DialogTitle</h3>
+            <p>@DialogContent</p>
+            <button class="btn btn-primary" @onclick="HideDialog">确定</button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool ShowDialog { get; set; }
+
+    [Parameter]
+    public string DialogTitle { get; set; }
+
+    [Parameter]
+    public string DialogContent { get; set; }
+
+    private void HideDialog()
+    {
+        ShowDialog = false;
+        // 触发一个事件，通知父组件弹窗已关闭
+        // OnDialogClosed?.InvokeAsync(null); // 如果需要的话
+    }
+
+    [Parameter]
+    public EventCallback OnDialogClosed { get; set; }
+
+    private async Task HideDialogAsync()
+    {
+        ShowDialog = false;
+        await OnDialogClosed.InvokeAsync(null); // 触发事件回调
+    }
 }
 ```
 
@@ -63,35 +67,27 @@
 
 现在，我们创建一个名为ShowCustomDialog2.razor的组件：
 ```html
-@page "/"  
-  
-<h1>Blazor 自定义弹窗示例</h1>  
-  
-<button class="btn btn-primary" @onclick="ShowDialog">显示弹窗</button>  
-  
-<CustomDialog @ref="customDialogRef" ShowDialog="@showDialog" DialogTitle="标题" DialogContent="这是弹窗的内容" />  
-  
-@code {  
-    private bool showDialog = false;  
-    private CustomDialog customDialogRef;  
-  
-    private void ShowDialog()  
-    {  
-        showDialog = true;  
-        // 如果需要的话，可以在这里做一些准备工作  
-    }  
-  
-    // 如果弹窗有回调，可以在这里处理  
-    // protected override async Task OnAfterRenderAsync(bool firstRender)  
-    // {  
-    //     if (firstRender)  
-    //     {  
-    //         customDialogRef.OnDialogClosed += async (e) =>  
-    //         {  
-    //             // 处理弹窗关闭后的逻辑  
-    //         };  
-    //     }  
-    // }  
+<h1>Blazor 自定义弹窗示例</h1>
+
+<button class="btn btn-primary" @onclick="ShowDialog">显示弹窗</button>
+
+<CustomDialog2 @ref="customDialogRef" ShowDialog="@showDialog" DialogTitle="标题" DialogContent="这是弹窗的内容" OnDialogClosed="HandleDialogClosed" />
+
+@code {
+    private bool showDialog = false;
+    private CustomDialog2 customDialogRef;
+
+    private void ShowDialog()
+    {
+        showDialog = true;
+    }
+
+    private async Task HandleDialogClosed()
+    {
+        // 在这里处理弹窗关闭后的逻辑，比如重新显示弹窗或执行其他操作
+        // 如果需要再次显示弹窗，可以调用 ShowDialog 方法
+        // showDialog = true; // 如果需要的话，取消注释这一行来重新显示弹窗
+    }
 }
 ```
 
@@ -100,12 +96,12 @@
 <!-- wwwroot/index.html -->  
 <head>  
     <!-- 其他 head 内容 -->  
-    <link href="css/CustomDialog.css" rel="stylesheet" />  
+    <link href="css/CustomDialog2.css" rel="stylesheet" />  
 </head>
 ```
 
-在上面的代码中，我们有一个按钮，当点击按钮时，会触发ShowDialog方法，该方法将showDialog设置为true，从而触发CustomDialog组件的显示。当点击弹窗上的“确定”按钮时，HideDialog方法会被调用，将ShowDialog设置为false，弹窗就会消失。
+在这个例子中，当弹窗关闭时，HandleDialogClosed方法会被调用。你可以在这个方法中添加逻辑来决定是否需要重新显示弹窗。如果需要的话，你可以取消注释showDialog = true;这一行来重新显示弹窗。
 
-注意，这个例子没有包含弹窗关闭时的回调处理。如果需要的话，可以在CustomDialog组件中添加一个EventCallback参数（如注释中所示），并在父组件中订阅这个事件。这样，当弹窗关闭时，父组件可以执行一些额外的逻辑。
+请注意，使用事件回调的方法更加灵活，因为它允许你在弹窗关闭时执行更复杂的逻辑，而不仅仅是简单地切换弹窗的显示状态。你可以根据具体需求选择适合的方法。
 
 #### 示例代码
