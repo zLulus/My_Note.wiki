@@ -48,6 +48,8 @@ private void ChangeTextValueManually()
 
 通过上面的代码，我们手动实现了双向绑定的功能。当用户在输入框中输入文本时，`TextValue`的值会实时更新；同时，当按钮被点击时，`TextValue`的值也会被改变，并反映到输入框和文本显示中。
 
+![6](https://gist.github.com/assets/19277908/1593bad8-4863-4fa4-814c-fc0db0d6b5a8)
+
 这个简单的示例展示了如何在Blazor中手动处理数据绑定，而不依赖于内置的`@bind`语法。理解这种手动绑定的方式可以帮助我们更深入地理解Blazor的工作原理，并在需要时提供更灵活的数据绑定解决方案。
 
 #### 示例代码
