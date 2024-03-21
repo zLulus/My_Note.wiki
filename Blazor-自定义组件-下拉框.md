@@ -82,3 +82,6 @@
 在示例页面中，我们展示了如何使用这个组件，并处理了用户选择菜单项时的逻辑。    
 通过这种方式，我们可以提高代码的可维护性和可重用性，同时为用户提供更好的交互体验。   
 
+#### 示例代码
+[Dropdown.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/Dropdown.razor)   
+[DropdownExample.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/DropdownExample.razor)
