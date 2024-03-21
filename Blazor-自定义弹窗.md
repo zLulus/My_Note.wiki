@@ -86,4 +86,4 @@
 在实际开发中，我们可以根据需要扩展这个示例，比如添加更多的交互元素、动画效果等。通过使用Blazor，我们可以利用C#和Razor语法来构建富交互式的Web应用程序。   
 
 #### 示例代码
-
+[CustomDialog.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/CustomDialog.razor)
