@@ -44,3 +44,9 @@
 在 Index.razor 文件中，我们添加了三个 NavLink 组件，分别对应三个页面。`Match="NavLinkMatch.All"` 表示当路由完全匹配时（即没有额外的路径片段）才将链接视为活动链接。如果我们想要更宽松的匹配（例如，当路径以特定字符串开始时），我们可以使用其他 NavLinkMatch 值。
 
 现在，当运行 Blazor 应用时，浏览器将展示这些导航链接，并能够通过点击它们来在不同的页面之间导航。每个页面都会根据其路由来渲染相应的组件。
+
+#### NavLinkMatch
+有两个 [NavLinkMatch](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.routing.navlinkmatch) 选项可分配给 `<NavLink>` 元素的 Match 属性：
+
+[NavLinkMatch.All](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.routing.navlinkmatch#microsoft-aspnetcore-components-routing-navlinkmatch-all)：[NavLink](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.routing.navlink) 在与当前整个 URL 匹配的情况下处于活动状态。   
+[NavLinkMatch.Prefix](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.routing.navlinkmatch#microsoft-aspnetcore-components-routing-navlinkmatch-prefix)（默认）：[NavLink](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.routing.navlink) 在与当前 URL 的任何前缀匹配的情况下处于活动状态。    
