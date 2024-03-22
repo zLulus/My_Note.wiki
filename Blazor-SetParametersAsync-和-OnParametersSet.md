@@ -70,7 +70,7 @@
 
 一旦参数被成功设置，Blazor 会调用 `OnParametersSet` 方法。这是一个同步回调，用于执行那些不需要等待异步操作完成就可以进行的逻辑。在这个方法中，我们可以安全地引用已经设置好的参数值。   
 
-[](https://gist.github.com/zLulus/e35e8298e3af6b7501d4f80fcb630921?permalink_comment_id=4997059#gistcomment-4997059)   
+![13](https://github.com/zLulus/My_Note/assets/19277908/306607c8-79d2-4faa-bb55-09b04a41ff90) 
 
 `SetParametersAsync` 和 `OnParametersSet` 是 Blazor 组件生命周期中处理参数变化的重要方法。它们允许我们在参数设置前后执行特定的逻辑，无论是异步还是同步。以下是对这两个方法的进一步说明和补充。   
 
