@@ -5,6 +5,7 @@
 首先，我们创建一个 `ChildComponent.razor` 的子组件。这个组件接受一个字符串参数 `Message`，并在页面上显示它。同时，它还维护了一个 `ConsoleMessage` 字符串，用于在控制台上记录参数设置的过程。   
 ```razor
 <p>Message: @Message</p>
+<p>Parameters: @Parameters</p>
 <p>Console Message: @ConsoleMessage</p>
 
 @code {
@@ -13,8 +14,23 @@
 
     public string ConsoleMessage { get; set; }
 
+    public string Parameters { get; set; }
+
     public override async Task SetParametersAsync(ParameterView parameters)
     {
+        //从ParameterView 中取出新的参数值
+        foreach (var parameter in parameters)
+        {
+            switch (parameter.Name)
+            {
+                case nameof(Message):
+                    Parameters += (string)parameter.Value + "\n";
+                    break;
+                // 其他参数的处理
+                default:
+                    break;
+            }
+        }
         await base.SetParametersAsync(parameters);
         ConsoleMessage += "ChildComponent SetParametersAsync 被调用，Message: " + Message + "\n";
         // 在这里可以执行异步参数设置逻辑
