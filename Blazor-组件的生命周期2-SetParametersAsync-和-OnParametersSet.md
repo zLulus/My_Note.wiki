@@ -1,8 +1,8 @@
-在 Blazor 应用中，组件之间经常需要传递数据。当父组件向子组件传递参数时，Blazor 框架会调用子组件的 SetParametersAsync 方法来异步设置这些参数，并在参数设置完成后调用 OnParametersSet 方法进行同步处理。这两个方法在组件生命周期中扮演着重要角色，特别是在处理参数变化时。
+在 Blazor 应用中，组件之间经常需要`传递数据`。当父组件向子组件传递参数时，Blazor 框架会调用子组件的 `SetParametersAsync` 方法来异步设置这些参数，并在参数设置完成后调用 `OnParametersSet` 方法进行同步处理。这两个方法在组件生命周期中扮演着重要角色，特别是在处理参数变化时。
 
-下面，我们将通过一个简单的例子来深入了解 SetParametersAsync 和 OnParametersSet 的使用。
+下面，我们将通过一个简单的例子来深入了解 `SetParametersAsync` 和 `OnParametersSet` 的使用。
 
-首先，我们来看一个名为 ChildComponent 的子组件。这个组件接受一个字符串参数 Message，并在页面上显示它。同时，它还维护了一个 ConsoleMessage 字符串，用于在控制台上记录参数设置的过程。
+首先，我们创建一个 `ChildComponent.razor` 的子组件。这个组件接受一个字符串参数 `Message`，并在页面上显示它。同时，它还维护了一个 `ConsoleMessage` 字符串，用于在控制台上记录参数设置的过程。
 ```razor
 <p>Message: @Message</p>
 <p>Console Message: @ConsoleMessage</p>
@@ -28,9 +28,9 @@
     }
 }
 ```
-在 ChildComponent 中，SetParametersAsync 方法是异步的，它首先调用基类的 SetParametersAsync 方法来实际设置参数，然后记录一条消息到 ConsoleMessage 中。OnParametersSet 方法则是同步的，它在参数设置完成后被调用，也用于记录消息。
+在 `ChildComponent.razor` 中，`SetParametersAsync` 方法是异步的，它首先调用基类的 `SetParametersAsync` 方法来实际设置参数，然后记录一条消息到 `ConsoleMessage`中。`OnParametersSet` 方法则是同步的，它在参数设置完成后被调用，也用于记录消息。
 
-接下来，我们看一个名为 ParentComponent 的父组件。这个组件同样接受一个字符串参数 Message，并在页面上显示它。不过，请注意，这个组件的代码中实际上包含了一些错误，因为它错误地记录了与 ChildComponent 相关的消息。在实际应用中，ParentComponent 不会有关于 ChildComponent 的 SetParametersAsync 和 OnParametersSet 的调用记录。
+接下来，我们创建一个 `ParentComponent.razor` 的父组件。这个组件使用了 `ChildComponent.razor` 子组件。
 ```razor
 @page "/lifecycle-example2"
 @rendermode @(new InteractiveServerRenderMode(prerender: true))
@@ -47,13 +47,10 @@
     private void ChangeMessage()
     {
         currentMessage = "Updated message from Parent";
-        StateHasChanged(); // 这会触发子组件的SetParametersAsync和OnParametersSet
     }
 }
 ```
-在父组件中，通常你会处理从上层（例如页面或其他父组件）传递下来的参数，并在 SetParametersAsync 和 OnParametersSet 中进行相应的逻辑处理。上面的 ParentComponent 代码应该记录与自身相关的消息，而不是与 ChildComponent 相关的。
-
-在实际应用中，当父组件向子组件传递新的参数时，Blazor 框架会自动调用子组件的 SetParametersAsync 方法。这通常发生在组件首次渲染时，或者在父组件的状态改变导致子组件需要重新渲染时。SetParametersAsync 方法允许你在设置参数值之前或之后执行异步操作。
+在实际应用中，当 `ParentComponent.razor` 向 `ChildComponent.razor` 传递新的参数时，Blazor 框架会自动调用子组件的 `SetParametersAsync` 方法。
 
 一旦参数被成功设置，Blazor 会调用 OnParametersSet 方法。这是一个同步回调，用于执行那些不需要等待异步操作完成就可以进行的逻辑。在这个方法中，你可以安全地引用已经设置好的参数值。
 
