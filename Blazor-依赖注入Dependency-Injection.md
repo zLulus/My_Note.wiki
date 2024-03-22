@@ -42,4 +42,4 @@ builder.Services.AddSingleton<IDataService, DataService>();
 在上面的组件中，我们使用了 `@inject` 指令来注入 `IDataService`。现在，我们可以在组件的代码中通过 `DataService` 属性来访问服务，并调用其方法。当组件被渲染时，Blazor 的依赖关系注入系统会处理服务的创建和注入。
 
 #### 示例代码
-
+[InjectService.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/InjectService.razor)
