@@ -107,3 +107,7 @@
 [ASP.NET Core Blazor 路由和导航](https://learn.microsoft.com/zh-cn/aspnet/core/blazor/fundamentals/routing?view=aspnetcore-8.0)   
 
 #### 示例代码
+[RouteParameter.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/RouteParameter.razor)   
+[RouteParameter2.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/RouteParameter2.razor)   
+[RouteParameterWithLimit.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/RouteParameterWithLimit.razor)   
+[RouteParameterCatchAll.razor](https://github.com/zLulus/NotePractice/blob/develop/Blazor/BlazorDemoApp/BlazorDemoApp/Components/Pages/RouteParameterCatchAll.razor)  
