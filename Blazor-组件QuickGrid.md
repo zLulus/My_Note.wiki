@@ -1,4 +1,4 @@
-`[QuickGrid](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.quickgrid)` 组件是一款Razor组件，其特色在于能够迅速且高效地以表格形式呈现数据。该组件旨在简化常见网格呈现方案，为用户提供便捷的数据网格组件，并可作为构建数据网格组件的参考架构与性能基准。
+[QuickGrid](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.aspnetcore.components.quickgrid) 组件是一款Razor组件，其特色在于能够迅速且高效地以表格形式呈现数据。该组件旨在简化常见网格呈现方案，为用户提供便捷的数据网格组件，并可作为构建数据网格组件的参考架构与性能基准。
 
 首先我们需要添加包引用：
 ```
@@ -58,6 +58,8 @@ else
     }
 }
 ```
+
+![2](https://github.com/zLulus/My_Note/assets/19277908/23d12ec9-5373-415b-a845-af6bb051de80)
 
 #### 参考资料
 [ASP.NET Core Blazor QuickGrid 组件](https://learn.microsoft.com/zh-cn/aspnet/core/blazor/components/quickgrid?view=aspnetcore-8.0)
